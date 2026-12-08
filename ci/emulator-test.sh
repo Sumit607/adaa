@@ -1,0 +1,86 @@
+#!/bin/bash
+# End-to-end test of the exact APK we ship (dist/Adaa.apk) on an Android emulator.
+set -uo pipefail
+APK=${1:-dist/Adaa.apk}
+PKG=com.adaa.studio
+mkdir -p out/shots
+exec > >(tee out/test-log.txt) 2>&1
+FAILS=0
+H=$(adb shell wm size | grep -oE '[0-9]+$' | tail -1); H=${H:-2400}
+step() { echo; echo "=== $*"; }
+check() { if eval "$2"; then echo "PASS: $1"; else echo "FAIL: $1"; FAILS=$((FAILS+1)); fi; }
+shot() { sleep "${2:-2}"; adb exec-out screencap -p > "out/shots/$1.png"; }
+ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml out/ui.xml >/dev/null 2>&1; }
+# tap a view by its text or content description, scrolling down until it is on screen
+tap() {
+  local xy y i
+  for i in 1 2 3 4 5; do
+    ui
+    xy=$(python3 ci/find.py out/ui.xml "$1" 2>/dev/null) || { adb shell input swipe 540 $((H*3/4)) 540 $((H/3)) 300; continue; }
+    y=${xy#* }
+    if [ "$y" -gt $((H-260)) ]; then adb shell input swipe 540 $((H*3/4)) 540 $((H/3)) 300; continue; fi
+    adb shell input tap $xy; return 0
+  done
+  echo "FAIL: can't find '$1' on screen"; FAILS=$((FAILS+1)); return 1
+}
+top_activity() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" ; }
+alive() { adb shell pidof $PKG >/dev/null; }
+
+step "install"
+adb install -r -g "$APK" || exit 1
+adb logcat -c
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+
+step "Discover screen"
+adb shell am start -W -n $PKG/.ui.MainActivity
+shot 01_discover 4
+ui; check "Discover shows ideas" "grep -q 'ideas, best match first' out/ui.xml"
+tap "subject Couple"; shot 02_couple_filter 2
+ui; check "Couple filter shows couple ideas" "grep -q 'Holding hands on the shore' out/ui.xml"
+tap "Beach"; shot 03_couple_beach 2
+tap "idea Holding hands on the shore"; shot 04_shot_card 3
+ui; check "Shot Card opens with pose steps" "grep -q 'How to pose' out/ui.xml"
+tap "♡ Save"; sleep 1; ui; check "Save toggles to Saved" "grep -q '♥ Saved' out/ui.xml"
+
+step "Guided camera"
+tap "Try this shot"; shot 05_camera 6
+check "Camera activity in front" "top_activity | grep -q CameraActivity"
+tap "Timer"; tap "Timer"; tap "Timer"   # cycles back to off
+tap "Shutter"; sleep 8; shot 06_after_capture 2
+check "Capture opens the editor" "top_activity | grep -q EditorActivity"
+check "App alive after capture" "alive"
+
+step "Editor with the sample photo"
+adb shell am start -W -n $PKG/.ui.EditorActivity --ez sample true
+shot 07_editor_loaded 5
+ui; check "Editor shows an enhance suggestion" "grep -q 'HD Boost will' out/ui.xml"
+tap "enhance HD Boost"; shot 08_hd_boost 6
+tap "enhance Night Fix"; shot 09_night_fix 5
+tap "enhance Natural"; shot 10_natural 5
+tap "Grade"; shot 11_grade_tab 4
+ui; check "Grade tab explains what it sees" "grep -q 'Adaa sees:' out/ui.xml"
+tap "grade Warm Film"; shot 12_warm_film 4
+tap "Adjust"; shot 13_adjust 2
+tap "Crop"; tap "4:5 Portrait post"; shot 14_crop_45 4
+tap "Save"; sleep 10; shot 15_saved 1
+check "Saved photo is in the gallery" "adb shell ls /sdcard/Pictures/Adaa/ | grep -q Adaa_ || adb shell content query --uri content://media/external/images/media --projection _display_name | grep -q Adaa_"
+check "App alive after save" "alive"
+
+step "Saved tab"
+adb shell am start -W -n $PKG/.ui.MainActivity
+sleep 2; tap "Saved"; shot 16_saved_tab 2
+ui; check "Saved tab lists the saved idea" "grep -q 'Holding hands on the shore' out/ui.xml"
+
+step "Stress test: 2500 random taps, swipes and key presses"
+adb shell monkey -p $PKG --pct-syskeys 0 --pct-appswitch 5 --throttle 120 -s 4242 -v 2500 > out/monkey.txt 2>&1
+check "Monkey finished without a crash" "grep -q 'Monkey finished' out/monkey.txt && ! grep -q 'CRASH' out/monkey.txt"
+
+step "crash scan"
+adb logcat -d > out/logcat.txt
+check "No crash in logcat" "! grep -E 'FATAL EXCEPTION|ANR in $PKG' out/logcat.txt"
+grep -A 25 "FATAL EXCEPTION" out/logcat.txt | head -60 || true
+
+echo; echo "RESULT: $FAILS failure(s)"
+exit $FAILS
