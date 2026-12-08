@@ -11,6 +11,8 @@ step() { echo; echo "=== $*"; }
 check() { if eval "$2"; then echo "PASS: $1"; else echo "FAIL: $1"; FAILS=$((FAILS+1)); fi; }
 shot() { sleep "${2:-2}"; adb exec-out screencap -p > "out/shots/$1.png"; }
 ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml out/ui.xml >/dev/null 2>&1; }
+# tap something in a fixed bar (no scrolling)
+tap_bar() { ui; local xy; xy=$(python3 ci/find.py out/ui.xml "$1") || { echo "FAIL: can't find '$1' on screen"; FAILS=$((FAILS+1)); return 1; }; adb shell input tap $xy; }
 # tap a view by its text or content description, scrolling down until it is on screen
 tap() {
   local xy y i
@@ -70,8 +72,8 @@ check "App alive after save" "alive"
 
 step "Saved tab"
 adb shell am start -W -n $PKG/.ui.MainActivity --activity-clear-task
-sleep 2; tap "Saved"; shot 16_saved_tab 2
-ui; check "Saved tab lists the saved idea" "grep -q 'Holding hands on the shore' out/ui.xml"
+sleep 2; tap_bar "Saved"; shot 16_saved_tab 2
+ui; check "Saved tab shows only saved ideas" "grep -q '1 saved ideas' out/ui.xml && grep -q 'Holding hands on the shore' out/ui.xml"
 
 step "Stress test: 2500 random taps, swipes and key presses"
 adb shell monkey -p $PKG --pct-syskeys 0 --pct-appswitch 5 --throttle 120 -s 4242 -v 2500 > out/monkey.txt 2>&1
