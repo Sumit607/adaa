@@ -26,6 +26,7 @@ import android.os.Looper;
 import android.provider.MediaStore;
 import android.util.Size;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
@@ -101,7 +102,7 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         topRow.addView(Ui.text(this, shot == null ? "Camera" : shot.title, 16, 0xFFFFFFFF, true));
         top.addView(topRow);
         if (shot != null) {
-            TextView tip = Ui.text(this, shot.angle + "\nDrag the outline to move it. Line yourself up, then shoot.", 13, 0xFFEDEDED, false);
+            TextView tip = Ui.text(this, shot.angle + "\nDrag the outline to move it. Tap the shutter or press a volume button.", 13, 0xFFEDEDED, false);
             tip.setPadding(0, Ui.dp(this, 6), 0, 0);
             top.addView(tip);
         }
@@ -150,6 +151,16 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         bottom.addView(controls, Ui.margins(this, 0, 10, 0, 0));
         root.addView(bottom, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
         setContentView(root);
+    }
+
+    /** Volume buttons (or a hardware camera key) take the photo - easy for selfies and groups. */
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_CAMERA) {
+            if (event.getRepeatCount() == 0) onShutter();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
     }
 
     private static FrameLayout.LayoutParams full() {

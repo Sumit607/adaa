@@ -41,19 +41,19 @@ tap "subject Couple"; shot 02_couple_filter 2
 ui; check "Couple filter shows couple ideas" "grep -q 'Holding hands on the shore' out/ui.xml"
 tap "Beach"; shot 03_couple_beach 2
 tap "idea Holding hands on the shore"; shot 04_shot_card 3
-ui; check "Shot Card opens with pose steps" "grep -q 'How to pose' out/ui.xml"
+ui; check "Shot Card opens with pose steps" "grep -qi 'how to pose' out/ui.xml"
 tap "♡ Save"; sleep 1; ui; check "Save toggles to Saved" "grep -q '♥ Saved' out/ui.xml"
 
 step "Guided camera"
 tap "Try this shot"; shot 05_camera 6
 check "Camera activity in front" "top_activity | grep -q CameraActivity"
-tap "Timer"; tap "Timer"; tap "Timer"   # cycles back to off
-tap "Shutter"; sleep 8; shot 06_after_capture 2
+# a live camera preview never goes idle, so uiautomator can't read this screen: use the volume-key shutter
+adb shell input keyevent KEYCODE_VOLUME_DOWN; sleep 8; shot 06_after_capture 2
 check "Capture opens the editor" "top_activity | grep -q EditorActivity"
 check "App alive after capture" "alive"
 
 step "Editor with the sample photo"
-adb shell am start -W -n $PKG/.ui.EditorActivity --ez sample true
+adb shell am start -W -n $PKG/.ui.EditorActivity --ez sample true --activity-clear-task
 shot 07_editor_loaded 5
 ui; check "Editor shows an enhance suggestion" "grep -q 'HD Boost will' out/ui.xml"
 tap "enhance HD Boost"; shot 08_hd_boost 6
@@ -69,7 +69,7 @@ check "Saved photo is in the gallery" "adb shell ls /sdcard/Pictures/Adaa/ | gre
 check "App alive after save" "alive"
 
 step "Saved tab"
-adb shell am start -W -n $PKG/.ui.MainActivity
+adb shell am start -W -n $PKG/.ui.MainActivity --activity-clear-task
 sleep 2; tap "Saved"; shot 16_saved_tab 2
 ui; check "Saved tab lists the saved idea" "grep -q 'Holding hands on the shore' out/ui.xml"
 

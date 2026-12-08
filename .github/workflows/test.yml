@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -39,6 +42,14 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: true
           script: bash ci/emulator-test.sh dist/Adaa.apk
+
+      - name: Publish screenshots and logs to the test-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/results && cp -r out/. /tmp/results/ 2>/dev/null || true
+          cd /tmp/results && git init -q && git checkout -q -b test-results
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "results for ${GITHUB_SHA}" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-results
 
       - name: Upload results
         if: always()
