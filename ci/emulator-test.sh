@@ -75,6 +75,22 @@ adb shell am start -W -n $PKG/.ui.MainActivity --activity-clear-task
 sleep 2; tap_bar "Saved"; shot 16_saved_tab 2
 ui; check "Saved tab shows only saved ideas" "grep -q '1 saved ideas' out/ui.xml && grep -q 'Holding hands on the shore' out/ui.xml"
 
+step "Find inspiration (Instagram / YouTube / Pinterest search)"
+adb shell am start -W -n $PKG/.ui.MainActivity --activity-clear-task
+sleep 2; tap "Find inspiration"; shot 17_inspire 2
+check "Inspiration screen opens" "top_activity | grep -q InspireActivity"
+tap "place to search"; adb shell input text "Hampi"; adb shell input keyevent KEYCODE_BACK
+tap "Monument"; tap "Couple"; tap "Golden hour"
+tap "Find photos & reels"; shot 18_inspire_results 2
+ui; check "Results built for Hampi" "grep -q 'Inspiration for Hampi monument' out/ui.xml"
+check "Hashtags shown" "grep -q '#hampidiaries' out/ui.xml"
+tap "Copy hashtags"; sleep 1
+tap "open Photoshoot Shorts on YouTube"; sleep 5; shot 19_youtube_opened 1
+check "App survives opening YouTube search" "alive"
+adb shell am start -W -n $PKG/.ui.InspireActivity --es where "Goa beach"; shot 20_inspire_goa 2
+tap "Pose ideas in Adaa for a beach"; shot 21_beach_ideas 2
+ui; check "Discover opens filtered to beach" "grep -q 'ideas, best match first' out/ui.xml"
+
 step "Stress test: 2500 random taps, swipes and key presses"
 adb shell monkey -p $PKG --pct-syskeys 0 --pct-appswitch 5 --throttle 120 -s 4242 -v 2500 > out/monkey.txt 2>&1
 check "Monkey finished without a crash" "grep -q 'Monkey finished' out/monkey.txt && ! grep -q 'CRASH' out/monkey.txt"

@@ -1,0 +1,48 @@
+# shot_id | Pexels search query (portrait photos)
+w_beach_lookback|woman walking beach looking back
+w_cafe_window|woman cafe window coffee
+w_saree_twirl|woman saree twirl
+w_wall_lean|woman leaning colorful wall
+w_hair_touch|woman golden hour hair portrait
+w_monument_steps|indian woman sitting steps fort
+w_street_walk|woman street style walking
+w_lehenga_profile|bride lehenga side profile
+w_mountain_arms|woman arms open mountain view
+w_home_mirror|woman mirror selfie outfit
+w_diwali_diya|woman diya diwali
+w_grad_jump|graduate woman jumping
+m_pockets_street|man hands in pockets street
+m_cuff_formal|man adjusting suit cuff
+m_wall_lean|man leaning against wall
+m_steps_sit|man sitting on stairs
+m_mountain_back|man standing mountain view from behind
+m_crouch_street|man crouching street night
+m_kurta_festive|indian man kurta
+m_walk_office|man walking suit city
+m_cafe_profile|man cafe window coffee
+c_beach_walk|couple holding hands walking beach
+c_forehead|couple forehead touch
+c_pre_wedding_twirl|indian couple pre wedding
+c_cafe_table|couple coffee cafe table
+c_back_to_back|couple back to back
+c_monument_frame|indian couple architecture arch
+c_piggyback|couple piggyback
+c_rooftop_city|couple rooftop city night
+c_haldi|haldi ceremony
+c_mountain_hug|couple hugging mountain view
+f_walk_talk|two friends walking talking street
+f_steps_sit|two friends sitting stairs laughing
+f_beach_jump|two friends jumping beach
+f_mirror_selfie|two friends mirror selfie
+f_festival_colors|holi friends colors
+f_cafe_cheers|friends cheers coffee cafe
+f_grad|graduation friends hug
+g_v_formation|group of friends posing street
+g_jump|group of friends jumping
+g_steps_tiers|group of friends sitting on stairs
+g_walk_line|group of friends walking together street
+g_birthday_cake|friends birthday cake celebration
+g_wedding_squad|indian bride with bridesmaids
+g_circle_down|friends lying on grass heads together
+g_office_team|team photo office colleagues
+g_garba|garba dance navratri

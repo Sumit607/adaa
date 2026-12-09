@@ -2,7 +2,7 @@ name: Fetch Shot Card photos
 
 on:
   push:
-    paths: ['photos/candidates.txt', 'photos/fetch.py', '.github/workflows/photos.yml']
+    paths: ['photos/queries.txt', 'photos/fetch.py', '.github/workflows/photos.yml']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pillow
-      - run: python3 photos/fetch.py photos/candidates.txt /tmp/cand
+      - run: python3 photos/fetch.py photos/queries.txt /tmp/cand 4
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       - name: Publish to the photo-candidates branch
         run: |
           cd /tmp/cand && git init -q && git checkout -q -b photo-candidates

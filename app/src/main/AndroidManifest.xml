@@ -7,6 +7,8 @@
     <!-- lets "Share" offer Instagram first on Android 11+ -->
     <queries>
         <package android:name="com.instagram.android" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.pinterest" />
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
@@ -32,6 +34,8 @@
         </activity>
 
         <activity android:name=".ui.ShotActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".ui.InspireActivity" android:exported="false" android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.CameraActivity"

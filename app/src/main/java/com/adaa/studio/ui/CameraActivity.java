@@ -108,6 +108,26 @@ public class CameraActivity extends Activity implements TextureView.SurfaceTextu
         }
         root.addView(top, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP));
 
+        // the reference photo in a corner; tap to make it bigger or smaller
+        if (shot != null && ShotPhotos.has(this, shot.id)) {
+            final android.widget.ImageView ref = new android.widget.ImageView(this);
+            ref.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            ref.setImageBitmap(ShotPhotos.load(this, shot.id, 540));
+            ref.setContentDescription("reference photo");
+            ref.setBackground(Ui.stroke(0xFF000000, 0xFFFFFFFF, Ui.dp(this, 2), Ui.dp(this, 10)));
+            ref.setPadding(Ui.dp(this, 2), Ui.dp(this, 2), Ui.dp(this, 2), Ui.dp(this, 2));
+            ref.setClipToOutline(true);
+            final FrameLayout.LayoutParams rlp = new FrameLayout.LayoutParams(Ui.dp(this, 84), Ui.dp(this, 112), Gravity.END | Gravity.TOP);
+            rlp.setMargins(0, Ui.dp(this, 150), Ui.dp(this, 12), 0);
+            ref.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                boolean big = rlp.width < Ui.dp(CameraActivity.this, 150);
+                rlp.width = Ui.dp(CameraActivity.this, big ? 180 : 84);
+                rlp.height = Ui.dp(CameraActivity.this, big ? 240 : 112);
+                ref.setLayoutParams(rlp);
+            } });
+            root.addView(ref, rlp);
+        }
+
         message = Ui.text(this, "", 16, 0xFFFFFFFF, false);
         message.setGravity(Gravity.CENTER);
         message.setPadding(Ui.dp(this, 32), 0, Ui.dp(this, 32), 0);
