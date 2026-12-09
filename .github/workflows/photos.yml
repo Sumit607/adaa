@@ -1,0 +1,22 @@
+name: Fetch Shot Card photos
+
+on:
+  push:
+    paths: ['photos/candidates.txt', 'photos/fetch.py', '.github/workflows/photos.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 photos/fetch.py photos/candidates.txt /tmp/cand
+      - name: Publish to the photo-candidates branch
+        run: |
+          cd /tmp/cand && git init -q && git checkout -q -b photo-candidates
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "candidates for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" photo-candidates
