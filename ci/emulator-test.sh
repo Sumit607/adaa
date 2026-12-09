@@ -90,7 +90,9 @@ tap "Copy hashtags"; sleep 1
 tap "open Photoshoot Shorts on YouTube"; sleep 5; shot 19_youtube_opened 1
 check "YouTube search opens outside Adaa" "! top_activity | grep -q $PKG"
 check "App survives opening YouTube search" "alive"
-adb shell am force-stop com.android.chrome   # the emulator's Chrome first-run screen stays on top otherwise
+# close whatever opened the link (YouTube app or Chrome) so its pop-ups don't cover the next steps
+adb shell am force-stop com.google.android.youtube; adb shell am force-stop com.android.chrome
+adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell am start -W -n $PKG/.ui.InspireActivity --es where "Goa\ beach" --activity-clear-task; shot 20_inspire_goa 2
 tap "Pose ideas in Adaa for a beach"; shot 21_beach_ideas 2
 check "Discover opens filtered to beach" "top_activity | grep -q MainActivity && seen 'Great at a beach'"
