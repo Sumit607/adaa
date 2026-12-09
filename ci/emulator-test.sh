@@ -27,6 +27,8 @@ tap() {
 }
 top_activity() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" ; }
 alive() { adb shell pidof $PKG >/dev/null; }
+# true when TEXT is on screen, scrolling down up to 4 times to find it
+seen() { local i; for i in 1 2 3 4 5; do ui; grep -q "$1" out/ui.xml && return 0; adb shell input swipe 540 $((H*3/4)) 540 $((H/3)) 300; sleep 1; done; return 1; }
 
 step "install"
 adb install -r -g "$APK" || exit 1
@@ -83,13 +85,14 @@ tap "place to search"; adb shell input text "Hampi"; adb shell input keyevent KE
 tap "Monument"; tap "Couple"; tap "Golden hour"
 tap "Find photos & reels"; shot 18_inspire_results 2
 ui; check "Results built for Hampi" "grep -q 'Inspiration for Hampi monument' out/ui.xml"
-check "Hashtags shown" "grep -q '#hampidiaries' out/ui.xml"
+check "Hashtags shown" "seen '#hampidiaries'"
 tap "Copy hashtags"; sleep 1
 tap "open Photoshoot Shorts on YouTube"; sleep 5; shot 19_youtube_opened 1
+check "YouTube search opens outside Adaa" "! top_activity | grep -q $PKG"
 check "App survives opening YouTube search" "alive"
-adb shell am start -W -n $PKG/.ui.InspireActivity --es where "Goa beach"; shot 20_inspire_goa 2
+adb shell am start -W -n $PKG/.ui.InspireActivity --es where "Goa\ beach" --activity-clear-task; shot 20_inspire_goa 2
 tap "Pose ideas in Adaa for a beach"; shot 21_beach_ideas 2
-ui; check "Discover opens filtered to beach" "grep -q 'ideas, best match first' out/ui.xml"
+check "Discover opens filtered to beach" "top_activity | grep -q MainActivity && seen 'Great at a beach'"
 
 step "Stress test: 2500 random taps, swipes and key presses"
 adb shell monkey -p $PKG --pct-syskeys 0 --pct-appswitch 5 --throttle 120 -s 4242 -v 2500 > out/monkey.txt 2>&1

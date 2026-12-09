@@ -211,7 +211,7 @@ public class InspireActivity extends Activity {
 
     /** Opens in the app when it is installed, otherwise in the browser. */
     private void open(Inspiration.Search s) {
-        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(s.url));
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(s.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         String pkg = s.app.equals("Instagram") ? "com.instagram.android"
                 : s.app.equals("YouTube") ? "com.google.android.youtube" : "com.pinterest";
         if (getPackageManager().getLaunchIntentForPackage(pkg) != null) i.setPackage(pkg);
@@ -219,7 +219,7 @@ public class InspireActivity extends Activity {
             startActivity(i);
         } catch (Exception e) {
             try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(s.url)));
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(s.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             } catch (Exception e2) {
                 Toast.makeText(this, "No app can open this link", Toast.LENGTH_SHORT).show();
             }
