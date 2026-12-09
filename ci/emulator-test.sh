@@ -93,7 +93,10 @@ check "App survives opening YouTube search" "alive"
 # close whatever opened the link (YouTube app or Chrome) so its pop-ups don't cover the next steps
 adb shell am force-stop com.google.android.youtube; adb shell am force-stop com.android.chrome
 adb shell input keyevent KEYCODE_HOME; sleep 2
-adb shell am start -W -n $PKG/.ui.InspireActivity --es where "Goa\ beach" --activity-clear-task; shot 20_inspire_goa 2
+adb shell am start -W -n $PKG/.ui.MainActivity --activity-clear-task
+sleep 2; tap "Find inspiration"; sleep 1
+tap "place to search"; adb shell input text "Goa%sbeach"; adb shell input keyevent KEYCODE_BACK
+tap "Find photos & reels"; shot 20_inspire_goa 2
 tap "Pose ideas in Adaa for a beach"; shot 21_beach_ideas 2
 check "Discover opens filtered to beach" "top_activity | grep -q MainActivity && seen 'Great at a beach'"
 
