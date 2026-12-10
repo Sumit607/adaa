@@ -1,0 +1,40 @@
+name: Test the live Adaa site
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/web.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Wait for Vercel to deploy this commit
+        run: |
+          for i in $(seq 1 60); do
+            v=$(curl -s "https://adaa-flax.vercel.app/version.json?t=$(date +%s)" || true)
+            echo "$v" | grep -q "$GITHUB_SHA" && { echo "live: $v"; exit 0; }
+            sleep 10
+          done
+          echo "Vercel did not deploy $GITHUB_SHA in time"; exit 1
+      - name: Browser test on the live site (phone size, fake camera)
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python web/test/e2e.py https://adaa-flax.vercel.app out/web-shots | tee out-web.txt
+          exit ${PIPESTATUS[0]}
+      - name: Publish screenshots to the web-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r out/web-shots/. /tmp/r/ 2>/dev/null; cp out-web.txt /tmp/r/ 2>/dev/null || true
+          cd /tmp/r && git init -q && git checkout -q -b web-results && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "web results ${GITHUB_SHA}" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" web-results
