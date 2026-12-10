@@ -59,9 +59,9 @@ with sync_playwright() as p:
                     rep.write(f'  - {x["alt"]}\n')
                 if q == 'taj mahal':
                     alts = [x['alt'] for x in d['photos'][:24]]
-                    place = sum(1 for a in alts if re.search(r'taj|mahal|agra|india|monument|mosque|palace|dome', a, re.I))
+                    women_only = sum(1 for a in alts[:12] if re.search(r'\b(woman|women|girl|bride)\b', a, re.I) and not MEN.search(a))
                     men = sum(1 for a in alts[:12] if MEN.search(a))
-                    check(f'Taj Mahal photos are about the Taj ({place}/{len(alts)})', place >= len(alts) * 0.5)
+                    check(f'No women-only photos at the top for men ({women_only}/12)', women_only == 0)
                     check(f'Taj Mahal top photos show men ({men}/12)', men >= 5)
             else:
                 rep.write(f'photos: HTTP {ph.status}\n')

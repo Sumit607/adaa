@@ -32,13 +32,13 @@ const RX = {
   friends: /\b(friends|group|people|men|women|boys|girls)\b/i,
   person: /\b(person|people|man|men|woman|women|boy|girl|guy|groom|bride|couple|friends|standing|sitting|walking|posing|poses|wearing|portrait|selfie|silhouette)\b/i,
   style: /\b(portrait|posing|poses|wearing|jacket|shirt|suit|sherwani|kurta|outfit|fashion|style|sunglasses|traditional attire|hoodie|blazer)\b/i,
-  off: /\b(working|worker|machine|wheelbarrow|vendor|selling|food|plate|dish|cooking|car engine|construction|baby|child|kid|toddler|dog|cat|cow|smoking|cigarette)\b/i,
+  off: /\b(painting|drawing|statue|sculpture|illustration|working|worker|machine|wheelbarrow|garden tool|vendor|selling|food|plate|dish|cooking|car engine|construction|baby|child|kid|toddler|dog|cat|cow|smoking|cigarette)\b/i,
 };
 function score(alt, who) {
   let s = 0;
   if (RX.person.test(alt)) s += 2;
   if (RX.style.test(alt)) s += 1.5;
-  if (RX.off.test(alt)) s -= 2;
+  if (RX.off.test(alt)) s -= 6;
   if (who === 'man') { if (RX.man.test(alt)) s += 4; if (RX.woman.test(alt) && !RX.man.test(alt)) return -99; if (RX.woman.test(alt)) s -= 2; }
   if (who === 'woman') { if (RX.woman.test(alt)) s += 4; if (RX.man.test(alt) && !RX.woman.test(alt)) return -99; if (RX.man.test(alt)) s -= 2; }
   if (who === 'couple' && RX.couple.test(alt)) s += 4;

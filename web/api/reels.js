@@ -88,7 +88,7 @@ export default async function handler(req, res) {
         .map(r => ({ ...r, fit: fit(r.title, q, req.query.who) }))
         .filter((r, _i, all) => r.fit >= 3 || (all.filter(x => x.fit >= 3).length < 6 && r.fit >= 2 && POSE.test(r.title)))
         // most relevant first, and within the same relevance the most viewed first
-        .sort((a, b) => Math.min(b.fit, 7) - Math.min(a.fit, 7) || b.views - a.views)
+        .sort((a, b) => (b.fit >= 5) - (a.fit >= 5) || b.views - a.views)
         .slice(0, 20)
         .map(({ fit: _f, ...r }) => r);
     }
