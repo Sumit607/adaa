@@ -1,0 +1,46 @@
+
+=== install and open
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.adaa.studio/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.adaa.studio/.MainActivity
+TotalTime: 2510
+WaitTime: 2512
+Complete
+grep: out/ui.xml: No such file or directory
+PASS: Home loads inside the app
+PASS: Home shows ideas for men
+--- what the app reports:
+--------- beginning of main
+12-10 19:23:19.579  2792  2792 I AdaaWeb : page finished https://adaa-flax.vercel.app/
+12-10 19:23:33.604  2792  4010 I AdaaWeb : page text  | Adaa Men ▾ Trending now December Wedding season Winter fits Snow trip Goa New Year Old money look Night street Cafe Mirror fit check Bike & car Christmas Popular places Taj Mahal Goa Manali Jaipur Udaipur Ladakh Varanasi Rishikesh Mumbai Kerala Hampi India Gate Events Wedding Haldi Birthday Diwali Holi Graduation New Year party Gym Office Rain Trending reels for men most viewed this year 4.7M Aesthetic Photo Alaparaigal 🤣| Wait till end | Share with your friends😂 #shorts #jennimj #ytshorts 3.2
+12-10 19:23:33.606  2792  4010 I AdaaWeb : page text  | Adaa Men ▾ Trending now December Wedding season Winter fits Snow trip Goa New Year Old money look Night street Cafe Mirror fit check Bike & car Christmas Popular places Taj Mahal Goa Manali Jaipur Udaipur Ladakh Varanasi Rishikesh Mumbai Kerala Hampi India Gate Events Wedding Haldi Birthday Diwali Holi Graduation New Year party Gym Office Rain Trending reels for men most viewed this year 4.7M Aesthetic Photo Alaparaigal 🤣| Wait till end | Share with your friends😂 #shorts #jennimj #ytshorts 3.2
+
+=== Search a monument
+PASS: Taj Mahal results open
+
+=== Reels play inside Adaa
+PASS: Reel player opens
+PASS: Reel stays inside Adaa
+
+=== Copy a photo with the camera guide
+PASS: Photo page opens
+PASS: Camera opens with the photo guide
+PASS: Volume button takes the photo into the editor
+
+=== Editor: enhance, grade, save to gallery
+PASS: Sample photo opens
+PASS: Save puts the photo in Pictures/Adaa
+
+=== Instagram hashtag opens outside the app
+PASS: Goa results open
+PASS: Instagram link opens outside Adaa
+PASS: Adaa still running
+
+=== Stress test inside the app
+PASS: Monkey finished without a crash
+PASS: No crash in logcat
+
+RESULT: 0 failure(s)
