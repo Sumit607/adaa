@@ -1,0 +1,13 @@
+HTTP/2 502 
+age: 0
+cache-control: no-store
+content-type: application/json; charset=utf-8
+date: Thu, 10 Dec 2026 20:06:29 GMT
+etag: W/"3e-L6dgQsL/j5UyNxTM6hDuQbvrmLg"
+permissions-policy: camera=(self)
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-vercel-cache: MISS
+x-vercel-id: iad1::iad1::vq2c6-1796933188240-790d998d9c01
+content-length: 62
+

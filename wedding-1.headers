@@ -1,0 +1,14 @@
+HTTP/2 200 
+age: 13
+cache-control: public, max-age=31536000, immutable
+content-type: image/jpeg
+date: Thu, 10 Dec 2026 20:06:32 GMT
+etag: W/"146d7-eK3AbGihZ8R2oiqqn+oBkZ8AV9A"
+permissions-policy: camera=(self)
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-adaa-maker: pollinations
+x-vercel-cache: HIT
+x-vercel-id: iad1::iad1::jq229-1796933205587-ca66bf73f422
+content-length: 83671
+
