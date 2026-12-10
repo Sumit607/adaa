@@ -24,6 +24,28 @@ async function search(key, query, page, orientation) {
   return r.json();
 }
 
+// How well a photo fits, from Unsplash's description of it.
+const RX = {
+  man: /\b(man|men|boy|boys|guy|guys|groom|male|gentleman|his|he)\b/i,
+  woman: /\b(woman|women|girl|girls|lady|bride|female|her|she)\b/i,
+  couple: /\b(couple|bride and groom|man and (a )?woman|woman and (a )?man|two people|holding hands)\b/i,
+  friends: /\b(friends|group|people|men|women|boys|girls)\b/i,
+  person: /\b(person|people|man|men|woman|women|boy|girl|guy|groom|bride|couple|friends|standing|sitting|walking|posing|poses|wearing|portrait|selfie|silhouette)\b/i,
+  style: /\b(portrait|posing|poses|wearing|jacket|shirt|suit|sherwani|kurta|outfit|fashion|style|sunglasses|traditional attire|hoodie|blazer)\b/i,
+  off: /\b(working|worker|machine|wheelbarrow|vendor|selling|food|plate|dish|cooking|car engine|construction|baby|child|kid|toddler|dog|cat|cow|smoking|cigarette)\b/i,
+};
+function score(alt, who) {
+  let s = 0;
+  if (RX.person.test(alt)) s += 2;
+  if (RX.style.test(alt)) s += 1.5;
+  if (RX.off.test(alt)) s -= 2;
+  if (who === 'man') { if (RX.man.test(alt)) s += 4; if (RX.woman.test(alt) && !RX.man.test(alt)) return -99; if (RX.woman.test(alt)) s -= 2; }
+  if (who === 'woman') { if (RX.woman.test(alt)) s += 4; if (RX.man.test(alt) && !RX.woman.test(alt)) return -99; if (RX.man.test(alt)) s -= 2; }
+  if (who === 'couple' && RX.couple.test(alt)) s += 4;
+  if (who === 'friends' && RX.friends.test(alt)) s += 3;
+  return s;
+}
+
 const utm = 'utm_source=adaa&utm_medium=referral';
 const withUtm = url => url + (url.includes('?') ? '&' : '?') + utm;
 
@@ -51,16 +73,18 @@ export default async function handler(req, res) {
   if (!key) { res.status(503).send(JSON.stringify({ error: 'not_configured' })); return; }
   if (!q) { res.status(400).send(JSON.stringify({ error: 'no_query' })); return; }
 
-  // Ask for the place with the person in it first ("taj mahal man"), then fill up with the place alone.
+  // Ask for posed photos of the person at the place first ("taj mahal man portrait"), then the person
+  // at the place, then the place alone. Results are then ranked by what the photo shows.
   const tries = [];
-  const hasWho = who && WHO[who].some(w => q.includes(w));
-  if (who && !hasWho) tries.push([`${q} ${WHO[who][0]}`, 'portrait']);
+  const hasWho = who && WHO[who].some(w => q.split(' ').includes(w));
+  if (who && !hasWho) tries.push([`${q} ${WHO[who][0]} portrait`, 'portrait'], [`${q} ${WHO[who][0]}`, 'portrait']);
+  else tries.push([`${q} portrait`, 'portrait']);
   tries.push([q, 'portrait']);
-  if (page === 1) tries.push([q, null]);
 
   const seen = new Set();
   const out = [];
-  let total = 0, used = [];
+  let total = 0;
+  const used = [];
   try {
     for (const [query, orientation] of tries) {
       const d = await search(key, query, page, orientation);
@@ -69,15 +93,21 @@ export default async function handler(req, res) {
       for (const p of d.results || []) {
         if (p.premium || p.plus || seen.has(p.id)) continue; // Unsplash+ photos can't be shown for free
         seen.add(p.id);
-        out.push(shape(p));
+        const ph = shape(p);
+        ph.score = score(ph.alt, who) + (tries.length - tries.findIndex(t => t[0] === query)) * 0.5;
+        if (ph.score > -50) out.push(ph);
       }
-      if (out.length >= 24) break;
+      if (out.filter(x => x.score >= 4).length >= 24) break;
     }
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
     res.status(e.status === 403 ? 429 : 502).send(JSON.stringify({ error: e.status === 403 ? 'rate_limited' : 'upstream', detail: e.message }));
     return;
   }
+  // people first (the right people first of all), places without people after, at most a third of the list
+  out.sort((a, b) => b.score - a.score);
+  const people = out.filter(x => x.score >= 2), rest = out.filter(x => x.score < 2);
+  const photos = people.concat(rest.slice(0, Math.max(6, Math.ceil(people.length / 2)))).map(({ score: _s, ...x }) => x);
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400');
-  res.status(200).send(JSON.stringify({ q, who, page, more: page < Math.min(total, 10), queries: used, photos: out }));
+  res.status(200).send(JSON.stringify({ q, who, page, more: page < Math.min(total, 10), queries: used, photos }));
 }

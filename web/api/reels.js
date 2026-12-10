@@ -9,6 +9,34 @@ function clean(s, max = 60) {
   return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}\s'&-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
+// How well a video title fits the search: about the place/event, about posing or shooting, for the right people.
+const POSE = /\b(pose|poses|posing|photo|photos|photoshoot|photography|pic|pics|click|clicks|reel|reels|shoot|outfit|look|style|ideas?)\b/i;
+const OFF = /news|\b(chatgpt|gemini|prompt|ai photo|song|songs|music|diy|craft|cardboard|editing|edit codes?|bangles|school|bag|recipe|vlog|news|prank|cosplay|iphone|samsung|tutorial app)\b/i;
+const BOYS = /\b(boy|boys|men|man|mens|men's|guy|guys|groom|dulha|male|sherwani)\b/i;
+const GIRLS = /\b(girl|girls|women|woman|ladies|kurti|lehenga|saree|bride|dulhan|female)\b/i;
+// a place is also its scenery: Goa reels say "beach", Manali reels say "snow" or "mountains"
+const ALSO = {
+  goa: ['beach', 'sea'], gokarna: ['beach'], pondicherry: ['beach'], kerala: ['beach', 'backwater', 'houseboat'],
+  manali: ['snow', 'mountain', 'mountains', 'himachal', 'hills'], shimla: ['snow', 'mountain', 'hills'], ladakh: ['mountain', 'mountains', 'bike', 'leh'],
+  rishikesh: ['ganga', 'river', 'mountain'], darjeeling: ['tea', 'mountain', 'hills'], udaipur: ['palace', 'lake'], jaipur: ['fort', 'palace', 'pink city'],
+  varanasi: ['ghat', 'ganga', 'banaras'], mumbai: ['marine drive', 'gateway', 'sea'], delhi: ['india gate', 'qutub'], hampi: ['temple', 'ruins'],
+  cafe: ['coffee', 'restaurant'], wedding: ['shaadi', 'groom', 'dulha', 'sherwani', 'baraat'], birthday: ['cake'], gym: ['workout', 'fitness'],
+};
+function fit(title, q, who) {
+  const t = title.toLowerCase();
+  const base = q.split(' ').filter(w => w.length > 2 && !['photo', 'poses', 'pose', 'for', 'the', 'and', 'portrait', 'street', 'style'].includes(w));
+  const words = base.concat(...base.map(w => ALSO[w] || []));
+  let s = 0;
+  const hits = words.filter(w => t.includes(w)).length;
+  if (words.length) s += hits ? 3 + hits : 0; else s += 3;
+  if (POSE.test(t)) s += 2;
+  if (OFF.test(t)) s -= 4;
+  if (who === 'man') { if (BOYS.test(t)) s += 2; if (GIRLS.test(t) && !BOYS.test(t)) s -= 4; }
+  if (who === 'woman') { if (GIRLS.test(t)) s += 2; if (BOYS.test(t) && !GIRLS.test(t)) s -= 4; }
+  if (who === 'couple' && /\b(couple|pre ?wedding)\b/i.test(t)) s += 2;
+  return s;
+}
+
 function seconds(iso) {
   const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso || '');
   return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
@@ -40,7 +68,7 @@ export default async function handler(req, res) {
   try {
     const s = await yt('search', {
       part: 'id', q: query, type: 'video', videoDuration: 'short', videoEmbeddable: 'true',
-      maxResults: '30', order: 'relevance', publishedAfter: since, regionCode: 'IN', safeSearch: 'strict',
+      maxResults: '50', order: 'relevance', publishedAfter: since, regionCode: 'IN', safeSearch: 'strict',
     }, key);
     const ids = (s.items || []).map(i => i.id && i.id.videoId).filter(Boolean);
     let reels = [];
@@ -57,8 +85,12 @@ export default async function handler(req, res) {
           thumb: `https://i.ytimg.com/vi/${i.id}/hqdefault.jpg`,
         }))
         .filter(r => r.secs > 0 && r.secs <= 180)
-        .sort((a, b) => b.views - a.views)
-        .slice(0, 20);
+        .map(r => ({ ...r, fit: fit(r.title, q, req.query.who) }))
+        .filter((r, _i, all) => r.fit >= 3 || (all.filter(x => x.fit >= 3).length < 6 && r.fit >= 2 && POSE.test(r.title)))
+        // most relevant first, and within the same relevance the most viewed first
+        .sort((a, b) => Math.min(b.fit, 7) - Math.min(a.fit, 7) || b.views - a.views)
+        .slice(0, 20)
+        .map(({ fit: _f, ...r }) => r);
     }
     res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=43200');
     res.status(200).send(JSON.stringify({ q, query, reels }));
