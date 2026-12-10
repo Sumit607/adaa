@@ -269,7 +269,7 @@ function homePage() {
   page.append(chips(T.places, p => (location.hash = '#/s/' + encodeURIComponent(p))));
   page.append(sectionHead('Events'));
   page.append(chips(T.events, p => (location.hash = '#/s/' + encodeURIComponent(p))));
-  page.append(reelsRow('aesthetic', `Trending reels for ${w.label.toLowerCase()}`));
+  page.append(reelsRow({ man: 'boys', woman: 'girls', couple: 'couple', friends: 'friends' }[w.id], `Trending reels for ${w.label.toLowerCase()}`));
   const feedQueries = T.trends.slice(0, 3).map(t => trendPhotoQuery(t));
   page.append(photoGrid(feedQueries, { title: 'Photo ideas for you', sub: 'trending this month' }));
   app.append(page);
