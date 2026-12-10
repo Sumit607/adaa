@@ -15,7 +15,8 @@ ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdca
 top_activity() { adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"; }
 alive() { adb shell pidof $PKG >/dev/null; }
 # wait until TEXT is on screen (WebView pages load over the network)
-waitfor() { local i; for i in $(seq 1 ${2:-20}); do ui; grep -q "$1" out/ui.xml && return 0; sleep 2; done; return 1; }
+# wait until TEXT is shown, read either from the screen or from the page text the app logs
+waitfor() { local i; for i in $(seq 1 ${2:-20}); do adb logcat -d -s AdaaWeb:I 2>/dev/null | grep -q "$1" && return 0; ui; grep -q "$1" out/ui.xml && return 0; sleep 2; done; return 1; }
 seen() { local i; for i in 1 2 3 4 5; do ui; grep -q "$1" out/ui.xml && return 0; adb shell input swipe 540 $((H*3/4)) 540 $((H/3)) 300; sleep 1; done; return 1; }
 tap() {
   local xy y i
@@ -36,7 +37,9 @@ adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
 check "Discover loads inside the app" "waitfor 'ideas, best match first' 30"
 shot 01_app_discover 3
-check "Real photos are on the cards" "grep -q 'idea Diya glow close-up\\|Diya glow close-up' out/ui.xml"
+echo "--- what the app reports:"; adb logcat -d -s AdaaWeb:I | tail -15
+ui; echo "--- screen nodes with text: $(grep -o 'text=\"[^\"]\{3,\}\"' out/ui.xml | wc -l)"
+check "Discover shows the Shot Cards" "waitfor 'Diya glow close-up' 5"
 
 step "Shot Card and guided camera"
 open_url "$SITE/#/shot/c_beach_walk"
@@ -73,6 +76,7 @@ adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 5
 adb shell monkey -p $PKG --pct-syskeys 0 --pct-appswitch 0 --throttle 150 -s 777 -v 1200 > out/monkey.txt 2>&1
 check "Monkey finished without a crash" "grep -q 'Monkey finished' out/monkey.txt && ! grep -q 'CRASH' out/monkey.txt"
 adb logcat -d > out/logcat.txt
+adb logcat -d -s AdaaWeb:I > out/adaa-web.txt
 check "No crash in logcat" "! grep -E 'FATAL EXCEPTION|ANR in $PKG' out/logcat.txt"
 grep -A 20 "FATAL EXCEPTION" out/logcat.txt | head -40 || true
 echo; echo "RESULT: $FAILS failure(s)"

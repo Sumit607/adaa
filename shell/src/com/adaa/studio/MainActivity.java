@@ -12,6 +12,10 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.util.Log;
+import android.webkit.ConsoleMessage;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceResponse;
 import android.view.KeyEvent;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -34,6 +38,7 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
     static final String HOME = "https://adaa-flax.vercel.app/";
     static final String HOST = "adaa-flax.vercel.app";
+    static final String TAG = "AdaaWeb";
     private static final int REQ_CAMERA = 1, REQ_FILE = 2;
 
     private WebView web;
@@ -68,7 +73,29 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView v, String url) {
+                Log.i(TAG, "page finished " + url);
+                // report what each screen shows (2.5 s and 7 s after it opens) for the automated phone test
+                v.evaluateJavascript("if(!window.__adaaProbe){window.__adaaProbe=1;var f=function(){[2500,7000].forEach(function(t){setTimeout(function(){"
+                        + "AdaaNative.logText(location.hash+' | '+document.body.innerText.replace(/\\s+/g,' ').slice(0,500))},t)})};"
+                        + "window.addEventListener('hashchange',f);window.addEventListener('click',f);f();}", null);
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse res) {
+                Log.w(TAG, "http " + res.getStatusCode() + " " + r.getUrl());
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                Log.e(TAG, "web page process ended, reloading");
+                recreate();
+                return true;
+            }
+
+            @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                Log.w(TAG, "load error " + e.getErrorCode() + " " + e.getDescription() + " " + r.getUrl());
                 if (r.isForMainFrame()) {
                     v.loadDataWithBaseURL(null, "<body style='background:#0F0F14;color:#F3F3F7;font-family:sans-serif;padding:40px 24px'>"
                             + "<h2>No connection</h2><p>Adaa needs the internet the first time it opens. Connect and tap retry.</p>"
@@ -77,6 +104,12 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                Log.i(TAG, "console " + m.messageLevel() + ": " + m.message() + " (" + m.sourceId() + ":" + m.lineNumber() + ")");
+                return true;
+            }
+
             @Override
             public void onPermissionRequest(PermissionRequest request) {
                 for (String res : request.getResources()) {
@@ -113,6 +146,15 @@ public class MainActivity extends Activity {
         if (in != null && in.getData() != null && HOST.equals(in.getData().getHost())) start = in.getData().toString();
         if (b != null) web.restoreState(b);
         else web.loadUrl(start);
+    }
+
+    /** An Adaa link opened while the app is already running goes to that page. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        Uri u = intent.getData();
+        if (u != null && HOST.equals(u.getHost())) web.loadUrl(u.toString());
     }
 
     @Override
@@ -222,6 +264,11 @@ public class MainActivity extends Activity {
                 startActivity(chooser);
             } catch (Exception ignored) {
             }
+        }
+
+        @JavascriptInterface
+        public void logText(String text) {
+            Log.i(TAG, "page text " + text);
         }
 
         @JavascriptInterface
