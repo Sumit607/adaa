@@ -63,28 +63,60 @@ function prompt(t, who, v) {
 }
 
 
+// Free image makers, tried in order:
+//  1. Cloudflare Workers AI (FLUX) - free daily allowance, no card; needs CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_AI_TOKEN
+//  2. Vercel AI Gateway (gpt-image) - only works once a card is on the Vercel account
+//  3. Pollinations (FLUX) - free, no key, slower
+async function cloudflare(text, seed) {
+  const acc = process.env.CLOUDFLARE_ACCOUNT_ID, tok = process.env.CLOUDFLARE_AI_TOKEN;
+  if (!acc || !tok) return null;
+  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/ai/run/@cf/black-forest-labs/flux-1-schnell`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: text, steps: 8, seed }),
+  });
+  if (!r.ok) throw new Error('cloudflare ' + r.status + ' ' + (await r.text()).slice(0, 200));
+  const d = await r.json();
+  const b64 = d.result && d.result.image;
+  return b64 ? Buffer.from(b64, 'base64') : null;
+}
+async function gateway(text, req) {
+  const token = req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
+  if (!token) return null;
+  const r = await fetch('https://ai-gateway.vercel.sh/v1/images/generations', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: 'openai/gpt-image-2', prompt: text, n: 1, size: '1024x1536', quality: 'medium', output_format: 'jpeg' }),
+  });
+  if (!r.ok) throw new Error('gateway ' + r.status);
+  const d = await r.json();
+  const b64 = d.data && d.data[0] && d.data[0].b64_json;
+  return b64 ? Buffer.from(b64, 'base64') : null;
+}
+async function pollinations(text, seed) {
+  const u = `https://image.pollinations.ai/prompt/${encodeURIComponent(text)}?width=832&height=1216&model=flux&nologo=true&seed=${seed}`;
+  const r = await fetch(u, { headers: { 'User-Agent': 'Adaa/3 (+https://adaa-flax.vercel.app)' } });
+  if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/')) throw new Error('pollinations ' + r.status);
+  return Buffer.from(await r.arrayBuffer());
+}
+
 export default async function handler(req, res) {
   const t = String(req.query.t || '');
   const who = PEOPLE[req.query.who] ? req.query.who : 'man';
   const v = Math.min(Math.max(parseInt(req.query.v, 10) || 0, 0), POSES.length - 1);
   if (!TOPICS[t]) { res.status(404).json({ error: 'unknown_topic' }); return; }
-  const token = req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY;
-  if (!token) { res.status(503).json({ error: 'not_configured' }); return; }
-  try {
-    const r = await fetch('https://ai-gateway.vercel.sh/v1/images/generations', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'openai/gpt-image-2', prompt: prompt(t, who, v), n: 1, size: '1024x1536', quality: 'medium', output_format: 'jpeg' }),
-    });
-    if (!r.ok) { res.setHeader('Cache-Control', 'no-store'); res.status(502).json({ error: 'gateway', status: r.status, detail: (await r.text()).slice(0, 300) }); return; }
-    const d = await r.json();
-    const b64 = d.data && d.data[0] && d.data[0].b64_json;
-    if (!b64) { res.setHeader('Cache-Control', 'no-store'); res.status(502).json({ error: 'no_image' }); return; }
-    res.setHeader('Content-Type', 'image/jpeg');
-    res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable');
-    res.status(200).send(Buffer.from(b64, 'base64'));
-  } catch (e) {
-    res.setHeader('Cache-Control', 'no-store');
-    res.status(502).json({ error: 'failed', detail: String(e.message || e) });
+  const text = prompt(t, who, v);
+  const seed = [...(t + who + v)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 100000;
+  const errors = [];
+  for (const [name, make] of [['cloudflare', () => cloudflare(text, seed)], ['gateway', () => gateway(text, req)], ['pollinations', () => pollinations(text, seed)]]) {
+    try {
+      const img = await make();
+      if (!img) continue;
+      res.setHeader('Content-Type', img[0] === 0x89 ? 'image/png' : 'image/jpeg');
+      res.setHeader('X-Adaa-Maker', name);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable');
+      res.status(200).send(img);
+      return;
+    } catch (e) { errors.push(String(e.message || e)); }
   }
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(502).json({ error: 'failed', detail: errors });
 }

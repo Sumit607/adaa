@@ -1,0 +1,22 @@
+name: Fetch AI sample photos
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download samples from the live site
+        run: |
+          mkdir -p s && cd s
+          for x in "taj-mahal 0" "goa 2" "wedding 1" "manali 3"; do
+            set -- $x
+            curl -s -D "$1-$2.headers" -o "$1-$2.jpg" --max-time 120 "https://adaa-flax.vercel.app/api/ai?t=$1&who=man&v=$2" || true
+            echo "$1-$2: $(head -1 $1-$2.headers) $(grep -i x-adaa-maker $1-$2.headers) $(file -b $1-$2.jpg | cut -c1-40)"
+            sleep 16
+          done
+      - name: Publish to the samples branch
+        run: |
+          cd s && git init -q && git checkout -q -b samples && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm samples
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" samples
