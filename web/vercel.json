@@ -1,0 +1,16 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/apk", "destination": "/Adaa.apk", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "Cache-Control", "value": "no-cache" },
+      { "key": "Permissions-Policy", "value": "camera=(self)" }
+    ] },
+    { "source": "/Adaa.apk", "headers": [
+      { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+      { "key": "Content-Disposition", "value": "attachment; filename=Adaa.apk" }
+    ] }
+  ]
+}

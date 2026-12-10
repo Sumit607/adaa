@@ -2,7 +2,7 @@ name: Build and test Adaa
 
 on:
   push:
-    paths-ignore: ['photos/**', '.github/workflows/photos.yml']
+    paths: ['app/**', 'ci/**', '.github/workflows/test.yml']
   workflow_dispatch:
 
 permissions:
