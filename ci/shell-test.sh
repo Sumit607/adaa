@@ -58,8 +58,9 @@ check "Sample photo opens" "waitfor 'Hold the photo to compare' 30"
 tap "enhance HD Boost"; sleep 6
 tap "Grade"; sleep 3
 shot 05_editor_grade 1
-tap "Save"; sleep 8
-check "Save puts the photo in Pictures/Adaa" "adb shell ls /sdcard/Pictures/Adaa/ | grep -q Adaa_"
+tap "Save"
+saved() { local i; for i in $(seq 1 20); do adb shell ls /sdcard/Pictures/Adaa/ 2>/dev/null | grep -q Adaa_ && return 0; sleep 2; done; return 1; }
+check "Save puts the photo in Pictures/Adaa" "saved"
 shot 06_saved 1
 
 step "Find inspiration opens YouTube outside the app"
