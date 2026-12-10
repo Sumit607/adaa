@@ -1,0 +1,16 @@
+PASS: Live photo search works (HTTP 200)
+PASS: Live reels search works (HTTP 200)
+PASS: No women-only photos at the top for men (0/12)
+PASS: Taj Mahal top photos show men (8/12)
+PASS: Taj Mahal reels are about the Taj (10/10)
+PASS: Home shows photos in 0.7s
+PASS: Ideas are for men by default
+PASS: Trending now has 8+ topics
+PASS: Home has trending reels
+PASS: Home photo grid has 10+ photos
+PASS: Home photos are live Unsplash photos
+PASS: Search opens the results page
+PASS: Taj Mahal has reels
+PASS: Taj Mahal has 10+ photos
+PASS: Instagram hashtag opens #tajmahal
+PASS: Scrolling loads more photos (39 -> 123)
