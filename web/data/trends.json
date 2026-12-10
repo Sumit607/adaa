@@ -15,7 +15,8 @@
     "weddingseason",
     "indianwedding",
     "weddingvibes"
-   ]
+   ],
+   "ai": "wedding"
   },
   {
    "id": "winter",
@@ -28,7 +29,8 @@
     "winterfashion",
     "winteroutfit",
     "ootd"
-   ]
+   ],
+   "ai": "winter-fits"
   },
   {
    "id": "snow",
@@ -41,7 +43,8 @@
     "manali",
     "snow",
     "himachal"
-   ]
+   ],
+   "ai": "manali"
   },
   {
    "id": "goa",
@@ -54,7 +57,8 @@
     "goa",
     "goadiaries",
     "goavibes"
-   ]
+   ],
+   "ai": "goa"
   },
   {
    "id": "oldmoney",
@@ -69,7 +73,8 @@
     "oldmoney",
     "oldmoneyaesthetic",
     "classy"
-   ]
+   ],
+   "ai": "old-money"
   },
   {
    "id": "night",
@@ -82,7 +87,8 @@
     "nightphotography",
     "streetphotography",
     "cinematic"
-   ]
+   ],
+   "ai": "night-street"
   },
   {
    "id": "cafe",
@@ -95,7 +101,8 @@
     "cafe",
     "cafevibes",
     "coffeetime"
-   ]
+   ],
+   "ai": "cafe"
   },
   {
    "id": "mirror",
@@ -108,7 +115,8 @@
     "fitcheck",
     "mirrorselfie",
     "ootd"
-   ]
+   ],
+   "ai": "mirror-fit-check"
   },
   {
    "id": "bike",
@@ -122,7 +130,8 @@
     "bikelife",
     "carphotography",
     "royalenfield"
-   ]
+   ],
+   "ai": "bike-car"
   },
   {
    "id": "christmas",
@@ -135,7 +144,8 @@
     "christmas",
     "christmasvibes",
     "winterlights"
-   ]
+   ],
+   "ai": "christmas"
   }
  ],
  "places": [
@@ -163,5 +173,123 @@
   "Gym",
   "Office",
   "Rain"
- ]
+ ],
+ "looks": {
+  "taj-mahal": {
+   "man": "men linen shirt",
+   "woman": "women anarkali kurta"
+  },
+  "goa": {
+   "man": "men printed resort shirt",
+   "woman": "women beach co-ord set"
+  },
+  "manali": {
+   "man": "men puffer jacket",
+   "woman": "women long coat"
+  },
+  "jaipur": {
+   "man": "men kurta nehru jacket",
+   "woman": "women block print kurta set"
+  },
+  "udaipur": {
+   "man": "men pastel linen shirt",
+   "woman": "women pastel lehenga"
+  },
+  "ladakh": {
+   "man": "men riding jacket",
+   "woman": "women denim jacket"
+  },
+  "varanasi": {
+   "man": "men kurta pyjama",
+   "woman": "women cotton saree"
+  },
+  "rishikesh": {
+   "man": "men linen shirt",
+   "woman": "women boho kurti"
+  },
+  "mumbai": {
+   "man": "men overshirt",
+   "woman": "women satin dress"
+  },
+  "kerala": {
+   "man": "men white linen shirt",
+   "woman": "women kasavu saree"
+  },
+  "hampi": {
+   "man": "men linen trousers",
+   "woman": "women cotton dress"
+  },
+  "india-gate": {
+   "man": "men blazer",
+   "woman": "women trench coat"
+  },
+  "wedding": {
+   "man": "men sherwani",
+   "woman": "women lehenga"
+  },
+  "haldi": {
+   "man": "men yellow kurta",
+   "woman": "women yellow lehenga"
+  },
+  "birthday": {
+   "man": "men party shirt",
+   "woman": "women party dress"
+  },
+  "diwali": {
+   "man": "men silk kurta",
+   "woman": "women silk saree"
+  },
+  "holi": {
+   "man": "men white kurta",
+   "woman": "women white kurta"
+  },
+  "graduation": {
+   "man": "men formal shirt",
+   "woman": "women formal dress"
+  },
+  "new-year-party": {
+   "man": "men party blazer",
+   "woman": "women sequin dress"
+  },
+  "gym": {
+   "man": "men gym t-shirt joggers",
+   "woman": "women gym co-ord set"
+  },
+  "office": {
+   "man": "men suit",
+   "woman": "women pantsuit"
+  },
+  "rain": {
+   "man": "men trench coat",
+   "woman": "women trench coat"
+  },
+  "cafe": {
+   "man": "men knit polo",
+   "woman": "women linen dress"
+  },
+  "old-money": {
+   "man": "men cable knit sweater",
+   "woman": "women cardigan"
+  },
+  "winter-fits": {
+   "man": "men overcoat",
+   "woman": "women long coat"
+  },
+  "night-street": {
+   "man": "men leather jacket",
+   "woman": "women leather jacket"
+  },
+  "mirror-fit-check": {
+   "man": "men oversized shirt",
+   "woman": "women co-ord set"
+  },
+  "bike-car": {
+   "man": "men leather jacket",
+   "woman": "women denim jacket"
+  },
+  "christmas": {
+   "man": "men red sweater",
+   "woman": "women red knit dress"
+  }
+ }
 }

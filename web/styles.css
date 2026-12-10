@@ -202,3 +202,6 @@ input[type=range] { flex: 1; accent-color: var(--accent); }
 .adj span:first-child { width: 86px; }
 .adj span:last-child { width: 36px; text-align: right; color: var(--muted); font-size: 12px; }
 .crops { display: grid; gap: 8px; padding: 0 16px; }
+.reel.ai { width: 150px; aspect-ratio: 2 / 3; }
+.reel.ai::after { background: linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,.4)); }
+.reel.ai .views { background: rgba(0,0,0,.6); }

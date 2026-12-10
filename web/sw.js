@@ -1,6 +1,6 @@
 // Adaa service worker: always fetch the newest app when online (so updates arrive by themselves),
 // fall back to the saved copy when offline. Live search (/api) and photos go straight to the network.
-const CACHE = 'adaa-v2';
+const CACHE = 'adaa-v3';
 const SHELL = ['/', '/index.html', '/styles.css', '/js/app.js', '/js/ui.js', '/js/camera.js', '/js/editor.js', '/js/engine.js', '/js/logic.js',
   '/js/pose.js', '/js/worker.js', '/data/library.json', '/data/photos.json', '/data/trends.json', '/icon.svg', '/icon-192.png',
   '/manifest.webmanifest', '/img/sample.jpg'];

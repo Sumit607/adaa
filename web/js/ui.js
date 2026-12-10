@@ -46,15 +46,19 @@ export function openExternal(url) {
 
 export const utm = '?utm_source=adaa&utm_medium=referral';
 
-// "Photo: Name on Unsplash" with links, as the Unsplash guidelines ask
+// "Photo: Name on Unsplash / Pixabay" with links (as the sites ask), or a label for AI references
 export function credit(p, cls = 'credit') {
+  if (p.source === 'ai') return h('span', { class: cls }, 'AI reference photo · made by Adaa for pose ideas');
   const link = (url, text) => h('a', { href: url, target: '_blank', rel: 'noopener', onclick: e => { e.preventDefault(); e.stopPropagation(); openExternal(url); } }, text);
+  if (p.source === 'pixabay') return h('span', { class: cls }, 'Photo: ', link(p.profile, p.name), ' on ', link(p.page || 'https://pixabay.com/', 'Pixabay'));
   return h('span', { class: cls }, 'Photo: ', link(p.profile, p.name), ' on ', link('https://unsplash.com/' + utm, 'Unsplash'));
 }
 
+export const myntra = q => `https://www.myntra.com/${encodeURIComponent(q.trim().toLowerCase().replace(/\s+/g, '-'))}?rawQuery=${encodeURIComponent(q.trim())}`;
+
 // tells Unsplash a photo was used (Unsplash API guidelines)
 export function trackUse(p) {
-  if (p && p.dl) fetch('/api/track?u=' + encodeURIComponent(p.dl)).catch(() => {});
+  if (p && p.dl && p.source !== 'pixabay' && p.source !== 'ai') fetch('/api/track?u=' + encodeURIComponent(p.dl)).catch(() => {});
 }
 
 const svg = (d, extra = '') => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
@@ -75,6 +79,8 @@ export const ICON = {
   flip: svg('<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>'),
   timer: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'),
   ig: svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>'),
+  bag: svg('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+  sparkle: svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'),
   share: svg('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/>'),
 };
 export const icon = (name, cls = 'ic') => h('span', { class: cls, html: ICON[name] });

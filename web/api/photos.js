@@ -47,6 +47,29 @@ function score(alt, who) {
 }
 
 const utm = 'utm_source=adaa&utm_medium=referral';
+
+// Pixabay: lots of model photoshoots by Indian photographers. Results must be cached for 24 hours.
+async function pixabay(key, query, page) {
+  const u = new URL('https://pixabay.com/api/');
+  u.searchParams.set('key', key);
+  u.searchParams.set('q', query.slice(0, 100));
+  u.searchParams.set('image_type', 'photo');
+  u.searchParams.set('orientation', 'vertical');
+  u.searchParams.set('safesearch', 'true');
+  u.searchParams.set('order', 'popular');
+  u.searchParams.set('per_page', '40');
+  u.searchParams.set('page', String(page));
+  const r = await fetch(u);
+  if (!r.ok) throw Object.assign(new Error('pixabay ' + r.status), { status: r.status });
+  const d = await r.json();
+  return (d.hits || []).map(x => ({
+    id: 'px-' + x.id, w: x.imageWidth, h: x.imageHeight, color: '#2a2a33',
+    alt: x.tags || '', thumb: x.webformatURL, url: x.largeImageURL || x.webformatURL,
+    name: x.user, profile: `https://pixabay.com/users/${encodeURIComponent(x.user)}-${x.user_id}/`, page: x.pageURL,
+    source: 'pixabay',
+  }));
+}
+const MODEL = { man: 'male model', woman: 'female model', couple: 'couple photoshoot', friends: 'friends' };
 const withUtm = url => url + (url.includes('?') ? '&' : '?') + utm;
 
 function shape(p) {
@@ -61,6 +84,7 @@ function shape(p) {
     profile: withUtm(p.user.links.html),
     page: withUtm(p.links.html),
     dl: p.links.download_location,
+    source: 'unsplash',
   };
 }
 
@@ -70,7 +94,8 @@ export default async function handler(req, res) {
   const who = WHO[req.query.who] ? req.query.who : '';
   const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), 10);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  if (!key) { res.status(503).send(JSON.stringify({ error: 'not_configured' })); return; }
+  const pxKey = process.env.PIXABAY_API_KEY;
+  if (!key && !pxKey) { res.status(503).send(JSON.stringify({ error: 'not_configured' })); return; }
   if (!q) { res.status(400).send(JSON.stringify({ error: 'no_query' })); return; }
 
   // Ask for posed photos of the person at the place first ("taj mahal man portrait"), then the person
@@ -86,7 +111,23 @@ export default async function handler(req, res) {
   let total = 0;
   const used = [];
   try {
-    for (const [query, orientation] of tries) {
+    // Pixabay model photos (tag search), then Unsplash
+    if (pxKey) {
+      const pq = [`${q} ${MODEL[who] || 'model'}`, `${q} ${WHO[who] ? WHO[who][0] : ''}`.trim()];
+      for (const query of pq) {
+        let list = [];
+        try { list = await pixabay(pxKey, query, page); } catch { list = []; }
+        used.push('pixabay: ' + query);
+        for (const ph of list) {
+          if (seen.has(ph.id)) continue;
+          seen.add(ph.id);
+          ph.score = score(ph.alt, who) + (/\bmodel|fashion|style|pose|portrait|photoshoot\b/i.test(ph.alt) ? 2 : 0);
+          out.push(ph);
+        }
+        if (list.length >= 20) { total = Math.max(total, 5); break; }
+      }
+    }
+    for (const [query, orientation] of (key ? tries : [])) {
       const d = await search(key, query, page, orientation);
       used.push(query);
       total = Math.max(total, d.total_pages || 0);
@@ -95,9 +136,9 @@ export default async function handler(req, res) {
         seen.add(p.id);
         const ph = shape(p);
         ph.score = score(ph.alt, who) + (tries.length - tries.findIndex(t => t[0] === query)) * 0.5;
-        if (ph.score > -50) out.push(ph);
+        out.push(ph);
       }
-      if (out.filter(x => x.score >= 4).length >= 24) break;
+      if (out.filter(x => x.score >= 4).length >= 30) break;
     }
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
@@ -108,6 +149,6 @@ export default async function handler(req, res) {
   out.sort((a, b) => b.score - a.score);
   const people = out.filter(x => x.score >= 2), rest = out.filter(x => x.score >= 0 && x.score < 2);
   const photos = people.concat(rest.slice(0, Math.max(6, Math.ceil(people.length / 2)))).map(({ score: _s, ...x }) => x);
-  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400'); // Pixabay asks for 24h caching
   res.status(200).send(JSON.stringify({ q, who, page, more: page < Math.min(total, 10), queries: used, photos }));
 }

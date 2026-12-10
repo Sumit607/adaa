@@ -2,7 +2,7 @@
 // copy a shot with the guided camera, then edit, enhance and grade it.
 import * as L from './logic.js';
 import { poseCanvas } from './pose.js';
-import { S, h, cap, store, toast, openExternal, credit, trackUse, icon, native } from './ui.js';
+import { S, h, cap, store, toast, openExternal, credit, trackUse, icon, native, myntra } from './ui.js';
 import { cameraPage } from './camera.js';
 import { editorPage, pickPhoto } from './editor.js';
 
@@ -253,6 +253,51 @@ function instagramRow(q, extra = []) {
     h('div', { class: 'row' }, [...tags].slice(0, 7).map(t => h('button', { class: 'chip ig', type: 'button', onclick: () => openExternal(L.instagramTag(t)) }, icon('ig', 'ic xs'), '#' + t))));
 }
 
+// ------------------------------------------------------------------ AI model looks and shopping
+
+const slug = q => norm(q).replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function topicFor(q) {
+  const T = S.trends, looks = T.looks || {};
+  const t = trendFor(q);
+  if (t && t.ai) return t.ai;
+  const sq = slug(q);
+  if (looks[sq]) return sq;
+  return Object.keys(looks).find(k => sq.includes(k) || k.includes(sq) && sq.length > 3) || null;
+}
+function shopQuery(q) {
+  const topic = topicFor(q);
+  const gender = me().id === 'woman' ? 'woman' : 'man';
+  const look = topic && S.trends.looks[topic];
+  return look ? look[gender] : `${gender === 'woman' ? 'women' : 'men'} ${norm(q)} outfit`;
+}
+function shopButton(q, cls = 'btn ghost') {
+  const sq = shopQuery(q);
+  return h('button', { class: cls, type: 'button', 'aria-label': 'Shop this look on Myntra', onclick: () => openExternal(myntra(sq)) }, icon('bag', 'ic sm'), 'See the look on Myntra');
+}
+
+function aiRow(q, sub) {
+  const topic = topicFor(q);
+  if (!topic) return null;
+  const who = me().id;
+  const box = h('section', { class: 'ai-sec' });
+  const row = h('div', { class: 'reels' });
+  box.append(sectionHead('Model looks', sub || 'AI pose references'), row);
+  let alive = 4;
+  for (let v = 0; v < 4; v++) {
+    const p = { id: `ai-${topic}-${who}-${v}`, w: 1024, h: 1536, color: '#1d1d26', alt: `Model look ${v + 1}: ${cap(q)}`, url: `/api/ai?t=${topic}&who=${who}&v=${v}`, source: 'ai' };
+    p.thumb = p.url;
+    remember([p]);
+    const img = h('img', { src: p.url, alt: p.alt, decoding: 'async' });
+    const tile = h('a', { class: 'reel ai skel', href: '#/photo/' + encodeURIComponent(p.id), 'aria-label': 'model look ' + (v + 1),
+      onclick: () => sessionStorage.setItem('adaa.ctx', JSON.stringify({ q, ids: [] })) },
+      img, h('span', { class: 'views' }, icon('sparkle', 'ic xs'), 'AI'));
+    img.addEventListener('load', () => tile.classList.remove('skel'));
+    img.addEventListener('error', () => { tile.remove(); if (--alive === 0) box.remove(); });
+    row.append(tile);
+  }
+  return box;
+}
+
 // ------------------------------------------------------------------ Home
 
 function homePage() {
@@ -269,6 +314,7 @@ function homePage() {
   page.append(chips(T.places, p => (location.hash = '#/s/' + encodeURIComponent(p))));
   page.append(sectionHead('Events'));
   page.append(chips(T.events, p => (location.hash = '#/s/' + encodeURIComponent(p))));
+  page.append(aiRow(T.trends[0].label, T.trends[0].label) || '');
   page.append(reelsRow({ man: 'boys', woman: 'girls', couple: 'couple', friends: 'friends' }[w.id], `Trending reels for ${w.label.toLowerCase()}`));
   const feedQueries = T.trends.slice(0, 3).map(t => trendPhotoQuery(t));
   page.append(photoGrid(feedQueries, { title: 'Photo ideas for you', sub: 'trending this month' }));
@@ -290,7 +336,9 @@ function searchPage(q) {
   const photoQ = t ? trendPhotoQuery(t) : q;
   const reelQ = t ? t.reel : q;
   page.append(h('h1', { class: 'title' }, cap(q)));
+  page.append(aiRow(q) || '');
   page.append(reelsRow(reelQ));
+  page.append(h('div', { class: 'pad', style: 'margin-top:14px' }, shopButton(q)));
   page.append(instagramRow(t ? t.tags[0] : q, t ? t.tags : []));
   const place = L.adaaPlace(null, q);
   page.append(photoGrid(photoQ, { title: 'Photo ideas', sub: 'tap one to copy it' }));
@@ -329,6 +377,7 @@ function photoPage(id) {
   body.append(h('div', { class: 'btn-row' },
     h('button', { class: 'btn primary', type: 'button', onclick: () => { trackUse(p); S.pendingRef = p; location.hash = '#/camera/ref'; } }, icon('camera', 'ic sm'), 'Copy this shot'),
     h('button', { class: 'btn ghost', type: 'button', onclick: () => pickPhoto(tipShot(ctx.q, p)) }, icon('edit', 'ic sm'), 'Edit my photo')));
+  body.append(h('div', { style: 'margin-top:10px' }, shopButton(ctx.q || p.alt || '')));
   // practical tips from the closest pose guide in the library
   const s = tipShot(ctx.q, p);
   if (s) {
