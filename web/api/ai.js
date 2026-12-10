@@ -62,7 +62,6 @@ function prompt(t, who, v) {
     `4:5 vertical framing, natural skin tones, aesthetic film colour grade, high detail. No text, no watermark, no logos.`;
 }
 
-export const config = { maxDuration: 60 };
 
 export default async function handler(req, res) {
   const t = String(req.query.t || '');

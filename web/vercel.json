@@ -35,7 +35,20 @@
       ]
     }
   ],
-  "functions": { "api/*.js": { "maxDuration": 15 } },
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 60
+    },
+    "api/photos.js": {
+      "maxDuration": 15
+    },
+    "api/reels.js": {
+      "maxDuration": 15
+    },
+    "api/track.js": {
+      "maxDuration": 10
+    }
+  },
   "buildCommand": "echo \"{\\\"sha\\\":\\\"$VERCEL_GIT_COMMIT_SHA\\\"}\" > version.json",
   "outputDirectory": "."
 }
