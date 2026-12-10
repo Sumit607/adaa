@@ -1,0 +1,167 @@
+{
+ "updated": "2026-12",
+ "trends": [
+  {
+   "id": "wedding",
+   "label": "Wedding season",
+   "photo": {
+    "man": "indian groom sherwani",
+    "woman": "indian bride lehenga",
+    "couple": "indian wedding couple",
+    "friends": "indian wedding friends"
+   },
+   "reel": "wedding photo poses",
+   "tags": [
+    "weddingseason",
+    "indianwedding",
+    "weddingvibes"
+   ]
+  },
+  {
+   "id": "winter",
+   "label": "Winter fits",
+   "photo": {
+    "any": "winter outfit street style"
+   },
+   "reel": "winter outfit photo poses",
+   "tags": [
+    "winterfashion",
+    "winteroutfit",
+    "ootd"
+   ]
+  },
+  {
+   "id": "snow",
+   "label": "Snow trip",
+   "photo": {
+    "any": "snow mountain manali"
+   },
+   "reel": "manali snow photo poses",
+   "tags": [
+    "manali",
+    "snow",
+    "himachal"
+   ]
+  },
+  {
+   "id": "goa",
+   "label": "Goa New Year",
+   "photo": {
+    "any": "goa beach"
+   },
+   "reel": "goa photo poses",
+   "tags": [
+    "goa",
+    "goadiaries",
+    "goavibes"
+   ]
+  },
+  {
+   "id": "oldmoney",
+   "label": "Old money look",
+   "photo": {
+    "man": "old money style man",
+    "woman": "old money aesthetic woman",
+    "any": "old money aesthetic"
+   },
+   "reel": "old money aesthetic poses",
+   "tags": [
+    "oldmoney",
+    "oldmoneyaesthetic",
+    "classy"
+   ]
+  },
+  {
+   "id": "night",
+   "label": "Night street",
+   "photo": {
+    "any": "night street portrait neon"
+   },
+   "reel": "night photography poses",
+   "tags": [
+    "nightphotography",
+    "streetphotography",
+    "cinematic"
+   ]
+  },
+  {
+   "id": "cafe",
+   "label": "Cafe",
+   "photo": {
+    "any": "cafe portrait"
+   },
+   "reel": "cafe photo poses",
+   "tags": [
+    "cafe",
+    "cafevibes",
+    "coffeetime"
+   ]
+  },
+  {
+   "id": "mirror",
+   "label": "Mirror fit check",
+   "photo": {
+    "any": "mirror selfie outfit"
+   },
+   "reel": "mirror selfie poses",
+   "tags": [
+    "fitcheck",
+    "mirrorselfie",
+    "ootd"
+   ]
+  },
+  {
+   "id": "bike",
+   "label": "Bike & car",
+   "photo": {
+    "man": "man motorcycle",
+    "any": "car aesthetic portrait"
+   },
+   "reel": "bike photo poses",
+   "tags": [
+    "bikelife",
+    "carphotography",
+    "royalenfield"
+   ]
+  },
+  {
+   "id": "christmas",
+   "label": "Christmas",
+   "photo": {
+    "any": "christmas lights portrait"
+   },
+   "reel": "christmas photo poses",
+   "tags": [
+    "christmas",
+    "christmasvibes",
+    "winterlights"
+   ]
+  }
+ ],
+ "places": [
+  "Taj Mahal",
+  "Goa",
+  "Manali",
+  "Jaipur",
+  "Udaipur",
+  "Ladakh",
+  "Varanasi",
+  "Rishikesh",
+  "Mumbai",
+  "Kerala",
+  "Hampi",
+  "India Gate"
+ ],
+ "events": [
+  "Wedding",
+  "Haldi",
+  "Birthday",
+  "Diwali",
+  "Holi",
+  "Graduation",
+  "New Year party",
+  "Gym",
+  "Office",
+  "Rain"
+ ]
+}

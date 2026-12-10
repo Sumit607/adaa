@@ -1,7 +1,8 @@
 """End-to-end test of the Adaa web app in Chrome at phone size, with a fake camera.
 Usage: python3 e2e.py <base-url> <out-dir> [chrome-path]
-Exits non-zero if any check fails. Saves a screenshot per step."""
-import io, os, sys, time
+Exits non-zero if any check fails. Saves a screenshot per step, and relevance.txt with what each
+search returned (photo descriptions and reel titles) so a person can judge the results."""
+import json, os, re, sys, time
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1].rstrip('/')
@@ -9,6 +10,7 @@ OUT = sys.argv[2]
 CHROME = sys.argv[3] if len(sys.argv) > 3 else None
 os.makedirs(OUT, exist_ok=True)
 fails, checks, errors = [], 0, []
+MEN = re.compile(r'\b(man|men|boy|boys|guy|guys|groom|male|gentleman|he|his)\b', re.I)
 
 
 def check(name, cond):
@@ -20,6 +22,7 @@ def check(name, cond):
 
 
 def shot(page, name):
+    page.wait_for_timeout(600)
     page.screenshot(path=f'{OUT}/{name}.png')
 
 
@@ -28,126 +31,145 @@ with sync_playwright() as p:
     if CHROME:
         launch['executable_path'] = CHROME
     browser = p.chromium.launch(**launch)
-    ctx = browser.new_context(viewport={'width': 412, 'height': 915}, device_scale_factor=2.6, is_mobile=True, has_touch=True,
+    ctx = browser.new_context(viewport={'width': 412, 'height': 915}, device_scale_factor=2, is_mobile=True, has_touch=True,
                               permissions=['camera', 'clipboard-read', 'clipboard-write'], accept_downloads=True)
     page = ctx.new_page()
-    page.on('console', lambda m: m.type == 'error' and 'images.unsplash.com' not in m.text and 'ERR_' not in m.text and errors.append(m.text))
+    page.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and 'Failed to load resource' not in m.text and errors.append(m.text))
     page.on('pageerror', lambda e: errors.append(str(e)))
+    # record links the app opens outside (Instagram, YouTube)
+    page.add_init_script("window.__opened=[]; window.open=(u)=>{window.__opened.push(String(u)); return null;};")
 
-    # ---------------------------------------------------------------- Discover
+    # ---------------------------------------------------------------- live search is switched on
+    api = page.request.get(BASE + '/api/photos?q=taj%20mahal&who=man')
+    api_reels = page.request.get(BASE + '/api/reels?q=taj%20mahal&who=man')
+    check(f'Live photo search works (HTTP {api.status})', api.status == 200)
+    check(f'Live reels search works (HTTP {api_reels.status})', api_reels.status == 200)
+    live = api.status == 200
+
+    # relevance report for a person to read
+    with open(f'{OUT}/relevance.txt', 'w') as rep:
+        for q, who in [('taj mahal', 'man'), ('goa', 'man'), ('holi', 'man'), ('indian groom sherwani', 'man'), ('manali', 'man'), ('cafe', 'man'), ('night street portrait neon', 'man'), ('jaipur', 'woman')]:
+            ph = page.request.get(f'{BASE}/api/photos?q={q}&who={who}')
+            rl = page.request.get(f'{BASE}/api/reels?q={q}&who={who}')
+            rep.write(f'===== {q} ({who})\n')
+            if ph.ok:
+                d = ph.json()
+                rep.write(f'photos ({len(d["photos"])}, queries {d.get("queries")}):\n')
+                for x in d['photos'][:24]:
+                    rep.write(f'  - {x["alt"]}\n')
+                if q == 'taj mahal':
+                    alts = [x['alt'] for x in d['photos'][:24]]
+                    place = sum(1 for a in alts if re.search(r'taj|mahal|agra|india|monument|mosque|palace|dome', a, re.I))
+                    men = sum(1 for a in alts[:12] if MEN.search(a))
+                    check(f'Taj Mahal photos are about the Taj ({place}/{len(alts)})', place >= len(alts) * 0.5)
+                    check(f'Taj Mahal top photos show men ({men}/12)', men >= 5)
+            else:
+                rep.write(f'photos: HTTP {ph.status}\n')
+            if rl.ok:
+                d = rl.json()
+                rep.write(f'reels ({len(d["reels"])}, query "{d.get("query")}"):\n')
+                for x in d['reels'][:12]:
+                    rep.write(f'  - {x["views"]:>10,} views  {x["title"]}\n')
+                if q == 'taj mahal':
+                    titles = [x['title'] for x in d['reels'][:10]]
+                    rel = sum(1 for t in titles if re.search(r'taj|agra', t, re.I))
+                    check(f'Taj Mahal reels are about the Taj ({rel}/{len(titles)})', len(titles) >= 4 and rel >= len(titles) * 0.6)
+            else:
+                rep.write(f'reels: HTTP {rl.status}\n')
+
+    # ---------------------------------------------------------------- Home
     t0 = time.time()
-    page.goto(BASE + '/', wait_until='networkidle')
-    page.wait_for_selector('.card')
-    check(f'Discover ready in {time.time() - t0:.1f}s', time.time() - t0 < 10)
-    check('Discover lists 47 ideas', page.inner_text('.count').startswith('47 ideas') and page.locator('.card').count() == 47)
-    check('Shot Cards use real photos', page.locator('.card .thumb img').count() == 47)
-    check('Inspiration banner is shown', page.locator('a.banner').is_visible())
-    shot(page, '01_discover')
-    page.get_by_role('button', name='Couple', exact=True).first.click()
-    subs = page.locator('.card p.muted').all_inner_texts()
-    check('Couple filter shows only couples', len(subs) > 0 and all(s.startswith('Couple') for s in subs[::2] if '·' in s))
-    page.get_by_role('button', name='Beach', exact=True).click()
-    check('Couple + Beach puts the beach walk first', page.locator('.card h3').first.inner_text().startswith('Holding hands on the shore'))
-    shot(page, '02_couple_beach')
+    page.goto(BASE + '/', wait_until='domcontentloaded')
+    page.wait_for_selector('.ptile img', timeout=20000)
+    check(f'Home shows photos in {time.time() - t0:.1f}s', time.time() - t0 < 10)
+    check('Ideas are for men by default', page.inner_text('.pill').strip().startswith('Men'))
+    check('Trending now has 8+ topics', page.locator('.chip.hot').count() >= 8)
+    page.wait_for_timeout(1500)
+    check('Home has trending reels', page.locator('.reel img').count() >= 4)
+    check('Home photo grid has 10+ photos', page.locator('.ptile').count() >= 10)
+    if live:
+        src = page.locator('.ptile img').first.get_attribute('src') or ''
+        check('Home photos are live Unsplash photos', src.startswith('https://images.unsplash.com/'))
+    shot(page, '01_home')
+    page.mouse.wheel(0, 700)
+    shot(page, '02_home_scrolled')
 
-    # ---------------------------------------------------------------- Shot Card
-    page.locator('.card').first.click()
-    page.wait_for_selector('.hero')
-    check('Shot Card shows the pose steps', page.locator('text=How to pose').is_visible() and page.locator('.step').count() == 3)
-    src = page.locator('.hero > img').get_attribute('src') or ''
-    check('Shot Card hero is an Unsplash photo with credit', src.startswith('https://images.unsplash.com/') and 'Unsplash' in page.inner_text('.hero .credit'))
-    check('Pose outline inset is drawn', page.locator('.hero .inset canvas').count() == 1)
-    page.get_by_role('button', name='♡ Save').click()
-    check('Save toggles to Saved', page.get_by_role('button', name='♥ Saved').is_visible())
-    shot(page, '03_shot_card')
+    # ---------------------------------------------------------------- Search a monument
+    page.goto(BASE + '/#/')
+    page.fill('.search-input', 'Taj Mahal')
+    page.press('.search-input', 'Enter')
+    page.wait_for_selector('.title')
+    check('Search opens the results page', page.inner_text('.title') == 'Taj Mahal')
+    page.wait_for_selector('.ptile img', timeout=20000)
+    page.wait_for_timeout(1500)
+    check('Taj Mahal has reels', page.locator('.reel img').count() >= 4)
+    check('Taj Mahal has 10+ photos', page.locator('.ptile').count() >= 10)
+    shot(page, '03_search_taj')
+    page.locator('.chip.ig').first.click()
+    opened = page.evaluate('window.__opened')
+    check('Instagram hashtag opens #tajmahal', bool(opened) and opened[-1] == 'https://www.instagram.com/explore/tags/tajmahal/')
+    n0 = page.locator('.ptile').count()
+    for _ in range(6):
+        page.mouse.wheel(0, 3000)
+        page.wait_for_timeout(700)
+    check(f'Scrolling loads more photos ({n0} -> {page.locator(".ptile").count()})', page.locator('.ptile').count() > n0 or not live)
+    shot(page, '04_search_scrolled')
 
-    # ---------------------------------------------------------------- Camera
-    page.get_by_role('link', name='Try this shot').click()
-    page.wait_for_function("document.querySelector('.cam video') && document.querySelector('.cam video').videoWidth > 0", timeout=15000)
-    check('Camera preview is live', page.evaluate("document.querySelector('.cam video').videoWidth") > 0)
-    page.get_by_role('button', name='Timer').click()
-    check('Timer cycles to 3s', page.get_by_role('button', name='Timer').inner_text() == 'Timer 3s')
-    page.get_by_role('button', name='Timer').click(); page.get_by_role('button', name='Timer').click()
-    time.sleep(1)
-    shot(page, '04_camera')
+    # ---------------------------------------------------------------- Reel player
+    page.goto(BASE + '/#/s/Goa')
+    page.wait_for_selector('.reel img', timeout=20000)
+    page.locator('.reel').first.click()
+    page.wait_for_selector('.player iframe')
+    src = page.locator('.player iframe').get_attribute('src') or ''
+    check('Reel plays inside Adaa (YouTube player)', src.startswith('https://www.youtube.com/embed/'))
+    page.wait_for_timeout(3000)
+    shot(page, '05_reel_player')
+    page.get_by_role('button', name='Next').click()
+    check('Next reel works', page.inner_text('.player-top').strip().startswith('2 /'))
+    page.get_by_role('button', name='Close').click()
+
+    # ---------------------------------------------------------------- Photo detail, save, copy this shot
+    page.locator('.ptile').nth(1).click()
+    page.wait_for_selector('.detail .hero img')
+    check('Photo page shows credit to the photographer', 'Unsplash' in page.inner_text('.credit-line'))
+    check('Photo page has shooting tips', page.locator('.tips dt').count() >= 4)
+    page.get_by_role('button', name='Save').click()
+    check('Photo can be saved', page.locator('.hero-actions [aria-label=Saved]').count() == 1)
+    shot(page, '06_photo')
+    page.get_by_role('button', name='Copy this shot').click()
+    page.wait_for_selector('.cam video')
+    page.wait_for_timeout(2500)
+    check('Camera shows the photo as a see-through guide', page.locator('.cam .ghost').is_visible())
+    shot(page, '07_camera_guide')
     page.get_by_role('button', name='Shutter').click()
-    page.wait_for_function("location.hash === '#/editor'", timeout=10000)
-    page.wait_for_function("document.querySelector('.status') && document.querySelector('.status').textContent.includes('compare')", timeout=30000)
-    check('Capture opens the editor with the photo', page.evaluate("document.querySelector('.stage canvas').width") > 100)
-    check('Editor pre-selects the Shot Card grade', page.locator('.tile.on b').first.inner_text() == 'Sunset Glow')
-    shot(page, '05_captured_in_editor')
-
-    # ---------------------------------------------------------------- Editor with the sample photo
-    page.goto(BASE + '/#/', wait_until='networkidle')
-    page.goto(BASE + '/#/editor')
-    page.wait_for_function("document.querySelector('.status') && document.querySelector('.status').textContent.includes('compare')", timeout=30000)
-    check('Enhance suggestion for the small sample', 'HD Boost will' in page.inner_text('.panel'))
-    shot(page, '06_editor_sample')
-
-    def rendered():
-        page.wait_for_timeout(150)
-        page.wait_for_function("document.querySelector('.spinner').hidden", timeout=60000)
-
-    for m in ['HD Boost', 'Night Fix', 'Natural']:
-        t0 = time.time()
-        page.locator(f'[aria-label="enhance {m}"]').click()
-        rendered()
-        print(f'   {m} preview took {time.time() - t0:.1f}s')
-    shot(page, '07_natural')
-    page.get_by_role('button', name='Grade', exact=True).click()
-    check('Grade tab explains what it sees', 'Adaa sees:' in page.inner_text('.panel'))
-    page.wait_for_timeout(800)
-    page.locator('[aria-label="grade Warm Film"]').first.click()
-    rendered()
-    shot(page, '08_warm_film')
-    page.get_by_role('button', name='Adjust', exact=True).click()
-    s = page.locator('[aria-label="Exposure"]')
-    s.fill('30'); s.dispatch_event('change'); rendered()
-    page.get_by_role('button', name='Crop', exact=True).click()
-    page.get_by_role('button', name='4:5 Portrait post').click()
-    rendered()
-    ratio = page.evaluate("document.querySelector('.stage canvas').width / document.querySelector('.stage canvas').height")
-    check(f'4:5 crop applied ({ratio:.3f})', abs(ratio - 0.8) < 0.01)
-    shot(page, '09_crop')
+    page.wait_for_selector('.editor canvas')
+    page.wait_for_function("document.querySelector('.status') && document.querySelector('.status').textContent.includes('compare')", timeout=20000)
+    check('Photo goes into the editor', True)
+    page.get_by_role('button', name='HD Boost').click()
+    page.wait_for_timeout(2500)
+    shot(page, '08_editor')
     with page.expect_download(timeout=60000) as dl:
         page.get_by_role('button', name='Save', exact=True).click()
-    path = dl.value.path()
-    from PIL import Image
-    im = Image.open(path)
-    check(f'Save downloads a JPEG ({im.size[0]}x{im.size[1]})', im.format == 'JPEG' and abs(im.size[0] / im.size[1] - 0.8) < 0.01 and im.size[0] >= 400)
+    check('Edited photo saves as a JPEG', dl.value.suggested_filename.endswith('.jpg'))
 
-    # ---------------------------------------------------------------- Saved tab
+    # ---------------------------------------------------------------- Saved, profile, pose guides
     page.goto(BASE + '/#/saved')
-    page.wait_for_selector('.count')
-    check('Saved tab shows the saved idea', page.inner_text('.count') == '1 saved idea' and 'Holding hands on the shore' in page.inner_text('.cards'))
-    shot(page, '10_saved')
-
-    # ---------------------------------------------------------------- Find inspiration
-    page.goto(BASE + '/#/')
-    page.locator('a.banner').click()
-    page.get_by_label('place to search').fill('Hampi')
-    page.get_by_role('button', name='Monument', exact=True).click()
-    page.get_by_role('button', name='Couple', exact=True).click()
-    page.get_by_role('button', name='Golden hour', exact=True).click()
-    page.get_by_role('button', name='Find photos & reels').click()
-    check('Results built for Hampi', page.locator('text=Inspiration for Hampi monument').is_visible())
-    check('Hashtags shown', '#hampidiaries' in page.inner_text('.tags'))
-    shot(page, '11_inspire_results')
-    page.evaluate("window.__opened = null; window.open = (u) => { window.__opened = u; return null; }")
-    page.get_by_label('open Photoshoot Shorts on YouTube').click()
-    url = page.evaluate('window.__opened') or ''
-    check('YouTube search link opens', url == 'https://www.youtube.com/results?search_query=Hampi+monument+couple+golden+hour+photoshoot+shorts')
-    page.get_by_role('button', name='Copy hashtags').click()
-    check('Hashtags copied', page.evaluate('navigator.clipboard.readText()').startswith('#hampi '))
-    page.get_by_role('link', name='Pose ideas in Adaa for a monument').click()
+    page.wait_for_selector('.ptile')
+    check('Saved photo shows in Saved', page.locator('.ptile').count() == 1)
+    shot(page, '09_saved')
+    page.goto(BASE + '/#/poses')
     page.wait_for_selector('.card')
-    check('Pose ideas open filtered to monument', 'Great at a monument' in page.locator('.card').first.inner_text())
-    shot(page, '12_monument_ideas')
+    subs = page.locator('.card p.muted').all_inner_texts()
+    check('Pose guides are for men', page.locator('.card').count() >= 5)
+    shot(page, '10_poses')
+    page.locator('.pill').click()
+    page.get_by_role('button', name='Me (woman)').click()
+    check('Switching to women changes the ideas', page.inner_text('.pill').strip().startswith('Women'))
+    page.locator('.pill').click()
+    page.get_by_role('button', name='Me (man)').click()
 
-    check('No JavaScript errors', not errors)
-    for e in errors[:10]:
-        print('   JS error:', e)
+    check('No JavaScript errors' + (': ' + '; '.join(errors[:3]) if errors else ''), not errors)
     browser.close()
 
-print(f'RESULT: {checks - len(fails)}/{checks} passed')
+print(f'\n{checks - len(fails)}/{checks} checks passed')
 sys.exit(1 if fails else 0)

@@ -35,42 +35,50 @@ step "install and open"
 adb install -r -g "$APK" || exit 1
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
-check "Discover loads inside the app" "waitfor 'ideas, best match first' 30"
-shot 01_app_discover 3
-echo "--- what the app reports:"; adb logcat -d -s AdaaWeb:I | tail -15
-ui; echo "--- screen nodes with text: $(grep -o 'text=\"[^\"]\{3,\}\"' out/ui.xml | wc -l)"
-check "Discover shows the Shot Cards" "waitfor 'Diya glow close-up' 5"
+check "Home loads inside the app" "waitfor 'Trending now' 30"
+check "Home shows ideas for men" "waitfor 'Trending reels for men' 20"
+shot 01_home 5
+echo "--- what the app reports:"; adb logcat -d -s AdaaWeb:I | tail -5
 
-step "Shot Card and guided camera"
-open_url "$SITE/#/shot/c_beach_walk"
-check "Shot Card opens" "waitfor 'How to pose' 20 || waitfor 'HOW TO POSE' 5"
-shot 02_shot_card 3
-tap "Try this shot"
-sleep 6; shot 03_camera 1
-check "Camera screen open" "waitfor 'Line yourself up' 10"
+step "Search a monument"
+open_url "$SITE/#/s/Taj%20Mahal"
+check "Taj Mahal results open" "waitfor 'tap one to copy it' 25"
+shot 02_search_taj 5
+
+step "Reels play inside Adaa"
+tap "play reel*"
+check "Reel player opens" "waitfor 'Previous' 15"
+sleep 10; shot 03_reel_playing 1
+check "Reel stays inside Adaa" "top_activity | grep -q $PKG"
+tap "Close"; sleep 2
+
+step "Copy a photo with the camera guide"
+tap "photo idea:*"
+check "Photo page opens" "waitfor 'Copy this shot' 20"
+shot 04_photo 3
+tap "Copy this shot"
+sleep 6; shot 05_camera_guide 1
+check "Camera opens with the photo guide" "waitfor 'Line yourself up' 10"
 adb shell input keyevent KEYCODE_VOLUME_DOWN
 check "Volume button takes the photo into the editor" "waitfor 'Hold the photo to compare' 30"
-shot 04_editor_after_capture 1
 
 step "Editor: enhance, grade, save to gallery"
 open_url "$SITE/#/editor"
 check "Sample photo opens" "waitfor 'Hold the photo to compare' 30"
 tap "enhance HD Boost"; sleep 6
 tap "Grade"; sleep 3
-shot 05_editor_grade 1
+shot 06_editor_grade 1
 tap "Save"
 saved() { local i; for i in $(seq 1 20); do adb shell ls /sdcard/Pictures/Adaa/ 2>/dev/null | grep -q Adaa_ && return 0; sleep 2; done; return 1; }
 check "Save puts the photo in Pictures/Adaa" "saved"
-shot 06_saved 1
 
-step "Find inspiration opens YouTube outside the app"
-open_url "$SITE/#/inspire/Goa%20beach"
-check "Results for Goa beach" "waitfor 'Inspiration for Goa beach' 20"
-shot 07_inspire 2
-tap "open Photoshoot Shorts on YouTube"; sleep 6; shot 08_youtube 1
-check "YouTube opens outside Adaa" "! top_activity | grep -q $PKG"
+step "Instagram hashtag opens outside the app"
+open_url "$SITE/#/s/Goa"
+check "Goa results open" "waitfor 'tap one to copy it' 25"
+tap "#goa"; sleep 6; shot 07_instagram_link 1
+check "Instagram link opens outside Adaa" "! top_activity | grep -q $PKG"
 check "Adaa still running" "alive"
-adb shell am force-stop com.google.android.youtube; adb shell am force-stop com.android.chrome
+adb shell am force-stop com.android.chrome
 
 step "Stress test inside the app"
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 5

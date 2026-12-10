@@ -35,6 +35,7 @@
       ]
     }
   ],
+  "functions": { "api/*.js": { "maxDuration": 15 } },
   "buildCommand": "echo \"{\\\"sha\\\":\\\"$VERCEL_GIT_COMMIT_SHA\\\"}\" > version.json",
   "outputDirectory": "."
 }
