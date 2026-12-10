@@ -124,9 +124,9 @@ with sync_playwright() as p:
     check('Reel plays inside Adaa (YouTube player)', src.startswith('https://www.youtube.com/embed/'))
     page.wait_for_timeout(3000)
     shot(page, '05_reel_player')
-    page.get_by_role('button', name='Next').click()
+    page.get_by_role('button', name='Next', exact=True).click()
     check('Next reel works', page.inner_text('.player-top').strip().startswith('2 /'))
-    page.get_by_role('button', name='Close').click()
+    page.get_by_role('button', name='Close', exact=True).click()
 
     # ---------------------------------------------------------------- Photo detail, save, copy this shot
     page.locator('.ptile').nth(1).click()

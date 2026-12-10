@@ -106,7 +106,7 @@ export default async function handler(req, res) {
   }
   // people first (the right people first of all), places without people after, at most a third of the list
   out.sort((a, b) => b.score - a.score);
-  const people = out.filter(x => x.score >= 2), rest = out.filter(x => x.score < 2);
+  const people = out.filter(x => x.score >= 2), rest = out.filter(x => x.score >= 0 && x.score < 2);
   const photos = people.concat(rest.slice(0, Math.max(6, Math.ceil(people.length / 2)))).map(({ score: _s, ...x }) => x);
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400');
   res.status(200).send(JSON.stringify({ q, who, page, more: page < Math.min(total, 10), queries: used, photos }));
