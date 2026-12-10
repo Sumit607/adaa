@@ -58,7 +58,8 @@ function libraryPhotos(q) {
     const p = S.photos[s.id]; if (!p) return null;
     const text = [s.title, ...s.places, ...s.occasions, s.outfitTip, p.alt].join(' ').toLowerCase();
     const hit = words.filter(w => text.includes(w)).length;
-    return { s, p, score: (subj.includes(s.subject) ? 2 : 0) + hit * 3 };
+    if (!subj.includes(s.subject)) return null; // only ideas for who you picked
+    return { s, p, score: hit * 3 + (s.trending ? 1 : 0) };
   }).filter(Boolean).sort((a, b) => b.score - a.score);
   const list = scored.map(({ s, p }) => ({ id: 'lib-' + s.id, w: 3, h: 4, color: '#26262f', alt: p.alt || s.title, thumb: p.thumb, url: p.url, name: p.name, profile: p.profile, page: p.page, dl: p.download_location, shot: s.id }));
   remember(list);

@@ -29,7 +29,7 @@ tap() {
   done
   echo "FAIL: can't find '$1' on screen"; FAILS=$((FAILS+1)); return 1
 }
-open_url() { adb shell am start -W -a android.intent.action.VIEW -d "'$1'" -n $PKG/.MainActivity >/dev/null; }
+open_url() { adb logcat -c; adb shell am start -W -a android.intent.action.VIEW -d "'$1'" -n $PKG/.MainActivity >/dev/null; }
 
 step "install and open"
 adb install -r -g "$APK" || exit 1
