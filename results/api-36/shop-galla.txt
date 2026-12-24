@@ -1,8 +1,0 @@
---------- beginning of main
-12-24 04:20:53.232  3068  3068 I Galla   : voice ready com.google.android.tts
-12-24 04:27:42.261  3068  3068 I Galla   : payment new=true paise=52000 from com.android.shell
-12-24 04:27:46.797  3068  3068 I Galla   : say: Spoken aloud
-12-24 04:33:04.536  3068  3068 I Galla   : skipped from sms: SMS is not from a bank sender ID
-12-24 04:33:19.663  3068  3068 I Galla   : payment new=true paise=7500 from com.android.shell
-12-24 04:33:25.136  3068  3068 I Galla   : say: Spoken aloud
-12-24 04:33:54.240  6663  6663 I Galla   : voice ready com.google.android.tts

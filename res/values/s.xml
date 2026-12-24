@@ -1,8 +1,0 @@
-<resources>
-  <color name="maroon">#8E1B2B</color><color name="icbg">#8E1B2B</color>
-  <style name="App" parent="android:Theme.Material.Light.NoActionBar">
-    <item name="android:statusBarColor">@color/maroon</item><item name="android:windowBackground">@color/maroon</item>
-    <item name="android:windowLightStatusBar">false</item><item name="android:navigationBarColor">#FFFFFF</item><item name="android:windowLightNavigationBar">true</item>
-    <item name="android:forceDarkAllowed">false</item>
-  </style>
-</resources>
