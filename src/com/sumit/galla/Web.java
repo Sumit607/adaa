@@ -20,16 +20,20 @@ final class Web {
         new Thread(new Runnable() { @Override public void run() {
             boolean page = false;
             try {
-                String r = get("rules.txt"); Rules n = new Rules(r);
-                if (!r.equals(read(c, "rules.txt"))) write(c, "rules.txt", r);
-                Rules.now = n;
+                String r = get("rules.txt");
+                if (version(r) >= version(asset(c, "rules.txt"))) { Rules n = new Rules(r); if (!r.equals(read(c, "rules.txt"))) write(c, "rules.txt", r); Rules.now = n; }
                 String p = get("app.html");
-                if (p.contains("<!--galla-app-->") && p.trim().endsWith("</html>") && !p.equals(page(c))) { write(c, "app.html", p); page = true; }
+                if (p.contains("<!--galla-app-->") && version(p) >= version(asset(c, "app.html")) && p.trim().endsWith("</html>") && !p.equals(page(c))) { write(c, "app.html", p); page = true; }
                 last = System.currentTimeMillis();
             } catch (Exception e) { android.util.Log.w("Galla", "update: " + e); }
             going = false;
             if (page && changed != null) changed.run();
         } }).start();
+    }
+    /** An older page or older rules must never replace the ones this app came with. */
+    static int version(String s) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("<!--v(\\d+)-->|^galla-rules (\\d+)").matcher(s.length() > 300 ? s.substring(0, 300) : s);
+        return m.find() ? Integer.parseInt(m.group(1) != null ? m.group(1) : m.group(2)) : 0;
     }
     private static String get(String f) throws IOException {
         HttpURLConnection u = (HttpURLConnection) new URL(BASE + f).openConnection();

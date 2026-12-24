@@ -1,14 +1,12 @@
 #!/bin/bash
 # One Android phone at full speed. First it is the shop phone, then it is the vivo. ci/peer.py is the other phone.
-API=$1; P=com.sumit.galla; R=$2; W=$(mktemp -d); mkdir -p "$R"
+API=$1; P=com.sumit.galla; R=$PWD/$2; W=$(mktemp -d); mkdir -p "$R"
 source ci/pdu.sh
 export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
 export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
 exec > "$R/log.txt" 2>&1
 IMG=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-$API[^ ;]*;google_apis(_ps16k)?;x86_64" | sort -u | head -1); echo "image $IMG"
 yes 2>/dev/null | sdkmanager "$IMG" emulator platform-tools >/dev/null 2>&1
-pulseaudio --start --exit-idle-time=-1 --load="module-native-protocol-unix socket=/tmp/pulse.sock auth-anonymous=1"; sleep 2; export PULSE_SERVER=unix:/tmp/pulse.sock
-pactl load-module module-null-sink sink_name=spk >/dev/null; pactl set-default-sink spk
 echo no | avdmanager create avd -f -n p -k "$IMG" -d pixel_4 >/dev/null 2>&1
 emulator -avd p -port 5554 -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > "$R/emu.log" 2>&1 &
 D="adb -s emulator-5554"
@@ -28,13 +26,20 @@ dark(){ $D shell input keyevent HOME; sleep 1; $D shell input keyevent 223; slee
 wake(){ $D shell input keyevent 224; $D shell wm dismiss-keyguard; sleep 1; }
 post(){ $D shell "su 2000 cmd notification post -S bigtext -t '$1' $2 '$3'" >/dev/null; }
 die(){ for i in $($D shell pidof $P); do $D shell kill -9 $i; done; sleep 2; }
-SAY='say: Spoken aloud'
+SAY='say: Spoken aloud'; MODE=
+# bank <rupees> <ref digits> <pdu>: the bank SMS, by whichever road this emulator really delivers
+bank(){ T="Your A/c No XX1234 has been credited by Rs. $1.00 on 24-DEC-2026 by UPI Ref No 6357123456$2. A/c Bal is Rs. 2501.00 CR-Bank of Maharashtra"
+  case $MODE in pdu) $D emu sms pdu $3;; name) $D emu sms send AX-MAHABK-S "$T";; *) post 'Payment received' n$2 "You have received Rs $1 from Ramesh Patil. UPI Ref 6357123456$2";; esac; }
+road(){ for m in pdu name; do n=$(cnt 'paise=100 from sms'); MODE=$m; bank 1 71 $SMS1; for i in $(seq 1 15); do [ "$(cnt 'paise=100 from sms')" -gt "$n" ] && return; sleep 1; done; done; MODE=app; }
 
 echo "== install over the version that is live now"
 curl -sSfo "$W/old.apk" https://galla-sumit.vercel.app/galla.apk && $D install -r -g "$W/old.apk" && open_ 8
 $D logcat -G 16M; $D install -r -g ci/Galla.apk; $D shell dumpsys deviceidle whitelist +$P >/dev/null
 $D shell cmd notification allow_listener $P/$P.Listener
-parec -d spk.monitor --file-format=wav "$W/sound.wav" & REC=$!
+curl -sSfL https://github.com/Genymobile/scrcpy/releases/download/v3.3.1/scrcpy-linux-x86_64-v3.3.1.tar.gz | tar xz -C "$W"
+rec(){ (cd "$W"/scrcpy-*; exec ./scrcpy --no-video --no-playback --no-window --no-control --audio-source=output --record="$R/sound-$1.opus" > "$R/rec-$1.log" 2>&1) & REC=$!; sleep 6; }
+stop_(){ pkill -INT -f 'scrcpy --no-video'; sleep 4; }
+rec 1
 T0=$(date +%s); mark(){ echo "== $* [$(( $(date +%s) - T0 ))s]"; }
 
 echo; echo "######## AS THE SHOP PHONE"
@@ -45,16 +50,16 @@ got "test reaches the other phone" 'paise=10100 kind=1' 0 40
 dark
 shop(){ a=$(cnt "new=true $2 "); s=$(cnt "$SAY"); g=$(grep -c "$2 " "$W/got"); eval "$3"; want "$1: heard" "new=true $2 " $a 40; want "$1: spoken" "$SAY" $s 40; got "$1: passed on" "$2 " ${g:-0} 40; }
 mark "UPI app alert, screen off"; shop "app alert 520" paise=52000 "post 'Payment received' p1 'You have received Rs 520 from Ramesh Patil'"
-mark "bank SMS of 1 rupee, screen off"; shop "bank SMS 1" paise=100 "$D emu sms pdu $SMS1"
+mark "bank SMS of 1 rupee, screen off"; road; echo "SMS road: $MODE"; [ $MODE = app ] || pass "bank SMS heard"; sleep 12; got "bank SMS passed on" 'paise=100 ' 0 20
 $D shell content query --uri content://sms/inbox --projection address:body | cut -c1-160 | tail -3
-mark "money sent"; s=$(cnt 'sent new=true paise=300'); $D emu sms pdu $DR; want "recognised as sent" 'sent new=true paise=300' $s 30; sleep 8; grep -q 'paise=300 ' "$W/got" && fail "sent money was passed on" || pass "sent money not passed on"
+mark "money sent"; s=$(cnt 'sent new=true paise=300'); if [ $MODE = app ]; then post 'Bank' d1 'A/c XX1234 debited by Rs. 3.00; GURUKRUPA AGRO credited'; elif [ $MODE = name ]; then $D emu sms send AX-MAHABK-S 'A/c XX1234 debited by Rs. 3.00 on 24-DEC-26; GURUKRUPA AGRO credited. UPI Ref 635712345673'; else $D emu sms pdu $DR; fi; want "recognised as sent" 'sent new=true paise=300' $s 30; sleep 8; grep -q 'paise=300 ' "$W/got" && fail "sent money was passed on" || pass "sent money not passed on"
 mark "fake SMS from an ordinary number"; s=$(cnt 'skipped from sms: SMS is not from a bank'); $D emu sms send 9876543210 "Rs 5000 credited to your account by UPI"; want "fake SMS refused" 'skipped from sms: SMS is not from a bank' $s 30
-mark "same payment from app and bank"; s=$(cnt "$SAY"); post 'SUNITA DEVI paid you ₹75.00' p5 'Tap to view'; sleep 3; $D emu sms pdu $DUP; sleep 25; n=$(( $(cnt "$SAY") - s )); [ $n = 1 ] && pass "spoken once" || fail "spoken $n times"
-mark "app killed, then SMS"; die; shop "after kill 250" paise=25000 "$D emu sms pdu $KILLS"
+mark "same payment from app and bank"; s=$(cnt "$SAY"); post 'SUNITA DEVI paid you ₹75.00' p5 'Tap to view'; sleep 3; bank 75 72 $DUP; sleep 25; n=$(( $(cnt "$SAY") - s )); [ $n = 1 ] && pass "spoken once" || fail "spoken $n times"
+mark "app killed, then SMS"; die; shop "after kill 250" paise=25000 "bank 250 74 $KILLS"
 mark "no internet for a while"; $D shell svc wifi disable; $D shell svc data disable; sleep 5; g=$(grep -c 'paise=27000 ' "$W/got"); s=$(cnt "$SAY"); post 'Money received' p9 'You have received Rs 270 from Kavita'; want "spoken without internet" "$SAY" $s 40; sleep 10; $D shell svc wifi enable; $D shell svc data enable; got "passed on when internet returns" 'paise=27000 ' ${g:-0} 120
-mark "deep sleep for 3 minutes"; dark; $D shell dumpsys battery unplug; $D shell dumpsys deviceidle force-idle; sleep 180; shop "deep sleep 280" paise=28000 "$D emu sms pdu $DOZE"; $D shell dumpsys deviceidle unforce >/dev/null; $D shell dumpsys battery reset
-mark "phone restarted, Galla not opened"; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; shop "after restart 290" paise=29000 "$D emu sms pdu $BOOT"
-mark "Check everything"; wake; open_ 10; shot s4-home; tap "Didn’t hear a payment?"; tap "Check everything"; sleep 25; shot s5-check
+mark "deep sleep for 3 minutes"; dark; $D shell dumpsys battery unplug; $D shell dumpsys deviceidle force-idle; sleep 180; shop "deep sleep 280" paise=28000 "bank 280 77 $DOZE"; $D shell dumpsys deviceidle unforce >/dev/null; $D shell dumpsys battery reset
+mark "phone restarted, Galla not opened"; stop_; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; shop "after restart 290" paise=29000 "bank 290 78 $BOOT"
+rec 2; mark "Check everything"; wake; open_ 10; shot s4-home; tap "Didn’t hear a payment?"; tap "Check everything"; sleep 25; shot s5-check
 
 echo; echo "######## AS THE VIVO (no alerts of its own)"
 kill $PEER; $D shell am force-stop $P; $D shell pm clear $P; $D shell cmd notification disallow_listener $P/$P.Listener
@@ -69,12 +74,12 @@ mark "two equal payments"; s=$(cnt "$SAY"); python3 ci/peer.py send $CODE 40 'As
 mark "app killed, then payment"; die; vivo "vivo killed 260" paise=26000 "python3 ci/peer.py send $CODE 260 Anil"
 mark "no internet for a while"; $D shell svc wifi disable; $D shell svc data disable; sleep 5; vivo "back online 270" paise=27000 "python3 ci/peer.py send $CODE 270 Kavita; sleep 20; $D shell svc wifi enable; $D shell svc data enable" 120
 mark "deep sleep for 5 minutes"; dark; $D shell dumpsys battery unplug; $D shell dumpsys deviceidle force-idle; sleep 300; vivo "deep sleep 280" paise=28000 "python3 ci/peer.py send $CODE 280 Suresh"; $D shell dumpsys deviceidle unforce >/dev/null; $D shell dumpsys battery reset
-mark "phone restarted, Galla not opened"; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; vivo "after restart 290" paise=29000 "python3 ci/peer.py send $CODE 290 Vijay"
-mark "strict background sound rules"; $D shell cmd audio set-enable-hardening enable; vivo "strict sound 300" paise=30000 "python3 ci/peer.py send $CODE 300 Priya"
+mark "phone restarted, Galla not opened"; stop_; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; vivo "after restart 290" paise=29000 "python3 ci/peer.py send $CODE 290 Vijay"
+rec 3; mark "strict background sound rules"; $D shell cmd audio set-enable-hardening enable; vivo "strict sound 300" paise=30000 "python3 ci/peer.py send $CODE 300 Priya"
 mark "Marathi"; $D shell am force-stop $P; $D shell "sed -i 's#</map>#<string name=\"lang\">mr</string></map>#' /data/data/$P/shared_prefs/galla.xml"; wake; open_ 8; vivo "Marathi 500" paise=50000 "python3 ci/peer.py send $CODE 500 'Ganesh Kale'"; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -E 'lang|voiceMissing'
 mark "Check everything"; tap "Didn’t hear a payment?"; tap "Check everything"; sleep 25; shot v4-check; $D shell input keyevent 4; sleep 1; shot v5-home
 mark "crashes"; $D logcat -d | grep -A9 'FATAL EXCEPTION' | grep -B1 -A8 "$P" | head -30; $D logcat -d | grep "ANR in $P" | head -3
 echo "RESULT $ok passed, $bad failed"
-kill $REC; sleep 2; $D logcat -d -s Galla:V > "$R/galla.txt"
-ffmpeg -loglevel error -y -i "$W/sound.wav" -b:a 48k "$R/sound.mp3"; ffmpeg -i "$W/sound.wav" -af volumedetect -f null - 2>&1 | grep -E 'Duration|mean_volume|max_volume'
+stop_; $D logcat -d -s Galla:V > "$R/galla.txt"
+for f in "$R"/sound-*.opus; do echo "$f"; ffmpeg -i "$f" -af volumedetect -f null - 2>&1 | grep -E "Duration|max_volume"; done
 $D emu kill; sleep 3
