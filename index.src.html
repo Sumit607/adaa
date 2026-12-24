@@ -1,0 +1,151 @@
+<!doctype html><!--galla-app--><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Galla</title>
+<style>
+/*FONTS*/
+:root{--m:#8E1B2B;--md:#6E1220;--y:#FFC93C;--g:#0B7346;--ink:#2A1418;--mut:#775D62;--bg:#F5ECEE;--ln:#E6D5D8;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{height:100%}body{font:500 16px/1.4 Baloo,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;user-select:none}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+h2{font:800 22px/1.2 Baloo,sans-serif;margin:0 0 4px}
+.box{background:var(--m);color:#fff;padding:14px 20px 26px;position:relative}
+.box:after{content:"";position:absolute;left:0;right:0;bottom:9px;border-bottom:3px dashed #ffffff8c}
+.top{display:flex;justify-content:space-between;align-items:center}.top b{font:800 24px/1 Baloo}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.tg{width:50px;height:30px;border-radius:15px;background:#0004;position:relative;flex:none;transition:background .15s}.tg:after{content:"";position:absolute;width:22px;height:22px;border-radius:11px;background:#fff;left:4px;top:4px;transition:left .15s}
+[aria-checked=true] .tg{background:var(--y)}[aria-checked=true] .tg:after{left:24px;background:var(--m)}
+.set .tg{background:#B9A2A6}.set [aria-checked=true] .tg{background:var(--g)}.set [aria-checked=true] .tg:after{background:#fff}
+.gr{height:52px;margin:12px 0 10px;background:radial-gradient(circle,#4a0a15 3.2px,transparent 3.8px) 0 0/13px 13px round}
+.tot{font:800 54px/1 Baloo;color:var(--y);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{margin-top:6px;opacity:.92}
+.pad{padding:18px 16px 28px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px}
+.step{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--ln)}.step:first-of-type{margin-top:10px}
+.n{width:30px;height:30px;border-radius:15px;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center;flex:none}.done .n{background:var(--g)}
+.step b{font-weight:700}.step p{color:var(--mut);font-size:15px;margin:2px 0 0}.step>div{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 18px;border-radius:12px;background:var(--m);color:#fff;font-weight:700;margin-top:10px}
+.btn.alt{background:#F1E2E5;color:var(--md)}.btn.w{width:100%}.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
+.day{font-weight:700;color:var(--mut);display:flex;justify-content:space-between;padding:10px 4px 6px}
+.list{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:10px}
+.pay{display:flex;width:100%;padding:12px 16px;gap:12px;align-items:center;border-top:1px solid var(--ln);min-height:64px}.pay:first-child{border:0}
+.pay span{flex:1;min-width:0}.pay span b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pay small{color:var(--mut);font-size:14px}
+.pay strong{font:800 21px/1 Baloo;color:var(--g);font-variant-numeric:tabular-nums}.t strong{color:var(--mut)}
+.more{padding:0 16px 14px;color:var(--mut);font-size:15px;user-select:text}
+.empty{text-align:center;padding:34px 20px;color:var(--mut)}.empty b{display:block;color:var(--ink);font-size:19px}
+nav{display:flex;background:#fff;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;text-align:center;padding:9px 0 7px;color:var(--mut);font-size:14px;font-weight:700;min-height:58px}nav svg{display:block;margin:0 auto 1px;width:25px;height:25px}nav [aria-current=page]{color:var(--m)}
+.q{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}.q canvas{width:74px;height:74px;flex:none;image-rendering:pixelated}
+.q span{min-width:0}.q b{font:700 19px/1.2 Baloo;display:block}.q small{color:var(--mut);font-size:14.5px;overflow-wrap:anywhere}
+.set .it{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--ln);min-height:60px}.set .it:first-of-type{border:0}
+.it b{font-weight:700;display:block}.it small{color:var(--mut);font-size:14.5px;line-height:1.35;display:block}
+.seg{display:flex;gap:8px;margin:8px 0 12px}.seg button{flex:1;text-align:center;min-height:48px;border-radius:12px;background:#F1E2E5;font-weight:700}.seg [aria-pressed=true]{background:var(--m);color:#fff}
+.sheet{position:fixed;inset:0;background:#fff;z-index:5;overflow-y:auto;padding:10px 20px 28px;display:none}.sheet.o{display:block}
+.sheet .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.x{min-width:48px;min-height:48px;font-weight:700;color:var(--m);padding:0 6px}
+#qc{display:block;width:min(76vw,46vh);margin:14px auto;image-rendering:pixelated}.ctr{text-align:center}
+label{display:block;font-weight:700;margin-top:14px}input{width:100%;min-height:52px;border:2px solid var(--ln);border-radius:12px;padding:0 14px;font-size:18px;margin-top:4px;background:#fff;user-select:text}
+.err{color:#A3122A;font-weight:700;min-height:22px;margin-top:8px}.note{color:var(--mut);font-size:15px;margin-top:10px}
+.sk{border-top:1px solid var(--ln);padding:10px 0;font-size:15px;overflow-wrap:anywhere;user-select:text}.sk b{font-weight:700}.sk i{font-style:normal;color:#A3122A;display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div class="sheet" id="sh" role="dialog" aria-modal="true"></div>
+<script>
+const G=window.Galla,$=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=p=>'₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+let S={},tab='pay',open=null,sheet=null,restricted=false,tested=false;
+const IC={pay:'<path d="M3 10h18v10H3z"/><path d="M7.5 13.5h9M12 3v4M7 4.5l1 3M17 4.5l-1 3"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>',set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'};
+function load(){try{S=JSON.parse(G.state())}catch(e){}if((S.pays||[]).some(p=>p.test))tested=true}
+function draw(){
+  const y=$('#v').scrollTop;
+  $('#nav').innerHTML=[['pay','Payments'],['qr','My QRs'],['set','Settings']].map(([k,n])=>`<button data-tab="${k}" ${tab==k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>${n}</button>`).join('');
+  $('#v').innerHTML={pay:vPay,qr:vQr,set:vSet}[tab]();$('#v').scrollTop=y;
+  document.querySelectorAll('canvas[data-l]').forEach(c=>paint(c,c.dataset.l));
+}
+function setup(){
+  const old=S.ver<3,m=old||S.sms,L=!!S.linkIn,a=L||S.access&&m,b=S.battery&&S.auto;
+  if(a&&b&&tested)return'';
+  return`<div class="card"><h2>Set up once</h2>
+  <div class="step ${a?'done':''}"><span class="n">${a?'✓':1}</span><div><b>${L?'Linked to another phone':'Let Galla hear payment alerts'}</b>${a?'':`<p>${S.access?'App alerts are on. Now allow bank SMS.':'Turn on Galla on the next screen, then allow bank SMS.'}</p><div class="row">${S.access?'':'<button class="btn" data-a="access">App alerts</button>'}${m?'':'<button class="btn alt" data-a="sms">Bank SMS</button>'}</div>
+   <p style="margin-top:12px">${restricted?'If a switch was grey or said “Restricted setting”: open App info, tap ⋮ at the top right, choose “Allow restricted settings”, then come back and open the setting again.':'Android may block the switch the first time.'}</p>${restricted?'<button class="btn alt" data-a="info">Open App info</button>':''}`}</div></div>
+  <div class="step ${b?'done':''}"><span class="n">${b?'✓':2}</span><div><b>Keep it running</b>${b?'':`<p>Phones close background apps to save battery. Allow both.</p><div class="row">${S.battery?'':'<button class="btn alt" data-a="battery">Battery</button>'}${S.auto?'':'<button class="btn alt" data-a="auto">Autostart</button>'}</div>`}</div></div>
+  <div class="step ${tested?'done':''}"><span class="n">${tested?'✓':3}</span><div><b>Check everything</b>${tested?'':`<p>Galla sends itself an alert and says ₹101.</p><button class="btn ${S.access||L?'':'alt'}" data-a="check" ${S.access||L?'':'disabled style="opacity:.5"'}>Start check</button>`}</div></div></div>`}
+function vPay(){
+  const st=S.linkIn&&S.on?(S.linkOk?'Listening to your linked phone':'Reconnecting to the internet…'):!S.access?'Not set up yet':!S.on?'Voice is off. Payments are still listed.':!S.connected?'Connecting…':'Listening for payments';
+  let h=`<div class="box"><div class="top"><b>Galla</b><button class="sw" role="switch" aria-checked="${!!S.on}" data-t="on">Voice<span class="tg"></span></button></div><div class="gr"></div>
+  <div class="tot" id="tot">${rs(S.today||0)}</div><div class="sub">${S.todayN||0} payment${S.todayN==1?'':'s'} today · Yesterday ${rs(S.yday||0)}</div><div class="sub"><b>${st}</b></div></div><div class="pad">${setup()}`;
+  const P=S.pays||[];if(S.ver<4)h+=`<div class="card"><h2>Important update</h2><p>This version cannot link two phones and misses some bank messages. Install the new one over it.</p><button class="btn w" data-a="site">Get it</button></div>`;if(S.ver>=4&&!S.linkIn&&!S.linkOut)h+=`<div class="card"><h2>Bank SMS on another phone?</h2><p>Link the two phones. The other one hears the payment and this one says it too.</p><button class="btn w" data-a="link">Link phones</button></div>`;if(S.access||S.linkIn)h+=`<button class="btn w alt" data-a="help" style="margin:0 0 8px">Didn’t hear a payment?</button>`;
+  if(!P.length)h+=`<div class="empty"><b>No payments yet</b>The next payment alert on this phone will be spoken and listed here.</div>`;
+  let d='',buf='';const dn=t=>{const x=new Date(t),n=new Date(),y=new Date();y.setDate(n.getDate()-1);return x.toDateString()==n.toDateString()?'Today':x.toDateString()==y.toDateString()?'Yesterday':x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
+  const flush=()=>{if(buf)h+=`<div class="list">${buf}</div>`;buf=''};
+  for(const p of P){const k=dn(p.time);if(k!=d){flush();d=k;h+=`<div class="day"><span>${k}</span><span>${rs(P.filter(q=>!q.test&&!q.sent&&dn(q.time)==k).reduce((a,q)=>a+q.paise,0))}</span></div>`}
+    const tm=new Date(p.time).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+    buf+=`<button class="pay ${p.test||p.sent?'t':''}" data-p="${p.id}" aria-expanded="${open==p.id}"><span><b>${E(p.test?'Test alert':p.sent?'Money sent from this phone':p.payer||'Payment received')}</b><small>${tm} · ${E(p.app)}</small></span><strong>${p.sent?'−':''}${rs(p.paise)}</strong></button>`;
+    if(open==p.id)buf+=`<div class="more">${p.sent?'You paid this. The “received” alert goes to the phone of the person you paid, not this one.<br>':''}${p.ref?`UPI reference ${E(p.ref)}<br>`:''}${p.n>1?`Confirmed by ${p.n} alerts<br>`:''}<div class="row"><button class="btn alt" data-r="${p.id}">Say again</button><button class="btn alt" data-d="${p.id}">Delete</button></div></div>`}
+  flush();return h+'</div>'}
+const par=(l,k)=>{const m=l.match(new RegExp('[?&]'+k+'=([^&]*)','i'));try{return m?decodeURIComponent(m[1].replace(/\+/g,' ')):''}catch(e){return m[1]}};
+function vQr(){return`<div class="box"><div class="top"><b>My QRs</b></div><div class="sub">Show these to customers</div></div><div class="pad">${(S.qrs||[]).map(q=>`<button class="q" data-q="${q.id}"><canvas data-l="${E(q.link)}"></canvas><span><b>${E(q.label)}</b><small>${E(par(q.link,'pa'))}</small></span></button>`).join('')||'<div class="empty"><b>No QR added</b>Add your UPI QR to show it on this screen.</div>'}
+ <button class="btn w" data-a="add">Add a QR</button><p class="note">Galla speaks when the payment alert reaches this phone. The bank account behind the QR must send its SMS or app alerts here.</p></div>`}
+const sw=(k,t,s)=>`<button class="it" role="switch" aria-checked="${!!S[k]}" data-t="${k}"><span><b>${t}</b><small>${s}</small></span><span class="tg"></span></button>`;
+function vSet(){return`<div class="box"><div class="top"><b>Settings</b></div></div><div class="pad set"><div class="card"><h2>Voice</h2><div class="seg">${[['en','English'],['hi','हिन्दी'],['mr','मराठी']].map(([k,n])=>`<button data-l="${k}" aria-pressed="${S.lang==k}">${n}</button>`).join('')}</div>
+ ${S.voiceMissing?'<p class="err">This phone has no voice for that language yet, so English is used.</p><button class="btn alt" data-a="voice" style="margin-bottom:12px">Get the voice</button>':''}
+ ${sw('name','Say who paid','When the alert has a name')}${sw('loud','Full volume','Phone speaker only. Volume goes back after speaking.')}${sw('twice','Say it twice','For a noisy shop')}${S.ver<3?'':sw('sayout','Say money sent','Also speaks when you pay someone from this phone')}
+ <button class="btn w" data-a="sample">Hear a sample</button></div>
+ <div class="card"><h2>Keep it running</h2><button class="it" data-a="access"><span><b>Payment alert access</b><small>${S.access?(S.connected?'On and listening':'On, reconnecting'):'Off'}</small></span></button><button class="it" data-a="battery"><span><b>Battery</b><small>${S.battery?'Allowed to stay on':'May be closed to save battery'}</small></span></button><button class="it" data-a="auto"><span><b>Autostart</b><small>Keep this on so Galla works after a restart</small></span></button>${S.ver<3?'':`<button class="it" data-a="${S.sms?'info':'sms'}"><span><b>Bank SMS</b><small>${S.sms?'Allowed':'Not allowed yet'}</small></span></button>`}<button class="btn w" data-a="check">Check everything</button></div>
+ ${S.ver<4?'':`<div class="card"><h2>Link phones</h2><p>${S.linkIn?'This phone speaks payments heard by another phone.':S.linkOut?'This phone passes its payments to another phone.'+(S.waiting?' '+S.waiting+' waiting for internet.':''):'Hear the shop phone’s payments on another phone.'}</p><button class="btn w ${S.linkIn||S.linkOut?'alt':''}" data-a="link">${S.linkIn||S.linkOut?'Manage link':'Link phones'}</button></div>`}
+ <div class="card"><h2>Not announced</h2><p class="note" style="margin:0 0 6px">Alerts with an amount that Galla decided were not payments. If a real one is here, send the report to Claude to fix.</p>${(S.skips||[]).map(k=>`<div class="sk"><b>${E(k.app)}</b> · ${new Date(k.time).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}<br>${E(k.txt)}<i>${E(k.why)}</i></div>`).join('')||'<p>Nothing yet.</p>'}</div>
+ <div class="card"><h2>Stay safe</h2><p>Check your bank app before handing over costly goods. Galla only repeats alerts, it cannot check the bank. It ignores WhatsApp, email and SMS from ordinary numbers because those are easy to fake.</p><p class="note">Your payments stay on this phone unless you link another one. Linked payments travel locked, and only your phones can open them. Galla also uses the internet to download fixes.</p></div></div>`}
+function paint(c,link){const r=G.matrix(link).split('/');const n=r.length,m=8;c.width=c.height=n*m;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n*m,n*m);x.fillStyle='#000';r.forEach((l,j)=>[...l].forEach((b,i)=>b=='1'&&x.fillRect(i*m,j*m,m,m)))}
+function withAmt(l,a){if(!a)return l;let[b,q]=l.split(/\?(.*)/s);q=q.split('&').filter(k=>!/^(am|cu)=/i.test(k));return b+'?'+q.join('&')+'&am='+a+'&cu=INR'}
+function show(q){sheet='q';const id=par(q.link,'pa');$('#sh').innerHTML=`<div class="bar"><button class="x" data-a="close">Close</button></div><div class="ctr"><h2 style="font-size:28px">${E(q.label)}</h2><div>${E(id)}</div><canvas id="qc"></canvas><div class="tot" id="qa" style="color:var(--ink);font-size:34px;min-height:36px"></div></div>
+ <label for="am">Amount (optional)</label><input id="am" inputmode="decimal" placeholder="Customer types it" autocomplete="off"><div class="err" id="er" role="alert"></div>
+ <div class="row"><button class="btn alt" id="sv">Save to Photos</button><button class="btn alt" id="rm">Remove</button></div>`;
+ paint($('#qc'),q.link);$('#sh').classList.add('o');$('#sh').scrollTop=0;G.bright(true);
+ $('#am').oninput=e=>{const v=e.target.value.trim(),ok=/^\d{1,6}(\.\d{1,2})?$/.test(v)&&+v>0&&+v<=100000;$('#er').textContent=v&&!ok?'Enter an amount up to ₹1,00,000':'';$('#qa').textContent=ok?rs(Math.round(v*100)):'';paint($('#qc'),ok?withAmt(q.link,(+v).toFixed(2)):q.link)};
+ $('#sv').onclick=()=>G.saveQr(q.link,q.label,id);
+ let sure=0;$('#rm').onclick=e=>{if(!sure++){e.target.textContent='Tap again to remove';return}G.del('qr',q.id);close();load();draw()}}
+function add(link,msg){sheet='a';const pn=link?par(link,'pn'):'';$('#sh').innerHTML=`<div class="bar"><h2>Add a QR</h2><button class="x" data-a="close">Close</button></div>${link?'<p>QR found. Give it a name.</p>':`<div class="row"><button class="btn" data-a="shoot">Take photo</button><button class="btn alt" data-a="pick">Choose photo</button></div><div class="err" role="alert">${msg||''}</div><p class="note" style="margin:0">Or type the UPI ID.</p>`}
+ <label for="ui">UPI ID</label><input id="ui" autocapitalize="off" autocomplete="off" placeholder="name@bank" ${link?'readonly':''} value="${E(link?par(link,'pa'):'')}"><label for="nm">Name</label><input id="nm" autocomplete="off" placeholder="Shop or person" value="${E(pn)}"><div class="err" id="er" role="alert"></div><button class="btn w" id="ok">Add to My QRs</button>`;
+ $('#sh').classList.add('o');
+ $('#ok').onclick=()=>{const u=$('#ui').value.trim(),n=$('#nm').value.trim();if(!/^[\w.\-]+@[A-Za-z][\w.\-]*$/.test(u))return $('#er').textContent='Check the UPI ID. It looks like name@bank.';if(!n)return $('#er').textContent='Enter a name.';G.addQr(n,link||`upi://pay?pa=${u}&pn=${encodeURIComponent(n)}&cu=INR`);close();load();draw()}}
+const ago=t=>t?new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'never';
+const hide=s=>s.replace(/\d[\d ]{4,}\d/g,m=>'X'.repeat(m.length-2)+m.slice(-2));
+const report=()=>`Galla report\n${S.phone}, app ${S.ver}\nAccess ${S.access}, SMS ${S.sms}, media volume ${S.vol}, connected ${S.connected}, link ${S.linkIn?'in '+S.linkOk+' '+ago(S.linkHeard):S.linkOut?'out, waiting '+S.waiting:'none'}, running ${S.keep}, battery ${S.battery}, voice ${S.on}, language ${S.lang}\nLast alert: ${hide(S.lastApp||'none')}, ${ago(S.lastAt)}\nLast voice: ${S.lastSay||'none'}, ${ago(S.lastSayAt)}\n\nNot announced:\n${(S.skips||[]).slice(0,10).map(k=>`[${hide(k.app)}] ${hide(k.txt)} (${k.why})`).join('\n')||'none'}`;
+function help(){sheet='h';const row=(t,s)=>`<div class="sk"><b>${t}</b><br>${s}</div>`;$('#sh').innerHTML=`<div class="bar"><h2>Didn’t hear a payment?</h2><button class="x" data-a="close">Close</button></div>
+ ${S.linkIn?row('Linked phone',(S.linkOk?'Connected':'No internet connection')+'. Last heard: '+ago(S.linkHeard)):''}${row('Did you pay from this same phone?','Then this phone only knows that you sent money. The “received” alert goes to the phone linked to the QR’s bank account. Install Galla there and link the phones.')}
+ ${row('Last alert Galla heard',S.lastAt?E(S.lastApp)+', '+ago(S.lastAt):'None yet. Send a test from Settings.')}
+ ${row('Last voice result',S.lastSay?E(S.lastSay)+', '+ago(S.lastSayAt):'None yet')}
+ ${row('Did this phone show a “received” SMS or alert?','If not, the bank is alerting another phone. Install Galla on that phone and use Link phones.')}
+ <p class="note">The report has your phone model and the alerts Galla skipped. Long numbers are hidden.</p><div class="row"><button class="btn" data-a="check">Check everything</button><button class="btn alt" data-a="copy">Copy report</button></div>`;$('#sh').classList.add('o');$('#sh').scrollTop=0}
+const live=()=>{const e=$('#ls');if(!e)return;e.textContent=sheet=='li'?(S.linkHeard>t1?'✓ Linked. This phone will now speak its payments.':S.linkOk?'Ready. Waiting for the other phone…':'Connecting to the internet…'):S.waiting?'Sending… waiting for internet.':'✓ Test sent. The other phone should say ₹101.'};let t1=0;
+function link(){sheet='l';const c=S.linkIn||S.linkOut;$('#sh').innerHTML=`<div class="bar"><h2>Link phones</h2><button class="x" data-a="close">Close</button></div>${c?`<p>${S.linkIn?'This phone speaks payments heard by the linked phone.':'This phone passes its payments to the linked phone.'}</p><div class="err" id="ls" style="color:var(--g)"></div><button class="btn w" data-a="ltest">Send a test</button>${S.linkIn?'<button class="btn w alt" data-a="lshow">Show the code again</button>':''}<button class="btn w alt" data-a="lstop">Unlink</button>`:`<p>Do this on both phones. What should <b>this</b> phone do?</p><button class="btn w" data-a="lin">Speak payments from another phone</button><button class="btn w alt" data-a="lout">Pass on this phone’s payments</button><p class="note">Choose “Pass on” on the phone that gets the bank SMS.</p>`}`;$('#sh').classList.add('o');$('#sh').scrollTop=0}
+function lshow(){sheet='li';const k=S.linkIn;t1=Date.now();$('#sh').innerHTML=`<div class="bar"><h2>Scan from the other phone</h2><button class="x" data-a="close">Close</button></div><canvas id="qc"></canvas><div class="ctr" style="font-weight:700;letter-spacing:.06em;user-select:text;overflow-wrap:anywhere">${k.replace(/(.{4})(?=.)/g,'$1 ')}</div><button class="btn w alt" data-a="lcopy">Copy code</button><ol style="padding-left:22px;margin-top:14px"><li>On the phone that gets the bank SMS, install Galla from <b>galla-sumit.vercel.app</b></li><li>There, tap Link phones, then “Pass on this phone’s payments”</li><li>Scan this code, or paste it</li></ol><div class="err" id="ls" style="color:var(--g)"></div><p class="note">Anyone with this code can hear these payments. Share it only with your own phones.</p>`;$('#sh').classList.add('o');$('#sh').scrollTop=0;paint($('#qc'),'GALLA-LINK:'+k);G.bright(true);live()}
+function lout(msg){sheet='lo';$('#sh').innerHTML=`<div class="bar"><h2>Enter the code</h2><button class="x" data-a="close">Close</button></div><p>It is shown on the phone that will speak.</p><button class="btn w" data-a="shoot">Scan with camera</button><label for="lc">Or paste the code</label><input id="lc" autocapitalize="characters" autocomplete="off" spellcheck="false"><div class="err" id="er" role="alert">${msg||''}</div><button class="btn w" id="ok">Link</button>`;$('#sh').classList.add('o');$('#ok').onclick=()=>join($('#lc').value)}
+function join(c){if(!G.linkJoin(c)){lout('That code is not complete. It has 26 letters and numbers.');return}load();draw();link();live()}
+let run=0;
+async function check(){sheet='c';const me=++run,wait=t=>new Promise(r=>setTimeout(r,t)),L=[];const show=()=>{if(me!=run||sheet!='c')return false;$('#sh').innerHTML=`<div class="bar"><h2>Check everything</h2><button class="x" data-a="close">Close</button></div>${L.map(([t,o,s,b])=>`<div class="step ${o===true?'done':''}"><span class="n" ${o===false?'style="background:#A3122A"':''}>${o===true?'✓':o===false?'✕':'…'}</span><div><b>${t}</b><p>${s||''}</p>${o===false&&b?`<button class="btn alt" data-a="${b[0]}">${b[1]}</button>`:''}</div></div>`).join('')}${fin||''}`;$('#sh').classList.add('o');return true};
+ let fin='';load();const until=async(f,ms)=>{const e=Date.now()+ms;while(Date.now()<e){load();if(f())return true;await wait(400)}return false};
+ const add=(t,s,b)=>{L.push([t,null,s,b]);show();return(o,s2)=>{const x=L[L.length-1];x[1]=o;if(s2!=null)x[2]=s2;return show()}};
+ let d,ok;const far=S.linkIn&&!S.access;if(S.linkIn){d=add('Linked phone','Connecting…',['link','Open link']);ok=await until(()=>S.linkOk,30000);if(!d(ok,ok?'Connected':'No internet connection.')||!ok)return}
+ if(!far){d=add('App alerts','',['access','Open setting']);if(!d(!!S.access,S.access?'Allowed':'Turn on Galla in this setting.')||!S.access)return;
+ if(S.ver>=3){d=add('Bank SMS','',['sms','Allow SMS']);d(!!S.sms,S.sms?'Allowed':'Without this, muted bank messages are missed.')}
+ d=add('Listening','Connecting…',['info','Open App info']);ok=await until(()=>S.connected,15000);if(!d(ok,ok?'Connected to the phone’s alerts':'Turn App alerts off and on again.')||!ok)return}
+ d=add('Staying awake','',['battery','Allow battery']);d(!!(S.keep&&S.battery),S.keep&&S.battery?'Allowed to run in the background':'The phone may stop Galla to save battery.');
+ const n0=Math.max(0,...(S.pays||[]).map(p=>p.id)),t0=Date.now();d=add('Test alert arrives','Sending ₹101…',['test','Try again']);far?G.linkTest():G.test();ok=await until(()=>(S.pays||[]).some(p=>p.test&&p.id>n0),30000);if(!d(ok,ok?'Galla heard it':'The alert did not reach Galla.')||!ok)return;
+ d=add('Voice','Speaking…',['voice','Fix the voice']);await until(()=>S.lastSayAt>t0,45000);ok=S.lastSayAt>t0&&S.lastSay=='Spoken aloud';d(ok,ok?'Spoken. Did you hear ₹101? If not, turn the volume up.':E(S.lastSay||'No sound came'));tested=true;
+ fin='<div class="card" style="background:#F5ECEE;margin-top:14px"><b>Last test: a real ₹1</b><p>Ask someone to pay your QR from <b>another</b> phone. Paying from this phone sends the “received” alert to whoever owns the QR’s bank account.</p></div>';show();draw()}
+function close(){run++;$('#sh').classList.remove('o');$('#sh').innerHTML='';sheet=null;G.bright(false)}
+window.busy=()=>!!sheet;window.goBack=()=>{if(sheet){close();return true}if(tab!='pay'){tab='pay';draw();return true}return false};
+window.onQr=t=>{if(t&&/^GALLA-LINK:/i.test(t))join(t);else if(sheet=='lo')lout(t?'That is not a Galla code.':'No code found. Hold the camera closer, or paste the code.');else if(t&&/^upi:\/\/pay\?/i.test(t)&&par(t,'pa'))add(t);else add(null,t?'That is not a UPI payment QR.':'No QR found. Try a closer, straighter photo with good light.')};
+window.onChange=()=>{load();draw();live()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const D=b.dataset;
+ if(D.tab){tab=D.tab;draw();$('#v').scrollTop=0}
+ else if(D.t){G.set(D.t,String(!S[D.t]));load();draw()}
+ else if(D.l){G.set('lang',D.l);G.sample();setTimeout(onChange,1200);load();draw()}
+ else if(D.p){open=open==D.p?null:D.p;draw()}
+ else if(D.r)G.replay(D.r);
+ else if(D.d){if(b.dataset.s){G.del('pay',D.d);load();draw()}else{b.dataset.s=1;b.textContent='Tap again'}}
+ else if(D.q)show(S.qrs.find(q=>q.id==D.q));
+ else if(D.a)({access(){restricted=true;G.openAccess()},info(){G.openInfo()},battery(){G.openBattery()},auto(){G.set('auto','true');G.openAuto()},site(){G.openSite()},test(){check()},check(){check()},sms(){restricted=true;G.askSms()},link(){link()},lin(){G.linkMake();load();draw();lshow()},lout(){lout()},lshow(){lshow()},lcopy(){G.copy(S.linkIn)},ltest(){G.linkTest();setTimeout(()=>{load();const e=$('#ls');if(e)e.textContent=S.linkIn?'Test sent. This phone should say ₹101.':'Test sent. The other phone should say ₹101.'},300)},lstop(){G.linkStop(S.linkIn?'linkIn':'linkOut');close();load();draw()},sample(){G.sample()},voice(){G.openVoice()},add(){add()},shoot(){G.shoot()},pick(){G.pick()},close,help(){help()},copy(){G.copy(report())}})[D.a]()});
+load();draw();
+</script></body></html>
