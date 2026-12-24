@@ -1,0 +1,21 @@
+image system-images;android-37.0;google_apis;x86_64
+restarting adbd as root
+BOOTED android 17
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+######## AS THE SHOP PHONE
+== link through the screens [5s]
+PASS  test reaches the other phone (1s)
+== UPI app alert, screen off [106s]
+PASS  app alert 520: heard (2s)
+PASS  app alert 520: spoken (4s)
+PASS  app alert 520: passed on (1s)
+== bank SMS of 1 rupee, screen off [112s]
+OK
+OK
+SMS road: name
+PASS  bank SMS heard
