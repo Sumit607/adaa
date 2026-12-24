@@ -1,0 +1,222 @@
+12-24 12:45:19.454   678   678 W PackageSettings: Missing permission state for package com.sumit.galla on user 0
+12-24 12:45:21.978   678   678 V StorageManagerService: Package com.sumit.galla does not have legacy storage
+12-24 12:45:22.066   678   678 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-24 12:45:22.080   678  1017 I am_proc_died: [0,990,WebViewLoader-x86_64,-700,0]
+12-24 12:45:22.541   678   716 I input_focus: [Focus request 6346b0d com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-24 12:45:29.949   678   795 I input_focus: [Focus entering 6346b0d com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=setFocusedWindow]
+12-24 12:45:30.500   226   226 I lowmemorykiller: lmkd data connection established
+12-24 12:45:30.503   226   226 I lowmemorykiller: Failed to register android_vendor_kill memevents
+12-24 12:45:30.503   226   226 I lowmemorykiller: update_zoneinfo memevents are not supported
+12-24 12:45:30.503   226   226 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection
+12-24 12:45:30.503   226   226 I lowmemorykiller: lmkd data connection dropped
+12-24 12:45:30.503   226   226 I lowmemorykiller: closing lmkd data connection
+12-24 12:45:31.436   226   226 I lowmemorykiller: lmkd data connection established
+12-24 12:45:31.521   226   226 I lowmemorykiller: Wakeup counter is reset from 0 to 0
+12-24 12:45:31.521   226   226 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-24 12:45:31.521   226   226 I lowmemorykiller: Properties reinitilized
+12-24 12:45:31.522  1667  1667 I lowmemorykiller: lmkd updated properties successfully
+12-24 12:45:31.523   226   226 I lowmemorykiller: lmkd data connection dropped
+12-24 12:45:31.523   226   226 I lowmemorykiller: closing lmkd data connection
+12-24 12:45:39.166   678   795 I input_focus: [Focus leaving 6346b0d com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=NO_WINDOW]
+12-24 12:45:39.444   678   795 I input_focus: [Focus entering 6346b0d com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=Window became focusable. Previous reason: NO_WINDOW]
+12-24 12:45:44.323   678   716 I input_focus: [Focus request 95d60ce com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-24 12:45:44.374   678   795 I input_focus: [Focus entering 95d60ce com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=setFocusedWindow]
+12-24 12:45:46.227  1092  1135 D AlphabeticIndexCompat: computeSectionName: cs: Galla sectionName: G
+12-24 12:45:46.228  1092  1092 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Galla
+12-24 12:45:46.229  1092  1092 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Galla
+12-24 12:45:48.105   678   722 I am_proc_start: [0,3188,10216,com.sumit.galla,broadcast,{com.sumit.galla/com.sumit.galla.Keep$Boot}]
+12-24 12:45:48.105   678   722 I ActivityManager: Start proc 3188:com.sumit.galla/u0a216 for broadcast {com.sumit.galla/com.sumit.galla.Keep$Boot}
+12-24 12:45:48.107  3188  3188 I com.sumit.galla: Using CollectorTypeCMC GC.
+12-24 12:45:48.107  3188  3188 W com.sumit.galla: Unexpected CPU variant for x86: x86_64.
+12-24 12:45:48.107  3188  3188 W com.sumit.galla: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-24 12:45:48.109  3188  3188 E com.sumit.galla: Not starting debugger since process cannot load the jdwp agent.
+12-24 12:45:48.116   678  1022 I am_proc_bound: [0,3188,com.sumit.galla]
+12-24 12:45:48.138  3188  3188 D nativeloader: Configuring clns-9 for other apk /data/app/~~82_Y27ZwjkpcKROv5w3OVA==/com.sumit.galla-rMwHTkM2FRBa9iOt5q7WnQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~82_Y27ZwjkpcKROv5w3OVA==/com.sumit.galla-rMwHTkM2FRBa9iOt5q7WnQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.sumit.galla
+12-24 12:45:48.139  3188  3188 I com.sumit.galla: AssetManager2(0x782269ab0818) locale list changing from [] to [en-US]
+12-24 12:45:48.143  3188  3188 V GraphicsEnvironment: com.sumit.galla is not listed in per-application setting
+12-24 12:45:48.143  3188  3188 V GraphicsEnvironment: com.sumit.galla is not listed in ANGLE allowlist or settings, returning default
+12-24 12:45:48.155   678  1750 I ActivityManager: Background started FGS: Allowed [callingPackage: com.sumit.galla; callingUid: 10216; uidState: RCVR; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=com.sumit.galla/.Keep }; code:SYSTEM_ALLOW_LISTED; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; allowWiu:-1; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-24 12:45:48.162   678  2375 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.sumit.galla/.Keep
+12-24 12:45:48.163   678  2375 I am_foreground_service_start: [0,com.sumit.galla/.Keep,0,SYSTEM_ALLOW_LISTED,34,34,0,0,0,1,UNKNOWN,1073741824]
+12-24 12:45:48.212  3188  3188 I com.sumit.galla: AssetManager2(0x782269ab01d8) locale list changing from [] to [en-US]
+12-24 12:45:48.237   678  1198 D ConnectivityService: requestNetwork for uid/pid:10216/3188 activeRequest: null callbackRequest: 119 [NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL
+12-24 12:45:48.244   678   838 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:45:48.244   678   838 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:45:48.244   678   838 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:45:48.244   678   838 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:45:48.244   678   838 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:45:48.362  3188  3233 I Galla   : link open
+12-24 12:45:48.848  3188  3188 I Galla   : voice ready com.google.android.tts
+12-24 12:45:58.164   678   678 I notification_enqueue: [10216,3188,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE),0,1]
+12-24 12:45:58.165   678   678 I sysui_multi_action: [757,1501,758,1,793,0,794,0,795,0,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 12:45:58.168  1092  1092 I NotificationListener: received notification posted event - com.sumit.galla#UserHandle{0},category=-1
+12-24 12:46:14.398   678   713 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-24 12:46:14.408  1092  1092 I NotificationListener: Handling notification state refresh for com.sumit.galla#0
+12-24 12:46:15.823   678   716 I input_focus: [Requesting to set focus to null window,reason=UpdateInputWindows]
+12-24 12:46:15.841   678   795 I input_focus: [Focus leaving 95d60ce com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=Waiting for window because NO_WINDOW]
+12-24 12:46:17.596  3188  3233 I Galla   : payment new=true paise=29000 from link
+12-24 12:46:17.598   678   916 W AS.HardeningEnforcer: AudioHardening focus request for req 3 would be ignored for com.sumit.galla (10216), android.media.AudioManager@a573680, level: full
+12-24 12:46:17.598   678   916 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/3188 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@a573680 callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 12:46:17.603   678   916 W AS.HardeningEnforcer: AudioHardening volume control for api 100 would be ignored for com.sumit.galla (10216), level: full
+12-24 12:46:17.605   678   916 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 12:46:17.654   678   916 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:17.657   678  2379 I AS.AudioService: AudioHardening background playback would be muted for com.sumit.galla (10216), level: full
+12-24 12:46:17.657   678  1846 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:17.688   678  1846 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:17.692   678  1846 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:18.185  3188  3475 W Galla   : update
+12-24 12:46:18.185  3188  3475 W Galla   : java.io.IOException: site said 404
+12-24 12:46:18.185  3188  3475 W Galla   : 	at com.sumit.galla.Update.get(Update.java:60)
+12-24 12:46:18.185  3188  3475 W Galla   : 	at com.sumit.galla.Update.run(Update.java:26)
+12-24 12:46:18.185  3188  3475 W Galla   : 	at com.sumit.galla.Web$1.run(Web.java:30)
+12-24 12:46:18.185  3188  3475 W Galla   : 	at java.lang.Thread.run(Thread.java:1119)
+12-24 12:46:18.185  3188  3475 I Galla   : update: Update did not finish: site said 404
+12-24 12:46:22.709  3188  3188 I Galla   : say: Spoken aloud
+12-24 12:46:22.709   678   916 W AS.HardeningEnforcer: AudioHardening volume control for api 100 would be ignored for com.sumit.galla (10216), level: full
+12-24 12:46:22.711   678   916 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 12:46:22.712   678   916 I MediaFocusControl: abandonAudioFocus() from uid/pid 10216/3188 clientId=android.media.AudioManager@a573680 callingPack=com.sumit.galla
+12-24 12:46:29.168  3188  3233 I Galla   : payment new=true paise=30000 from link
+12-24 12:46:29.171   678  1846 W AS.HardeningEnforcer: AudioHardening focus request for req 3 would be ignored for com.sumit.galla (10216), android.media.AudioManager@a573680, level: full
+12-24 12:46:29.171   678  1846 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/3188 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@a573680 callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 12:46:29.178   678  1846 W AS.HardeningEnforcer: AudioHardening volume control for api 100 would be ignored for com.sumit.galla (10216), level: full
+12-24 12:46:29.180   678  1846 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 12:46:29.205   678  1846 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:29.249   678  1852 I AS.AudioService: AudioHardening background playback would be muted for com.sumit.galla (10216), level: full
+12-24 12:46:29.501   678  1852 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:32.704  3188  3188 I Galla   : say: Spoken aloud
+12-24 12:46:32.704   678  1852 W AS.HardeningEnforcer: AudioHardening volume control for api 100 would be ignored for com.sumit.galla (10216), level: full
+12-24 12:46:32.705   678  1852 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 12:46:32.706   678  1846 I MediaFocusControl: abandonAudioFocus() from uid/pid 10216/3188 clientId=android.media.AudioManager@a573680 callingPack=com.sumit.galla
+12-24 12:46:33.520   678  2379 I ActivityManager: Force stopping com.sumit.galla appid=10216 user=0: from pid 3615
+12-24 12:46:33.521   678  2379 I ActivityManager: Killing 3188:com.sumit.galla/u0a216 (adj 200): stop com.sumit.galla due to from pid 3615
+12-24 12:46:33.521   678  2379 I am_kill : [0,3188,com.sumit.galla,200,stop com.sumit.galla due to from pid 3615,127564]
+12-24 12:46:33.522   678  2379 E AppOps  : Operation not started: uid=10216 pkg=com.sumit.galla(null) op=START_FOREGROUND
+12-24 12:46:33.522   678  2379 I am_foreground_service_stop: [0,com.sumit.galla/.Keep,0,SYSTEM_ALLOW_LISTED,34,34,1,1,45359,1,STOP_SERVICE,1073741824]
+12-24 12:46:33.524   678  2379 I AppsFilter: interaction: PackageSetting{c779122 com.android.microdroid.empty_payload/10200} -> PackageSetting{f6d57b3 com.sumit.galla/10216} BLOCKED
+12-24 12:46:33.526   678   880 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package com.sumit.galla isStopped true
+12-24 12:46:33.526  1091  1091 D CarrierSvcBindHelper: onHandleForceStop: [com.sumit.galla]
+12-24 12:46:33.529   678   678 I sysui_multi_action: [757,128,758,5,759,8,793,35365,794,0,795,35365,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,35365,1688,1]
+12-24 12:46:33.529   678   678 I notification_canceled: [0|com.sumit.galla|1|null|10216,8,35365,35365,0,-1,-1,NULL]
+12-24 12:46:33.530   678   678 I notification_cancel_all: [1000,678,com.sumit.galla,0,0,0,5,NULL]
+12-24 12:46:33.532  1092  1092 I NotificationListener: received notification removed event - com.sumit.galla#UserHandle{0},category=-1
+12-24 12:46:33.536   678   916 V ActivityManager: Got obituary of 3188:com.sumit.galla
+12-24 12:46:33.536   678   844 D ConnectivityService: releasing NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ] (release request)
+12-24 12:46:33.539   678   678 E AppOps  : Operation not started: uid=10216 pkg=com.sumit.galla(null) op=WAKE_LOCK
+12-24 12:46:33.594   678   716 I input_focus: [Focus request 95d60ce com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-24 12:46:33.749   678   795 I input_focus: [Focus entering 95d60ce com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-24 12:46:34.627   678   934 I wm_create_activity: [0,195684108,19,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 12:46:34.627   678   934 V SplashScreenExceptionList: SplashScreen checking exception for package com.sumit.galla (target sdk:34) -> false
+12-24 12:46:34.628   678   934 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=com.sumit.galla/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-24 12:46:34.629   945   974 V WindowManagerShell: Transition requested (#11): android.os.BinderProxy@475a9c6 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sumit.galla/.MainActivity } baseActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} topActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} origActivity=null realActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} numActivities=1 lastActiveTime=87192 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4f7cd87} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{b8bd4b4 com.sumit.galla.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(269, 600 - 812, 1680) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2214) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-24 12:46:34.631   678  1750 I AppsFilter: interaction: PackageSetting{c779122 com.android.microdroid.empty_payload/10200} -> PackageSetting{a35eb36 com.sumit.galla/10216} BLOCKED
+12-24 12:46:34.635   678   880 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package com.sumit.galla isStopped false
+12-24 12:46:34.639   678  1750 D CoreBackPreview: Window{7e83e10 u0 Splash Screen com.sumit.galla}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ba5c94b, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-24 12:46:34.640   678   722 I am_proc_start: [0,3653,10216,com.sumit.galla,next-top-activity,{com.sumit.galla/com.sumit.galla.MainActivity}]
+12-24 12:46:34.640   678   722 I ActivityManager: Start proc 3653:com.sumit.galla/u0a216 for next-top-activity {com.sumit.galla/com.sumit.galla.MainActivity}
+12-24 12:46:34.660  3653  3653 I com.sumit.galla: Using CollectorTypeCMC GC.
+12-24 12:46:34.663  3653  3653 W com.sumit.galla: Unexpected CPU variant for x86: x86_64.
+12-24 12:46:34.663  3653  3653 W com.sumit.galla: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-24 12:46:34.664  3653  3653 E com.sumit.galla: Not starting debugger since process cannot load the jdwp agent.
+12-24 12:46:34.679   678  1842 I am_proc_bound: [0,3653,com.sumit.galla]
+12-24 12:46:34.694  3653  3653 D nativeloader: Configuring clns-9 for other apk /data/app/~~82_Y27ZwjkpcKROv5w3OVA==/com.sumit.galla-rMwHTkM2FRBa9iOt5q7WnQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~82_Y27ZwjkpcKROv5w3OVA==/com.sumit.galla-rMwHTkM2FRBa9iOt5q7WnQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.sumit.galla
+12-24 12:46:34.695  3653  3653 I com.sumit.galla: AssetManager2(0x782269ab0818) locale list changing from [] to [en-US]
+12-24 12:46:34.698  3653  3653 V GraphicsEnvironment: com.sumit.galla is not listed in per-application setting
+12-24 12:46:34.698  3653  3653 V GraphicsEnvironment: com.sumit.galla is not listed in ANGLE allowlist or settings, returning default
+12-24 12:46:34.706   678  2379 I wm_restart_activity: [0,195684108,19,com.sumit.galla/.MainActivity]
+12-24 12:46:34.707   678  2379 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,realStartActivityLocked - onActivityStateChanged]
+12-24 12:46:34.709   678  2379 I ActivityManager: Background started FGS: Allowed [callingPackage: com.sumit.galla; callingUid: 10216; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.sumit.galla/.Keep }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; allowWiu:12; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-24 12:46:34.715  3653  3653 I com.sumit.galla: AssetManager2(0x782269ab01d8) locale list changing from [] to [en-US]
+12-24 12:46:34.737  3653  3653 I com.sumit.galla: AssetManager2(0x782269ab9af8) locale list changing from [] to [en-US]
+12-24 12:46:34.737  3653  3653 I com.sumit.galla: AssetManager2(0x782269ab62b8) locale list changing from [] to [en-US]
+12-24 12:46:34.737  3653  3653 I com.sumit.galla: AssetManager2(0x782269ab81f8) locale list changing from [] to [en-US]
+12-24 12:46:34.737  3653  3653 I com.sumit.galla: AssetManager2(0x782269aba458) locale list changing from [] to [en-US]
+12-24 12:46:34.741  3653  3653 W com.sumit.galla: Failed to find entry 'classes.dex': Entry not found
+12-24 12:46:34.817   678   712 V WindowManager: Sent Transition (#11) createdAt=12-24 12:46:34.625 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sumit.galla/.MainActivity } baseActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} topActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} origActivity=null realActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} numActivities=1 lastActiveTime=87192 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5168c22 Task{b053855 #19 type=standard A=10216:com.sumit.galla}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{d9836b3 com.sumit.galla.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(269, 600 - 812, 1680) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2214) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-24 12:46:34.817   678   712 V WindowManager:         {WCT{RemoteToken{5168c22 Task{b053855 #19 type=standard A=10216:com.sumit.galla}}} m=OPEN f=NONE leash=Surface(name=Task=19)/@0x2362c04 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) epz=Point(1080, 2280) d=0 taskParent=-1},
+12-24 12:46:34.833   678   795 I input_focus: [Focus leaving 95d60ce com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=NO_WINDOW]
+12-24 12:46:34.884   678   722 I am_proc_start: [0,3676,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 12:46:34.884   678   722 I ActivityManager: Start proc 3676:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 12:46:35.070  3653  3653 I com.sumit.galla: AssetManager2(0x782269aba138) locale list changing from [] to [en-US]
+12-24 12:46:35.071  3653  3653 I com.sumit.galla: AssetManager2(0x782269ab4cd8) locale list changing from [] to [en-US]
+12-24 12:46:35.114   678  2371 D ConnectivityService: requestNetwork for uid/pid:10216/3653 activeRequest: null callbackRequest: 133 [NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|LP
+12-24 12:46:35.115   678   838 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.115   678   838 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.115   678   838 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.115   678   838 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.115   678   838 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=134, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.116  3653  3653 I com.sumit.galla: AssetManager2(0x782269abadb8) locale list changing from [] to [en-US]
+12-24 12:46:35.170  3653  3653 I com.sumit.galla: AssetManager2(0x782269ab7bb8) locale list changing from [] to [en-US]
+12-24 12:46:35.172  3653  3653 I wm_on_create_called: [195684108,com.sumit.galla.MainActivity,performCreate,452]
+12-24 12:46:35.172  3653  3653 I wm_on_start_called: [195684108,com.sumit.galla.MainActivity,handleStartActivity,0]
+12-24 12:46:35.174  3653  3653 I wm_on_resume_called: [195684108,com.sumit.galla.MainActivity,RESUME_ACTIVITY,2]
+12-24 12:46:35.235  3653  3653 I wm_on_top_resumed_gained_called: [195684108,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 12:46:35.240   678  2371 I am_foreground_service_start: [0,com.sumit.galla/.Keep,1,PROC_STATE_TOP,34,34,0,0,0,1,UNKNOWN,1073741824]
+12-24 12:46:35.244   678   678 I notification_enqueue: [10216,3653,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE),0,1]
+12-24 12:46:35.245   678   678 I sysui_multi_action: [757,1501,758,1,793,3,794,0,795,3,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0]
+12-24 12:46:35.248   678  2371 D ConnectivityService: requestNetwork for uid/pid:10216/3653 activeRequest: null callbackRequest: 136 [NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL
+12-24 12:46:35.249   678   838 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.249   678   838 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.249   678   838 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.250  1092  1092 I NotificationListener: received notification posted event - com.sumit.galla#UserHandle{0},category=-1
+12-24 12:46:35.251   678   838 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.251   678   838 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 12:46:35.285   678   707 D CoreBackPreview: Window{5f715f9 u0 com.sumit.galla/com.sumit.galla.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e29a2a1, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-24 12:46:35.288   678   716 I input_focus: [Focus request 5f715f9 com.sumit.galla/com.sumit.galla.MainActivity,reason=UpdateInputWindows]
+12-24 12:46:35.543   678   707 D CoreBackPreview: Window{7e83e10 u0 Splash Screen com.sumit.galla EXITING}: Setting back callback null
+12-24 12:46:35.548   678   795 I input_focus: [Focus entering 5f715f9 com.sumit.galla/com.sumit.galla.MainActivity,reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-24 12:46:35.549   678   712 I sysui_multi_action: [319,193,321,186,322,899,325,87,757,761,758,7,759,1,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,945,57,1320,4,1321,4]
+12-24 12:46:35.550  3653  3748 I Galla   : link open
+12-24 12:46:35.579   678   678 I notification_enqueue: [10216,3653,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE),1,1]
+12-24 12:46:35.586   678   712 I wm_activity_launch_time: [0,195684108,com.sumit.galla/.MainActivity,899]
+12-24 12:46:35.586   678   712 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity for user 0: +899ms
+12-24 12:46:35.597   678   803 I ImeTracker: com.sumit.galla:1f8b75e6: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-24 12:46:35.602  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.sumit.galla, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-24 12:46:35.602  1092  1092 I NotificationListener: received notification posted event - com.sumit.galla#UserHandle{0},category=-1
+12-24 12:46:35.607   678   707 W PackageConfigPersister: App-specific configuration not found for packageName: com.sumit.galla and userId: 0
+12-24 12:46:35.612  3653  3653 I ImeTracker: com.sumit.galla:1f8b75e6: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-24 12:46:35.624  3653  3731 W Galla   : update
+12-24 12:46:35.624  3653  3731 W Galla   : java.io.IOException: site said 404
+12-24 12:46:35.624  3653  3731 W Galla   : 	at com.sumit.galla.Update.get(Update.java:60)
+12-24 12:46:35.624  3653  3731 W Galla   : 	at com.sumit.galla.Update.run(Update.java:26)
+12-24 12:46:35.624  3653  3731 W Galla   : 	at com.sumit.galla.Web$1.run(Web.java:30)
+12-24 12:46:35.624  3653  3731 W Galla   : 	at java.lang.Thread.run(Thread.java:1119)
+12-24 12:46:35.624  3653  3731 I Galla   : update: Update did not finish: site said 404
+12-24 12:46:36.612  3653  3653 I Galla   : voice ready com.google.android.tts
+12-24 12:46:43.745  3653  3748 I Galla   : payment new=true paise=50000 from link
+12-24 12:46:43.747   678   707 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/3653 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cdb75ee callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 12:46:43.753   678   707 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 12:46:43.799   678   707 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:43.799   678   707 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:44.056   678   707 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:44.056   678   707 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:47.837  3653  3653 I Galla   : say: Spoken aloud
+12-24 12:46:47.839   678   934 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 12:46:47.840   678  2379 I MediaFocusControl: abandonAudioFocus() from uid/pid 10216/3653 clientId=android.media.AudioManager@cdb75ee callingPack=com.sumit.galla
+12-24 12:46:54.098   678   795 I input_interaction: Interaction with: 5f715f9 com.sumit.galla/com.sumit.galla.MainActivity, [Gesture Monitor] swipe-up, [Gesture Monitor] edge-swipe, PointerEventDispatcher0, 
+12-24 12:46:54.113  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.sumit.galla, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-24 12:46:54.114   678  1842 W PackageConfigPersister: App-specific configuration not found for packageName: com.sumit.galla and userId: 0
+12-24 12:46:58.221  3653  3940 I Galla   : link sent
+12-24 12:46:58.223  3653  3748 I Galla   : payment new=true paise=10100 from link
+12-24 12:46:58.224   678  1866 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/3653 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cdb75ee callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 12:46:58.229   678   934 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 12:46:58.260   678  1842 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:58.261   678  1842 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:58.517   678   934 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:46:58.518   678   934 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:47:02.366  3653  3653 I Galla   : say: Spoken aloud
+12-24 12:47:02.368   678  1866 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 12:47:02.369   678   934 I MediaFocusControl: abandonAudioFocus() from uid/pid 10216/3653 clientId=android.media.AudioManager@cdb75ee callingPack=com.sumit.galla
+12-24 12:47:25.334   678   707 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,setFocusedTask-alreadyTop]
+12-24 12:47:25.334   678   795 I input_interaction: Interaction with: 5f715f9 com.sumit.galla/com.sumit.galla.MainActivity, PointerEventDispatcher0, 
+12-24 12:47:26.731  3653  3748 I Galla   : payment new=true paise=36000 from link
+12-24 12:47:26.734   678  1867 I MediaFocusControl: requestAudioFocus() from uid/pid 10216/3653 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@cdb75ee callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 12:47:26.738   678  1867 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 12:47:26.769   678  1866 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:47:26.769   678  2379 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:47:27.026   678  2379 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:47:27.026   678  2379 E AppOps  : attributionTag  not declared in manifest of com.sumit.galla
+12-24 12:47:31.781   678   721 I am_kill : [0,1401,android.process.acore,905,Sync transaction while frozen,126552]
+12-24 12:47:31.788   678  1867 I am_proc_died: [0,1401,android.process.acore,905,19]
+12-24 12:47:38.668  3653  3653 I Galla   : say: Spoken aloud
+12-24 12:47:38.670   678  1750 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 12:47:38.670   678   934 I MediaFocusControl: abandonAudioFocus() from uid/pid 10216/3653 clientId=android.media.AudioManager@cdb75ee callingPack=com.sumit.galla
