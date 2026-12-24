@@ -1,2 +1,0 @@
---------- beginning of main
-12-24 03:55:47.240  3423  3423 I Galla   : voice ready com.google.android.tts

@@ -38,7 +38,7 @@ final class Inbox {
         if (!r.hasAmount) return;
         Store st = Store.get(c);
         if ((r.ok || r.sent) && block.length() > 0) { r.ok = r.sent = false; r.why = block; }
-        if (!r.ok && !r.sent) { st.skipped(shown, (title + "\n" + body).trim(), r.why); Listener.changed(); return; }
+        if (!r.ok && !r.sent) { android.util.Log.i("Galla", "skipped from " + src + ": " + r.why); st.skipped(shown, (title + "\n" + body).trim(), r.why); Listener.changed(); return; }
         Ledger.Pay p = new Ledger.Pay();
         p.paise = r.paise; p.payer = r.payer; p.ref = r.ref; p.app = app; p.pkg = src; p.kind = test ? 1 : r.sent ? 2 : 0; p.time = System.currentTimeMillis();
         save(c, p, src.equals("sms") ? "sms|" + app : src, null);
