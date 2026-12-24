@@ -42,8 +42,8 @@ K=0; keep(){ K=$((K+1)); $D logcat -d -b all | grep -E "Galla|sumit.galla|FATAL|
 stop_(){ pkill -INT -f 'scrcpy --no-video'; sleep 4; }
 ver(){ $D shell dumpsys package $P | grep -oE 'versionCode=[0-9]+' | head -1 | cut -d= -f2; }
 BASE="https://raw.githubusercontent.com/Sumit607/adaa/$GITHUB_SHA/ci/up/"
-old5(){ $D shell am force-stop $P; $D install -r -d -g ci/Galla5.apk; $D shell cmd notification allow_listener $P/$P.Listener; open_ 6; $D shell am force-stop $P; sleep 2
-  $D shell "sed -i 's#</map>#<string name=\"base\">$BASE</string><boolean name=\"selfup\" value=\"$1\" /></map>#' /data/data/$P/shared_prefs/galla.xml"; }
+old5(){ $D shell am force-stop $P; $D install -r -d -g ci/Galla5.apk; $D shell cmd notification allow_listener $P/$P.Listener; open_ 6; $D shell cmd notification disallow_listener $P/$P.Listener; sleep 1; $D shell am force-stop $P; sleep 2
+  $D shell "sed -i 's#</map>#<string name=\"base\">$BASE</string><boolean name=\"selfup\" value=\"$1\" /></map>#' /data/data/$P/shared_prefs/galla.xml"; $D shell cmd notification allow_listener $P/$P.Listener; }
 yes_(){ for i in 1 2 3 4 5 6; do for b in Update UPDATE Install INSTALL; do xy=$(ui | python3 ci/find.py $b); [ -n "$xy" ] && { $D shell input tap $xy; return; }; done; sleep 2; done; }
 is6(){ for i in $(seq 1 ${1:-60}); do [ "$(ver)" = 6 ] && return 0; sleep 2; done; return 1; }
 echo "== updates itself, nobody touching it"; $D shell appops set $P REQUEST_INSTALL_PACKAGES allow; old5 true; echo "now $(ver)"; open_ 4; [ $API -ge 31 ] && dark
@@ -90,14 +90,18 @@ line(){ echo "A/c X1234 credited with Rs. $1.00 on 24-Dec-26 from $2 RRN: $3 -Ba
 chat(){ $D shell "su 2000 cmd notification post -S messaging --conversation 'Bank of Maharashtra' --message 'Bank of Maharashtra:$1' $2 'x'" >/dev/null; }
 mail_(){ $D shell "su 2000 cmd notification post -S bigtext -t '$1' $2 '$3'" >/dev/null; }
 rules sms
+if [ $API -ge 35 ]; then mark "does Android hide it, and does the setting cure it"; NAS=$($D shell settings get secure enabled_notification_assistant | tr -d '\r'); echo "assistant $NAS"
+a=$(cnt 'Android hid a message'); chat "$(line 740 'RAJ DEVIDAS S' 276300000001)" c0; want "Android hides Business Chat" 'Android hid a message' $a 15; sleep 12
+wake; open_ 6; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -E 'hidAt'; shot n1-card; tap "Open the setting"; sleep 3; shot n2-setting; $D shell dumpsys activity activities | grep -m1 topResumed
+$D shell cmd notification disallow_assistant $NAS; sleep 3; echo "assistant now $($D shell settings get secure enabled_notification_assistant)"; open_ 5; shot n3-after; dark; fi
 mark "Business Chat message"; shop2(){ a=$(cnt "$2"); s=$(cnt "$SAY"); eval "$3"; want "$1: heard" "$2" $a ${4:-40}; want "$1: spoken" "$SAY" $s 60; }
 shop2 "business chat 741" 'new=true paise=74100' "chat '$(line 741 'RAJ DEVIDAS S' 276300000002)' c1"
 mark "same message as SMS and Business Chat"; s=$(cnt "$SAY"); chat "$(line 742 'RAJ DEVIDAS S' 276300000009)" c2; sleep 2; $D emu sms send MAHABK "$(line 742 'RAJ DEVIDAS S' 276300000009)"; sleep 25; n=$(( $(cnt "$SAY") - s )); [ $n = 1 ] && pass "spoken once" || fail "spoken $n times"
-mark "Android hides a Business Chat message"; chat 'Sensitive notification content hidden' c3; want "hidden noticed" 'Android hid a message' 0 20; sleep 12; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -q hidAt && pass "warning set" || fail "warning set"
+mark "Android hides a Business Chat message"; sleep 16; chat 'Sensitive notification content hidden' c3; want "hidden noticed" 'Android hid a message' 0 20; sleep 12; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -q hidAt && pass "warning set" || fail "warning set"
 if [ $MODE != app ]; then
 mark "bank SMS by its own wording"; shop2 "sms 743" 'new=true paise=74300 from sms' "$D emu sms send MAHABK '$(line 743 'AMIT MANOHAR G' 886167000007)'"
 mark "SMS never announced to Galla, only in the list"; $D shell pm disable $P/$P.Sms >/dev/null; $D shell cmd notification disallow_listener $P/$P.Listener; sleep 3; shop2 "list only 744" 'new=true paise=74400 from sms' "$D emu sms send MAHABK '$(line 744 ASHAA 776263000005)'"; $D shell cmd notification allow_listener $P/$P.Listener; $D shell pm enable $P/$P.Sms >/dev/null
-mark "Galla fully stopped, SMS comes, then opened"; $D shell am force-stop $P; $D emu sms send MAHABK "$(line 745 ASHAA 776263000006)"; sleep 8; wake; shop2 "caught up 745" 'new=true paise=74500 from sms' "open_ 5"; dark
+mark "Galla fully stopped, SMS comes, then opened"; a=$(cnt "paise=74500 from sms"); s=$(cnt "$SAY"); $D shell am force-stop $P; $D emu sms send MAHABK "$(line 745 ASHAA 776263000006)"; sleep 8; wake; open_ 5; want "caught up 745: heard" "paise=74500 from sms" $a 40; want "caught up 745: spoken" "$SAY" $s 60; dark
 s=$(cnt "$SAY"); die; wake; open_ 25; dark; n=$(( $(cnt "$SAY") - s )); [ $n = 0 ] && pass "nothing repeated after reopening" || fail "repeated $n"
 fi
 rules mail
