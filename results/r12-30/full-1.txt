@@ -1,0 +1,774 @@
+12-24 15:50:00.159   182   182 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-24 15:50:00.167   182   182 I lowmemorykiller: Process polling is supported
+12-24 15:50:10.158   182   182 I lowmemorykiller: lmkd data connection established
+12-24 15:50:12.604   522   842 I am_proc_died: [0,914,WebViewLoader-x86,-700,0]
+12-24 15:50:12.622   522   842 I am_proc_died: [0,926,WebViewLoader-x86_64,-700,0]
+12-24 15:50:12.983   522   522 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.CryptKeeper} from uid 0
+12-24 15:50:13.413   522   556 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.setupwizard/.SetupWizardActivity} from uid 0
+12-24 15:50:13.991   522   556 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome} from uid 0
+12-24 15:50:18.596   522   718 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.sdksetup/.DefaultActivity} from uid 0
+12-24 15:50:20.839   522   584 I am_kill : [0,2016,com.google.android.sdksetup,0,change com.google.android.sdksetup]
+12-24 15:50:20.843   522   584 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity} from uid 0
+12-24 15:50:31.114   522  1890 I am_kill : [0,1132,com.android.settings:CryptKeeper,985,empty #17]
+12-24 15:50:31.130   522  2904 I am_proc_died: [0,1132,com.android.settings:CryptKeeper,985,19]
+12-24 15:50:31.569   522  2899 I am_kill : [0,1170,com.google.android.setupwizard,985,empty #17]
+12-24 15:50:31.624   522  2895 I am_proc_died: [0,1170,com.google.android.setupwizard,985,19]
+12-24 15:50:33.501   522  1847 I am_kill : [0,1507,com.android.carrierconfig,975,empty #17]
+12-24 15:50:33.554   522  1354 I am_proc_died: [0,1507,com.android.carrierconfig,975,19]
+12-24 15:50:35.892   522  1354 I am_kill : [0,1424,com.google.android.deskclock,985,empty #17]
+12-24 15:50:35.936   522  1938 I am_proc_died: [0,1424,com.google.android.deskclock,985,19]
+12-24 15:50:36.366   522  1354 I am_kill : [0,1946,com.android.managedprovisioning,985,empty #17]
+12-24 15:50:36.394   522  2893 I am_proc_died: [0,1946,com.android.managedprovisioning,985,19]
+12-24 15:50:36.420   522  1846 I am_kill : [0,1984,com.android.keychain,985,empty #17]
+12-24 15:50:36.426   522  1846 I am_proc_died: [0,1984,com.android.keychain,985,19]
+12-24 15:50:36.532   522   845 I am_kill : [0,2043,com.android.printspooler,975,empty #17]
+12-24 15:50:36.544   522   845 I am_proc_died: [0,2043,com.android.printspooler,975,19]
+12-24 15:50:36.564   522   845 I am_kill : [0,2584,com.android.localtransport,985,empty #17]
+12-24 15:50:36.571   522   849 I am_proc_died: [0,2584,com.android.localtransport,985,19]
+12-24 15:50:36.653   522  2893 I am_kill : [0,2149,com.google.android.apps.youtube.music,985,empty #17]
+12-24 15:50:36.684   522   849 I am_proc_died: [0,2149,com.google.android.apps.youtube.music,985,19]
+12-24 15:50:36.748   522  1847 I am_kill : [0,2184,com.google.android.youtube,985,empty #17]
+12-24 15:50:36.750   522   584 I am_kill : [0,3903,com.android.nfc,905,change com.android.nfc]
+12-24 15:50:36.869   522  2895 I am_proc_died: [0,2184,com.google.android.youtube,985,19]
+12-24 15:50:37.506   522  1939 I am_kill : [0,3090,com.google.android.webview:webview_service,975,empty #17]
+12-24 15:50:37.522   522  1798 I am_proc_died: [0,3090,com.google.android.webview:webview_service,975,19]
+12-24 15:50:38.209   522  1941 I am_kill : [0,1599,com.android.cellbroadcastreceiver,985,empty #17]
+12-24 15:50:38.329   522  1941 I am_proc_died: [0,1599,com.android.cellbroadcastreceiver,985,19]
+12-24 15:50:39.584   522   845 I am_kill : [0,3305,com.google.android.gms.ui,985,empty #17]
+12-24 15:50:39.627   522   846 I am_proc_died: [0,3305,com.google.android.gms.ui,985,19]
+12-24 15:50:39.649   522  1940 I am_kill : [0,3586,com.google.android.documentsui,975,empty #17]
+12-24 15:50:39.709   522  1940 I am_proc_died: [0,3586,com.google.android.documentsui,975,19]
+12-24 15:50:39.756   522  1940 I am_kill : [0,3181,com.android.externalstorage,975,empty #17]
+12-24 15:50:39.775   522   674 I am_proc_died: [0,3181,com.android.externalstorage,975,19]
+12-24 15:50:41.206   522  1937 I am_kill : [0,1564,com.google.android.cellbroadcastreceiver,975,empty #17]
+12-24 15:50:41.261   522  1937 I am_proc_died: [0,1564,com.google.android.cellbroadcastreceiver,975,19]
+12-24 15:50:41.305   522  1937 I am_kill : [0,3787,com.android.camera2,985,empty #17]
+12-24 15:50:41.312   522   845 I am_proc_died: [0,3787,com.android.camera2,985,19]
+12-24 15:50:41.492   522   845 I am_kill : [0,3815,com.android.contacts,985,empty #17]
+12-24 15:50:41.517   522  1937 I am_proc_died: [0,3815,com.android.contacts,985,19]
+12-24 15:50:41.559   522   584 I am_kill : [0,2336,com.google.android.gm,0,change com.google.android.gm]
+12-24 15:50:41.706   522  1941 I am_kill : [0,2236,com.google.android.syncadapters.contacts,985,empty #17]
+12-24 15:50:41.838   522  1823 I am_proc_died: [0,2236,com.google.android.syncadapters.contacts,985,19]
+12-24 15:50:42.008   522  2896 I am_kill : [0,1529,com.android.dialer,985,empty #17]
+12-24 15:50:42.063   522  2896 I am_proc_died: [0,1529,com.android.dialer,985,19]
+12-24 15:50:42.080   522  2896 I am_kill : [0,3849,com.android.dynsystem,985,empty #17]
+12-24 15:50:42.144   522  1265 I am_proc_died: [0,3849,com.android.dynsystem,985,19]
+12-24 15:50:42.379   522  1265 I am_kill : [0,3876,com.android.managedprovisioning,975,empty #17]
+12-24 15:50:42.399   522  1940 I am_proc_died: [0,3876,com.android.managedprovisioning,975,19]
+12-24 15:50:43.792   522   674 I am_kill : [0,1280,com.android.settings,985,empty #17]
+12-24 15:50:43.921   522  2895 I am_proc_died: [0,1280,com.android.settings,985,19]
+12-24 15:50:44.034   522   846 I am_kill : [0,3931,com.android.shell,985,empty #17]
+12-24 15:50:44.056   522  2899 I am_proc_died: [0,3931,com.android.shell,985,19]
+12-24 15:50:44.091   522  1354 I am_kill : [0,3961,com.android.traceur,985,empty #17]
+12-24 15:50:44.105   522  1839 I am_proc_died: [0,3961,com.android.traceur,985,19]
+12-24 15:50:44.327   522  1839 I am_kill : [0,3614,com.google.android.apps.docs,955,empty #17]
+12-24 15:50:44.356   522  1823 I am_proc_died: [0,3614,com.google.android.apps.docs,955,19]
+12-24 15:50:44.614   522  1937 I am_kill : [0,3989,com.google.android.apps.maps,955,empty #17]
+12-24 15:50:44.640   522   718 I am_proc_died: [0,3989,com.google.android.apps.maps,955,19]
+12-24 15:50:45.218   522   845 I am_kill : [0,1813,com.google.android.apps.messaging:rcs,945,empty #17]
+12-24 15:50:45.354   522  2896 I am_proc_died: [0,1813,com.google.android.apps.messaging:rcs,945,19]
+12-24 15:50:46.169   522   584 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~mngjyG4wC2NEU_LSOubPlQ==/com.sumit.galla-YdbeVG6o7p73eBr4kwZJrw==/base.apk pkg=com.sumit.galla isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~mngjyG4wC2NEU_LSOubPlQ==/com.sumit.galla-YdbeVG6o7p73eBr4kwZJrw==/oat classLoaderContext=PCL[]{}
+12-24 15:50:46.170   449  1723 V installd: DexInv: --- BEGIN '/data/app/~~mngjyG4wC2NEU_LSOubPlQ==/com.sumit.galla-YdbeVG6o7p73eBr4kwZJrw==/base.apk' ---
+12-24 15:50:46.294  4981  4981 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~mngjyG4wC2NEU_LSOubPlQ==/com.sumit.galla-YdbeVG6o7p73eBr4kwZJrw== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-24 15:50:46.531   522  1939 I am_kill : [0,4117,com.google.android.apps.wallpaper,985,empty #17]
+12-24 15:50:46.545   522  1939 I am_proc_died: [0,4117,com.google.android.apps.wallpaper,985,19]
+12-24 15:50:47.161   449  1723 V installd: DexInv: --- END '/data/app/~~mngjyG4wC2NEU_LSOubPlQ==/com.sumit.galla-YdbeVG6o7p73eBr4kwZJrw==/base.apk' (success) ---
+12-24 15:50:47.167   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.RECEIVE_SMS]
+12-24 15:50:47.167   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.READ_SMS]
+12-24 15:50:47.205  1766  1766 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sumit.galla. Reason: package android.intent.action.PACKAGE_ADDED
+12-24 15:50:47.210   735   735 D AvrcpMediaPlayerList: Name of package changed: com.sumit.galla
+12-24 15:50:47.210  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:50:47.239  1218  4615 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 15:50:47.240  1218  3129 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 15:50:47.261  1445  3462 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 15:50:47.263  1445  2945 I FontsPackageChangeOp: Package com.sumit.galla has no metadata
+12-24 15:50:47.264   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:50:47.267   735   735 D AvrcpMediaPlayerList: Name of package changed: com.sumit.galla
+12-24 15:50:47.275  1218  4454 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.sumit.galla flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 15:50:47.305  1445  3462 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://SiRixvFv_FELpiGSRks63DfFbstILfGuR_zUZgRNKVPdrQzcgUWwOV5h5ghjZveq3rVyAlPve2ncFj7FYWCI6g==@com.sumit.galla/ was not found. Marking affiliation data as stale...
+12-24 15:50:47.308   522  1939 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:50:47.317   522  1939 I wm_create_activity: [0,19677031,9,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:50:47.410   522   569 I am_proc_start: [0,5173,10167,com.sumit.galla,pre-top-activity,{com.sumit.galla/com.sumit.galla.MainActivity}]
+12-24 15:50:47.410   522   569 I ActivityManager: Start proc 5173:com.sumit.galla/u0a167 for pre-top-activity {com.sumit.galla/com.sumit.galla.MainActivity}
+12-24 15:50:47.444   522  1934 I am_proc_bound: [0,5173,com.sumit.galla]
+12-24 15:50:47.984   522  1934 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f2a4998 u0 Splash Screen com.sumit.galla}, surfaceController Surface(name=Splash Screen com.sumit.galla)/@0x3ee283f
+12-24 15:50:48.004   522  1934 I wm_restart_activity: [0,19677031,9,com.sumit.galla/.MainActivity]
+12-24 15:50:48.010   522  1934 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,minimalResumeActivityLocked]
+12-24 15:50:48.110   522   846 I am_kill : [0,3209,com.google.android.apps.photos,985,empty #17]
+12-24 15:50:48.232  5173  5173 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:50:48.324   522   842 I am_proc_died: [0,3209,com.google.android.apps.photos,985,19]
+12-24 15:50:48.387   522   569 I am_proc_start: [0,5243,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 15:50:48.387   522   569 I ActivityManager: Start proc 5243:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:50:48.389  5173  5173 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.sumit.galla/cache/WebView/Crashpad: No such file or directory (2)
+12-24 15:50:48.821   522  2900 D ConnectivityService: requestNetwork for uid/pid:10167/5173 NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:50:48.823   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:48.823   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:48.826  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:48.826  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:48.858  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:50:49.098  5173  5173 I wm_on_create_called: [19677031,com.sumit.galla.MainActivity,performCreate]
+12-24 15:50:49.117  5173  5173 I wm_on_start_called: [19677031,com.sumit.galla.MainActivity,handleStartActivity]
+12-24 15:50:49.121  5173  5173 I wm_on_resume_called: [19677031,com.sumit.galla.MainActivity,RESUME_ACTIVITY]
+12-24 15:50:49.346  5173  5173 I wm_on_top_resumed_gained_called: [19677031,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:50:49.500   522  1265 I am_kill : [0,4188,com.google.android.apps.youtube.music,985,empty #17]
+12-24 15:50:49.571   522  1265 I am_proc_died: [0,4188,com.google.android.apps.youtube.music,985,19]
+12-24 15:50:49.988  5173  5300 I Galla   : update: Up to date
+12-24 15:50:50.072   522   563 I WindowManager: Screen frozen for +2s613ms due to Window{492109d u0 com.sumit.galla/com.sumit.galla.MainActivity}
+12-24 15:50:50.078   522   567 D ArtManagerInternalImpl: /data/misc/iorapd/com.sumit.galla/6/com.sumit.galla.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 15:50:50.078   522   567 I sysui_multi_action: [319,2735,322,2735,325,57,757,761,758,7,759,2,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,945,138,1320,8,1321,4]
+12-24 15:50:50.078   522   567 I wm_activity_launch_time: [0,19677031,com.sumit.galla/.MainActivity,2735]
+12-24 15:50:50.078   522   567 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity: +2s735ms
+12-24 15:50:50.308  5173  5173 I Galla   : voice ready com.google.android.tts
+12-24 15:50:52.654   522  1265 I am_kill : [0,4302,com.google.android.configupdater,985,empty #17]
+12-24 15:50:52.671   522  1265 I am_proc_died: [0,4302,com.google.android.configupdater,985,19]
+12-24 15:50:53.132   522   849 I am_kill : [0,4357,com.google.android.deskclock,985,empty #17]
+12-24 15:50:53.146   522   842 I am_proc_died: [0,4357,com.google.android.deskclock,985,19]
+12-24 15:50:53.636   522  1265 I am_kill : [0,4421,com.android.chrome,985,empty #17]
+12-24 15:50:53.643   522   674 I am_proc_died: [0,4421,com.android.chrome,985,19]
+12-24 15:50:54.359   522  2903 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 15:50:54.359   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:50:54.359   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:50:54.359   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:50:54.359   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:50:54.359   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 15:50:54.393  1218  5600 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.sumit.galla flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 15:50:54.500   522  1938 I am_kill : [0,4474,com.google.android.onetimeinitializer,975,empty #17]
+12-24 15:50:54.525   522   845 I am_proc_died: [0,4474,com.google.android.onetimeinitializer,975,19]
+12-24 15:50:56.540   522  1938 I am_kill : [0,4617,com.google.android.projection.gearhead:car,965,empty #17]
+12-24 15:50:56.549   522   718 I am_proc_died: [0,4617,com.google.android.projection.gearhead:car,965,19]
+12-24 15:50:58.079   522   567 I am_pss  : [5173,10167,com.sumit.galla,82570240,76271616,0,212439040,0,2,3]
+12-24 15:50:58.174   522   568 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=-1: installPackageLI
+12-24 15:50:58.174   522   568 I ActivityManager: Killing 5173:com.sumit.galla/u0a167 (adj 0): stop com.sumit.galla due to installPackageLI
+12-24 15:50:58.174   522   568 I am_kill : [0,5173,com.sumit.galla,0,stop com.sumit.galla due to installPackageLI]
+12-24 15:50:58.176   522   568 W ActivityTaskManager: Force removing ActivityRecord{12c3f67 u0 com.sumit.galla/.MainActivity t9 f}}: app died, no saved state
+12-24 15:50:58.176   522   568 I wm_finish_activity: [0,19677031,9,com.sumit.galla/.MainActivity,proc died without state saved]
+12-24 15:50:58.179   522   584 I PackageManager: Update package com.sumit.galla code path from /data/app/~~mngjyG4wC2NEU_LSOubPlQ==/com.sumit.galla-YdbeVG6o7p73eBr4kwZJrw== to /data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg==; Retain data and using new
+12-24 15:50:58.179   522   584 I PackageManager: Update package com.sumit.galla resource path from /data/app/~~mngjyG4wC2NEU_LSOubPlQ==/com.sumit.galla-YdbeVG6o7p73eBr4kwZJrw== to /data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg==; Retain data and using new
+12-24 15:50:58.179   522   568 I wm_task_removed: [9,removeChild: last r=ActivityRecord{12c3f67 u0 com.sumit.galla/.MainActivity t-1 f}} in t=Task{fff730a #9 visible=true type=standard mode=fullscreen translucent=false A=10167:com.sumit.galla U=0 StackId=9 sz=0}]
+12-24 15:50:58.223   522   568 I am_kill : [0,5243,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-24 15:50:58.228   522   849 I am_proc_died: [0,5243,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-24 15:50:58.237   522   849 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@b4b90e0)
+12-24 15:50:58.238   522   849 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@2911f99)
+12-24 15:50:58.238   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:50:58.246  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:50:58.254   522   584 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg==/base.apk pkg=com.sumit.galla isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg==/oat classLoaderContext=PCL[]{}
+12-24 15:50:58.257   449  1723 V installd: DexInv: --- BEGIN '/data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg==/base.apk' ---
+12-24 15:50:58.432   522   674 I am_kill : [0,4669,com.google.android.setupwizard,975,empty #17]
+12-24 15:50:58.515   522  2900 I am_proc_died: [0,4669,com.google.android.setupwizard,975,19]
+12-24 15:50:58.524  5940  5940 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-24 15:50:58.822   522   674 I am_kill : [0,4717,com.google.android.syncadapters.contacts,985,empty #17]
+12-24 15:50:58.830   522  1934 I am_proc_died: [0,4717,com.google.android.syncadapters.contacts,985,19]
+12-24 15:50:59.038   449  1723 V installd: DexInv: --- END '/data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg==/base.apk' (success) ---
+12-24 15:50:59.042   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.RECEIVE_SMS]
+12-24 15:50:59.043   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.READ_SMS]
+12-24 15:50:59.047   522   584 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: pkg removed
+12-24 15:50:59.051  1766  1766 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sumit.galla. Reason: package android.intent.action.PACKAGE_REMOVED
+12-24 15:50:59.054  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:50:59.061   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:50:59.084   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:50:59.085  1766  1766 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sumit.galla. Reason: package android.intent.action.PACKAGE_ADDED
+12-24 15:50:59.089   735   735 D AvrcpMediaPlayerList: Name of package changed: com.sumit.galla
+12-24 15:50:59.090  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:50:59.101  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:50:59.158   522   845 I ConditionProviders:  Allowing condition provider com.sumit.galla/com.sumit.galla.Listener
+12-24 15:50:59.162   522   845 I NotificationListeners:  Allowing notification listener com.sumit.galla/com.sumit.galla.Listener
+12-24 15:50:59.162   522   845 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:50:59.162   522   845 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:50:59.192   522   569 I am_proc_start: [0,5999,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:50:59.194   522   569 I ActivityManager: Start proc 5999:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:50:59.212   522   845 I am_proc_bound: [0,5999,com.sumit.galla]
+12-24 15:50:59.215   522   845 I am_kill : [0,5216,com.google.android.webview:webview_service,975,empty #17]
+12-24 15:50:59.232   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:50:59.270   522  1939 I am_proc_died: [0,5216,com.google.android.webview:webview_service,975,19]
+12-24 15:50:59.298   522  2900 I sysui_multi_action: [757,856,758,1,806,com.sumit.galla,857,keep,858,2]
+12-24 15:50:59.299   522  2900 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.sumit.galla/.Keep
+12-24 15:50:59.300   522   522 I notification_enqueue: [10167,5999,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:50:59.302  5999  5999 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:50:59.303   522   557 D ConnectivityService: requestNetwork for uid/pid:10167/5999 NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:50:59.303   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:59.303   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:59.303  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:59.303  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:50:59.305  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:50:59.311  5999  5999 I Galla   : voice ready com.google.android.tts
+12-24 15:50:59.426  1445  2946 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 15:50:59.482  1445  2946 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://SiRixvFv_FELpiGSRks63DfFbstILfGuR_zUZgRNKVPdrQzcgUWwOV5h5ghjZveq3rVyAlPve2ncFj7FYWCI6g==@com.sumit.galla/ was not found. Marking affiliation data as stale...
+12-24 15:50:59.502   522   522 I sysui_multi_action: [757,1501,758,1,793,202,794,0,795,202,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:50:59.502   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:50:59.502   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:50:59.519   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:50:59.519   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:50:59.520  5999  6032 I Galla   : update: Up to date
+12-24 15:50:59.570  1445  5760 I FontsPackageChangeOp: Package com.sumit.galla has no metadata
+12-24 15:50:59.668  1445  5964 W SQLiteLog: (28) double-quoted string literal: "com.sumit.galla"
+12-24 15:50:59.966   522  1823 I ActivityManager: Killing 5999:com.sumit.galla/u0a167 (adj 100): REQUEST_INSTALL_PACKAGES changed.
+12-24 15:50:59.966   522  1823 I am_kill : [0,5999,com.sumit.galla,100,REQUEST_INSTALL_PACKAGES changed.]
+12-24 15:50:59.967   522  1823 W ActivityManager: Scheduling restart of crashed service com.sumit.galla/.Listener in 1000ms for connection
+12-24 15:50:59.967   522  1823 I am_schedule_service_restart: [0,com.sumit.galla/.Listener,1000]
+12-24 15:50:59.967   522   522 I sysui_multi_action: [757,128,758,5,759,8,793,667,794,0,795,667,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,465,1688,1]
+12-24 15:50:59.967   522   522 I notification_canceled: [0|com.sumit.galla|1|null|10167,8,667,667,0,-1,-1,NULL]
+12-24 15:50:59.970   522  1823 W ActivityManager: Scheduling restart of crashed service com.sumit.galla/.Keep in 10999ms for start-requested
+12-24 15:50:59.970   522  1823 I am_schedule_service_restart: [0,com.sumit.galla/.Keep,10999]
+12-24 15:51:00.011   522   557 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@f2b17ce)
+12-24 15:51:00.011   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:51:00.012   522  1940 D NotificationListeners: Removing active service ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.012   522   522 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.015  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:00.075   522  1940 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: from pid 6067
+12-24 15:51:00.088   522  1940 I ActivityManager:   Force stopping service ServiceRecord{c33dc1f u0 com.sumit.galla/.Listener}
+12-24 15:51:00.088   522  1940 I ActivityManager:   Force stopping service ServiceRecord{293c86e u0 com.sumit.galla/.Keep}
+12-24 15:51:00.094   522   522 W NotificationListeners: 0 notification listener binding died: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.101   522   522 V NotificationListeners: onNullBinding() called with: name = [ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:51:00.101   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:51:00.101   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.101   522   522 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:51:00.146   522   569 I am_proc_start: [0,6076,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:51:00.146   522   569 I ActivityManager: Start proc 6076:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.172   522   674 I am_proc_bound: [0,6076,com.sumit.galla]
+12-24 15:51:00.206   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.269   522  2893 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.sumit.galla/.Keep
+12-24 15:51:00.270   522   522 I notification_enqueue: [10167,6076,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:51:00.272  6076  6076 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:51:00.275   522  1934 D ConnectivityService: requestNetwork for uid/pid:10167/6076 NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:00.276   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:00.276   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:00.278  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:00.278  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:00.280  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:00.311   522   584 I PackageManager: Update package com.sumit.galla code path from /data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg== to /data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g==; Retain data and using new
+12-24 15:51:00.311   522   584 I PackageManager: Update package com.sumit.galla resource path from /data/app/~~3JUuorSSLTAThGlplexMcA==/com.sumit.galla-umEov7hGfRcCI_nj01NTpg== to /data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g==; Retain data and using new
+12-24 15:51:00.339   522   568 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=-1: installPackageLI
+12-24 15:51:00.339   522   568 I ActivityManager: Killing 6076:com.sumit.galla/u0a167 (adj 100): stop com.sumit.galla due to installPackageLI
+12-24 15:51:00.339   522   568 I am_kill : [0,6076,com.sumit.galla,100,stop com.sumit.galla due to installPackageLI]
+12-24 15:51:00.340   522   522 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.340   522   522 W NotificationListeners: 0 notification listener binding died: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.341   522   522 V NotificationListeners: onNullBinding() called with: name = [ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:51:00.349   522   584 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g==/base.apk pkg=com.sumit.galla isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g==/oat classLoaderContext=PCL[]{}
+12-24 15:51:00.350   449  1723 V installd: DexInv: --- BEGIN '/data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g==/base.apk' ---
+12-24 15:51:00.368   522   674 D NotificationListeners: Removing active service ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.368   522  1823 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@808e302)
+12-24 15:51:00.368   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:51:00.370  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:00.414  6113  6113 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-24 15:51:00.470   522   522 I sysui_multi_action: [757,1501,758,1,793,200,794,0,795,200,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:51:00.470   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:51:00.471   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:51:00.473   522   522 I sysui_multi_action: [757,128,758,5,759,8,793,203,794,0,795,203,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,3,1688,1]
+12-24 15:51:00.473   522   522 I notification_canceled: [0|com.sumit.galla|1|null|10167,8,203,203,0,-1,-1,NULL]
+12-24 15:51:00.478   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:51:00.478   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:51:00.604   449  1723 V installd: DexInv: --- END '/data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g==/base.apk' (success) ---
+12-24 15:51:00.606   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.RECEIVE_SMS]
+12-24 15:51:00.607   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.READ_SMS]
+12-24 15:51:00.617   522   584 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: pkg removed
+12-24 15:51:00.634  1766  1766 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sumit.galla. Reason: package android.intent.action.PACKAGE_REMOVED
+12-24 15:51:00.635  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:51:00.643   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:51:00.643   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.643   522   522 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:51:00.664   522  1934 I ConditionProviders:  Allowing condition provider com.sumit.galla/com.sumit.galla.Listener
+12-24 15:51:00.665   522  1934 I NotificationListeners:  Allowing notification listener com.sumit.galla/com.sumit.galla.Listener
+12-24 15:51:00.665   522  1934 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.665   522  1934 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:51:00.667  1766  1766 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sumit.galla. Reason: package android.intent.action.PACKAGE_ADDED
+12-24 15:51:00.670   735   735 D AvrcpMediaPlayerList: Name of package changed: com.sumit.galla
+12-24 15:51:00.683  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:51:00.688  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:51:00.703   522   569 I am_proc_start: [0,6133,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:51:00.704   522   569 I ActivityManager: Start proc 6133:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.731   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:51:00.744   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:00.744   522   522 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:51:00.746   522  1845 I am_proc_bound: [0,6133,com.sumit.galla]
+12-24 15:51:00.768   522  2893 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:51:00.782   522  2893 I wm_create_activity: [0,22230386,10,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:51:00.790   522  1934 I wm_restart_activity: [0,22230386,10,com.sumit.galla/.MainActivity]
+12-24 15:51:00.790   522  1934 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,minimalResumeActivityLocked]
+12-24 15:51:00.804   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:01.007  6133  6133 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:51:01.121   522   569 I am_proc_start: [0,6179,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 15:51:01.121   522   569 I ActivityManager: Start proc 6179:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:51:01.128  1445  2946 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 15:51:01.146  1445  2946 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://SiRixvFv_FELpiGSRks63DfFbstILfGuR_zUZgRNKVPdrQzcgUWwOV5h5ghjZveq3rVyAlPve2ncFj7FYWCI6g==@com.sumit.galla/ was not found. Marking affiliation data as stale...
+12-24 15:51:01.181  1445  2682 W SQLiteLog: (28) double-quoted string literal: "com.sumit.galla"
+12-24 15:51:01.265  1445  4845 I FontsPackageChangeOp: Package com.sumit.galla has no metadata
+12-24 15:51:01.280   522  1265 D ConnectivityService: requestNetwork for uid/pid:10167/6133 NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:01.280   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.280   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.281  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.282  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.283  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:01.328  6133  6133 I wm_on_create_called: [22230386,com.sumit.galla.MainActivity,performCreate]
+12-24 15:51:01.329  6133  6133 I wm_on_start_called: [22230386,com.sumit.galla.MainActivity,handleStartActivity]
+12-24 15:51:01.359  6133  6133 I wm_on_resume_called: [22230386,com.sumit.galla.MainActivity,RESUME_ACTIVITY]
+12-24 15:51:01.405  6133  6133 I wm_on_top_resumed_gained_called: [22230386,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:51:01.794   522   522 I notification_enqueue: [10167,6133,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:51:01.795   522  2893 D ConnectivityService: requestNetwork for uid/pid:10167/6133 NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:01.804  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.806   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.806   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.807  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:01.810   522   567 D ArtManagerInternalImpl: /data/misc/iorapd/com.sumit.galla/6/com.sumit.galla.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 15:51:01.810   522   567 I sysui_multi_action: [319,268,321,250,322,1020,325,71,757,761,758,8,759,1,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,1320,8,1321,4]
+12-24 15:51:01.810   522   567 I wm_activity_launch_time: [0,22230386,com.sumit.galla/.MainActivity,1020]
+12-24 15:51:01.810   522   567 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity: +1s20ms
+12-24 15:51:01.813   522   522 I notification_enqueue: [10167,6133,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:51:01.817  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:01.952  6133  6133 I Galla   : voice ready com.google.android.tts
+12-24 15:51:01.995   522   522 I sysui_multi_action: [757,1501,758,1,793,201,794,0,795,201,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:51:01.999   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:51:02.000   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:51:02.006   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:51:02.006   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:51:02.091  6133  6221 I Galla   : update: Up to date
+12-24 15:51:02.103   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:51:02.104   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:51:02.396   522  2893 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:51:02.397   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 15:51:02.683   522  2893 I am_kill : [0,2651,com.android.providers.calendar,985,empty #17]
+12-24 15:51:02.696   522  1265 I am_proc_died: [0,2651,com.android.providers.calendar,985,19]
+12-24 15:51:02.708   522  2893 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:51:02.709   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:51:02.709   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:51:02.716   522   556 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 15:51:02.723   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:51:02.723   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:51:02.723   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:51:02.723   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:51:02.723   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 15:51:02.731   522  2893 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:51:02.734   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:51:02.734   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:51:02.734   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 15:51:07.819   522   718 I ConditionProviders: Disallowing condition provider com.sumit.galla/com.sumit.galla.Listener
+12-24 15:51:07.819   522   718 I NotificationListeners: Disallowing notification listener com.sumit.galla/com.sumit.galla.Listener
+12-24 15:51:07.819   522   718 V NotificationListeners: disabling notification listener for user 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:08.321   522   718 I am_kill : [0,1620,android.process.acore,985,empty #17]
+12-24 15:51:08.326   522  2893 I am_proc_died: [0,1620,android.process.acore,985,19]
+12-24 15:51:08.838   522  1823 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: from pid 6269
+12-24 15:51:08.839   522  1823 I ActivityManager: Killing 6133:com.sumit.galla/u0a167 (adj 0): stop com.sumit.galla due to from pid 6269
+12-24 15:51:08.839   522  1823 I am_kill : [0,6133,com.sumit.galla,0,stop com.sumit.galla due to from pid 6269]
+12-24 15:51:08.840   522  1823 W ActivityTaskManager: Force removing ActivityRecord{1533572 u0 com.sumit.galla/.MainActivity t10 f}}: app died, no saved state
+12-24 15:51:08.840   522  1823 I wm_finish_activity: [0,22230386,10,com.sumit.galla/.MainActivity,proc died without state saved]
+12-24 15:51:08.841   522   522 I sysui_multi_action: [757,128,758,5,759,8,793,7028,794,0,795,7028,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,7028,1688,1]
+12-24 15:51:08.841   522   522 I notification_canceled: [0|com.sumit.galla|1|null|10167,8,7028,7028,0,-1,-1,NULL]
+12-24 15:51:08.843   522  1823 I wm_task_removed: [10,removeChild: last r=ActivityRecord{1533572 u0 com.sumit.galla/.MainActivity t-1 f}} in t=Task{a123b #10 visible=false type=standard mode=fullscreen translucent=true A=10167:com.sumit.galla U=0 StackId=10 sz=0}]
+12-24 15:51:08.845   522  1823 I am_kill : [0,6179,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-24 15:51:08.847   522  2893 I am_kill : [0,5378,com.google.android.apps.youtube.music,955,empty #17]
+12-24 15:51:08.848   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:51:08.865   522   718 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@6158e28)
+12-24 15:51:08.865   522  1941 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@36de741)
+12-24 15:51:08.866   522  1940 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@f8774e6)
+12-24 15:51:08.870   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:51:08.870   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:51:08.879   522  1823 I am_proc_died: [0,6179,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-24 15:51:08.885  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:08.889  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=45, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:08.922   522  2903 I am_proc_died: [0,5378,com.google.android.apps.youtube.music,955,19]
+12-24 15:51:10.101   522   522 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:51:10.107   522   569 I am_proc_start: [0,6302,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:51:10.107   522   569 I ActivityManager: Start proc 6302:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:10.113   522  1937 I am_proc_bound: [0,6302,com.sumit.galla]
+12-24 15:51:10.143   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:10.161   522  1890 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.sumit.galla/.Keep
+12-24 15:51:10.163   522   522 I notification_enqueue: [10167,6302,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:51:10.163  6302  6302 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:51:10.166   522  2900 D ConnectivityService: requestNetwork for uid/pid:10167/6302 NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:10.166   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:10.166   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:10.167  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:10.168  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:10.169  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:10.176  6302  6302 I Galla   : voice ready com.google.android.tts
+12-24 15:51:10.341   522   522 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:51:10.363   522   522 I sysui_multi_action: [757,1501,758,1,793,202,794,0,795,202,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:51:10.364   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:51:10.364   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:51:10.368   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:51:10.368   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:51:10.743  6302  6328 I Galla   : update: Up to date
+12-24 15:51:10.889   522  2900 I ConditionProviders:  Allowing condition provider com.sumit.galla/com.sumit.galla.Listener
+12-24 15:51:10.889   522  2900 I NotificationListeners:  Allowing notification listener com.sumit.galla/com.sumit.galla.Listener
+12-24 15:51:10.889   522  2900 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:51:10.889   522  2900 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:51:11.019   522  2900 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:51:11.021   522  2900 I wm_create_activity: [0,116495986,11,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:51:11.026   522  1890 I wm_restart_activity: [0,116495986,11,com.sumit.galla/.MainActivity]
+12-24 15:51:11.032   522  1890 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,minimalResumeActivityLocked]
+12-24 15:51:11.215   522   569 I am_proc_start: [0,6375,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 15:51:11.215   522   569 I ActivityManager: Start proc 6375:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:51:11.280   522  1890 D ConnectivityService: requestNetwork for uid/pid:10167/6302 NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:11.281   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:11.281  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:11.281   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:11.289  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:51:11.290  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:51:11.338  6302  6302 I wm_on_create_called: [116495986,com.sumit.galla.MainActivity,performCreate]
+12-24 15:51:11.340  6302  6302 I wm_on_start_called: [116495986,com.sumit.galla.MainActivity,handleStartActivity]
+12-24 15:51:11.341  6302  6302 I wm_on_resume_called: [116495986,com.sumit.galla.MainActivity,RESUME_ACTIVITY]
+12-24 15:51:11.348  6302  6302 I wm_on_top_resumed_gained_called: [116495986,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:51:11.586   522   567 D ArtManagerInternalImpl: /data/misc/iorapd/com.sumit.galla/6/com.sumit.galla.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 15:51:11.586   522   567 I sysui_multi_action: [319,151,321,141,322,564,325,81,757,761,758,8,759,1,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,1320,8,1321,4]
+12-24 15:51:11.586   522   567 I wm_activity_launch_time: [0,116495986,com.sumit.galla/.MainActivity,564]
+12-24 15:51:11.586   522   567 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity: +564ms
+12-24 15:51:13.916   522  2900 I am_kill : [0,4748,com.google.android.videos,975,empty #17]
+12-24 15:51:13.922   522  2900 I am_proc_died: [0,4748,com.google.android.videos,975,19]
+12-24 15:51:20.951   522   567 I am_pss  : [6302,10167,com.sumit.galla,78124032,71831552,0,208162816,0,2,3]
+12-24 15:51:23.323   522   556 I am_kill : [0,4892,com.google.android.youtube,985,empty #17]
+12-24 15:51:23.324   522   556 I am_kill : [0,4515,com.google.android.packageinstaller,985,empty #18]
+12-24 15:51:23.329   522  1846 I am_proc_died: [0,4515,com.google.android.packageinstaller,985,19]
+12-24 15:51:23.332   522   846 I am_proc_died: [0,4892,com.google.android.youtube,985,19]
+12-24 15:51:24.822   522   559 I am_kill : [0,5118,com.google.android.apps.maps,985,empty #17]
+12-24 15:51:24.828   522  1937 I am_proc_died: [0,5118,com.google.android.apps.maps,985,19]
+12-24 15:51:25.213   522  1937 I am_kill : [0,4754,com.google.android.gms.ui,985,empty #17]
+12-24 15:51:25.219   522   846 I am_proc_died: [0,4754,com.google.android.gms.ui,985,19]
+12-24 15:51:25.463   522   846 I am_kill : [0,2477,com.google.android.partnersetup,975,empty #17]
+12-24 15:51:25.467   522   846 I am_proc_died: [0,2477,com.google.android.partnersetup,975,19]
+12-24 15:51:29.874   522   846 I am_kill : [0,5822,com.google.android.apps.pixelmigrate,975,empty #17]
+12-24 15:51:29.903   522   849 I am_proc_died: [0,5822,com.google.android.apps.pixelmigrate,975,19]
+12-24 15:51:30.986   522   567 I am_pss  : [6302,10167,com.sumit.galla,78530560,71847936,0,208175104,0,2,4]
+12-24 15:51:39.580   522  2900 I am_kill : [0,5480,com.google.android.apps.docs,985,empty #17]
+12-24 15:51:39.648   522   845 I am_proc_died: [0,5480,com.google.android.apps.docs,985,19]
+12-24 15:51:39.697   522   556 I am_kill : [0,5894,com.google.android.apps.restore,985,empty #17]
+12-24 15:51:39.701   522   556 I am_proc_died: [0,5894,com.google.android.apps.restore,985,19]
+12-24 15:51:46.700   522   556 I am_kill : [0,4562,com.google.android.projection.gearhead:shared,925,empty #17]
+12-24 15:51:46.704   522   842 I am_proc_died: [0,4562,com.google.android.projection.gearhead:shared,925,19]
+12-24 15:52:08.792   522  1939 I am_kill : [0,5867,com.google.android.projection.gearhead:car,985,empty #17]
+12-24 15:52:08.796   522   556 I am_proc_died: [0,5867,com.google.android.projection.gearhead:car,985,19]
+12-24 15:52:10.790   522  1354 I am_kill : [0,3723,com.google.android.calendar,975,empty #17]
+12-24 15:52:10.794   522  1938 I am_proc_died: [0,3723,com.google.android.calendar,975,19]
+12-24 15:52:10.795   522  1938 I am_kill : [0,1369,com.google.android.apps.wellbeing,985,empty #17]
+12-24 15:52:10.801   522   846 I am_proc_died: [0,1369,com.google.android.apps.wellbeing,985,19]
+12-24 15:52:32.346   522   567 I am_pss  : [6302,10167,com.sumit.galla,80820224,73965568,0,210894848,0,2,2]
+12-24 15:52:50.790   522  1845 I am_kill : [0,5969,com.android.keychain,975,empty #17]
+12-24 15:52:50.794   522  1938 I am_proc_died: [0,5969,com.android.keychain,975,19]
+12-24 15:53:22.812   522  1354 I am_kill : [0,5615,com.google.android.configupdater,975,empty #17]
+12-24 15:53:22.816   522  1938 I am_proc_died: [0,5615,com.google.android.configupdater,975,19]
+12-24 15:54:02.795   522   567 I am_pss  : [6302,10167,com.sumit.galla,81483776,74326016,0,211255296,0,2,3]
+12-24 15:54:53.584  6302  6302 I Galla   : payment new=true paise=61000 from com.android.shell
+12-24 15:54:53.585   522   846 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/6302 clientId=android.media.AudioManager@18a6ba3 callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 15:54:53.590   522  1845 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 15:54:58.057  6302  6302 I Galla   : say: Spoken aloud
+12-24 15:54:58.060   522   556 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 15:55:00.492   522   846 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: from pid 7613
+12-24 15:55:00.492   522   846 I ActivityManager: Killing 6302:com.sumit.galla/u0a167 (adj 0): stop com.sumit.galla due to from pid 7613
+12-24 15:55:00.492   522   846 I am_kill : [0,6302,com.sumit.galla,0,stop com.sumit.galla due to from pid 7613]
+12-24 15:55:00.493   522   522 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.493   522   522 W NotificationListeners: 0 notification listener binding died: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.493   522   846 W ActivityTaskManager: Force removing ActivityRecord{6f19672 u0 com.sumit.galla/.MainActivity t11 f}}: app died, no saved state
+12-24 15:55:00.493   522   846 I wm_finish_activity: [0,116495986,11,com.sumit.galla/.MainActivity,proc died without state saved]
+12-24 15:55:00.496   522   846 I wm_task_removed: [11,removeChild: last r=ActivityRecord{6f19672 u0 com.sumit.galla/.MainActivity t-1 f}} in t=Task{d332f6c #11 visible=false type=standard mode=fullscreen translucent=true A=10167:com.sumit.galla U=0 StackId=11 sz=0}]
+12-24 15:55:00.497   522   846 I am_kill : [0,6375,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-24 15:55:00.498   522   522 V NotificationListeners: onNullBinding() called with: name = [ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:55:00.499   522   522 I sysui_multi_action: [757,128,758,5,759,8,793,230338,794,0,795,230338,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,230136,1688,1]
+12-24 15:55:00.499   522   522 I notification_canceled: [0|com.sumit.galla|1|null|10167,8,230338,230338,0,-1,-1,NULL]
+12-24 15:55:00.500   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:55:00.500   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.501   522   522 E NotificationListeners: notification listener ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} could not be unbound
+12-24 15:55:00.501   522   522 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:55:00.519   522  1354 I am_proc_died: [0,6375,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-24 15:55:00.536   522  1846 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@cae2759)
+12-24 15:55:00.536   522   557 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@dfa0f1e)
+12-24 15:55:00.536   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:55:00.536   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:55:00.537   522  1846 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@347c3ff)
+12-24 15:55:00.539  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:00.555   522   556 I am_proc_start: [0,7617,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:55:00.555   522   556 I ActivityManager: Start proc 7617:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.555   522   556 I am_proc_bound: [0,7617,com.sumit.galla]
+12-24 15:55:00.558  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:00.584   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.686   522  1354 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.sumit.galla/.Keep
+12-24 15:55:00.689  7617  7617 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:55:00.690   522   522 I notification_enqueue: [10167,7617,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:55:00.691   522  1354 D ConnectivityService: requestNetwork for uid/pid:10167/7617 NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:00.695  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:00.696   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:00.696   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:00.696  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:00.703   522   568 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=-1: installPackageLI
+12-24 15:55:00.703   522   568 I ActivityManager: Killing 7617:com.sumit.galla/u0a167 (adj 100): stop com.sumit.galla due to installPackageLI
+12-24 15:55:00.703   522   568 I am_kill : [0,7617,com.sumit.galla,100,stop com.sumit.galla due to installPackageLI]
+12-24 15:55:00.706   522   522 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.706   522   522 W NotificationListeners: 0 notification listener binding died: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.706   522   522 V NotificationListeners: onNullBinding() called with: name = [ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:55:00.710   522   584 I PackageManager: Update package com.sumit.galla code path from /data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g== to /data/app/~~f9g7CzXGRrnY0cDZq54omQ==/com.sumit.galla-QUqM29fm68k_MRkTC1ezqQ==; Retain data and using new
+12-24 15:55:00.710   522   584 I PackageManager: Update package com.sumit.galla resource path from /data/app/~~sCyC-EHQyJEI4RrcQNCU6A==/com.sumit.galla-lPVyyW3kaSFCKYhwEuEo1g== to /data/app/~~f9g7CzXGRrnY0cDZq54omQ==/com.sumit.galla-QUqM29fm68k_MRkTC1ezqQ==; Retain data and using new
+12-24 15:55:00.761   522  1934 D NotificationListeners: Removing active service ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.761   522  1934 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@f8874a7)
+12-24 15:55:00.763   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:55:00.795  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:00.804  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:00.821   522   584 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~f9g7CzXGRrnY0cDZq54omQ==/com.sumit.galla-QUqM29fm68k_MRkTC1ezqQ==/base.apk pkg=com.sumit.galla isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~f9g7CzXGRrnY0cDZq54omQ==/com.sumit.galla-QUqM29fm68k_MRkTC1ezqQ==/oat classLoaderContext=PCL[]{}
+12-24 15:55:00.822   449  1723 V installd: DexInv: --- BEGIN '/data/app/~~f9g7CzXGRrnY0cDZq54omQ==/com.sumit.galla-QUqM29fm68k_MRkTC1ezqQ==/base.apk' ---
+12-24 15:55:00.833  7656  7656 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~f9g7CzXGRrnY0cDZq54omQ==/com.sumit.galla-QUqM29fm68k_MRkTC1ezqQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-24 15:55:00.890   522   522 I sysui_multi_action: [757,1501,758,1,793,202,794,0,795,202,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:55:00.890   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:55:00.890   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:55:00.891   522   522 I sysui_multi_action: [757,128,758,5,759,8,793,203,794,0,795,203,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,1,1688,1]
+12-24 15:55:00.891   522   522 I notification_canceled: [0|com.sumit.galla|1|null|10167,8,203,203,0,-1,-1,NULL]
+12-24 15:55:00.896   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:55:00.896   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:55:00.907   449  1723 V installd: DexInv: --- END '/data/app/~~f9g7CzXGRrnY0cDZq54omQ==/com.sumit.galla-QUqM29fm68k_MRkTC1ezqQ==/base.apk' (success) ---
+12-24 15:55:00.908   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.RECEIVE_SMS]
+12-24 15:55:00.909   522   584 I sysui_multi_action: [757,1243,758,4,806,com.sumit.galla,1241,android.permission.READ_SMS]
+12-24 15:55:00.914   522   584 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: pkg removed
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:55:00.923   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 15:55:00.924  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:55:00.925  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:55:00.925   735   735 D AvrcpMediaPlayerList: Name of package changed: com.sumit.galla
+12-24 15:55:00.926  1766  1766 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sumit.galla. Reason: package android.intent.action.PACKAGE_REMOVED
+12-24 15:55:00.935  1766  1766 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sumit.galla. Reason: package android.intent.action.PACKAGE_ADDED
+12-24 15:55:00.954   522   845 I ConditionProviders:  Allowing condition provider com.sumit.galla/com.sumit.galla.Listener
+12-24 15:55:00.954   522   845 I NotificationListeners:  Allowing notification listener com.sumit.galla/com.sumit.galla.Listener
+12-24 15:55:00.954   522   845 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:00.954   522   845 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:55:01.028   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:55:01.028   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:55:01.028   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:55:01.028   522   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 15:55:01.077  1792  1792 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.sumit.galla flg=0x4000010 (has extras) }
+12-24 15:55:01.099   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:55:01.099   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:01.099   522   522 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:55:01.103   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:01.103   522   522 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:55:01.103   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:55:01.108   522   569 I am_proc_start: [0,7725,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:55:01.108   522   569 I ActivityManager: Start proc 7725:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:01.117   522  2893 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:55:01.123  1445  7702 W SQLiteLog: (28) double-quoted string literal: "com.sumit.galla"
+12-24 15:55:01.124  1445  7706 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sumit.galla flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 15:55:01.139  1445  7706 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://SiRixvFv_FELpiGSRks63DfFbstILfGuR_zUZgRNKVPdrQzcgUWwOV5h5ghjZveq3rVyAlPve2ncFj7FYWCI6g==@com.sumit.galla/ was not found. Marking affiliation data as stale...
+12-24 15:55:01.141   522  2893 I wm_create_activity: [0,190411103,12,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:55:01.146   522   557 I am_proc_bound: [0,7725,com.sumit.galla]
+12-24 15:55:01.148   522   557 I wm_restart_activity: [0,190411103,12,com.sumit.galla/.MainActivity]
+12-24 15:55:01.148   522   557 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,minimalResumeActivityLocked]
+12-24 15:55:01.246  1445  7706 I FontsPackageChangeOp: Package com.sumit.galla has no metadata
+12-24 15:55:01.283  7725  7725 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:55:01.319   522   569 I am_proc_start: [0,7816,99003,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 15:55:01.319   522   569 I ActivityManager: Start proc 7816:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:55:01.424   522   846 D ConnectivityService: requestNetwork for uid/pid:10167/7725 NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:01.424  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.424   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.424   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.425  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.427  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:01.492  7725  7725 I wm_on_create_called: [190411103,com.sumit.galla.MainActivity,performCreate]
+12-24 15:55:01.493  7725  7725 I wm_on_start_called: [190411103,com.sumit.galla.MainActivity,handleStartActivity]
+12-24 15:55:01.511  7725  7725 I wm_on_resume_called: [190411103,com.sumit.galla.MainActivity,RESUME_ACTIVITY]
+12-24 15:55:01.536  7725  7725 I wm_on_top_resumed_gained_called: [190411103,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:55:01.537   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:01.902   522   522 I notification_enqueue: [10167,7725,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:55:01.903   522   845 D ConnectivityService: requestNetwork for uid/pid:10167/7725 NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:01.904   522   567 D ArtManagerInternalImpl: /data/misc/iorapd/com.sumit.galla/6/com.sumit.galla.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 15:55:01.904   522   567 I sysui_multi_action: [319,177,321,176,322,783,325,311,757,761,758,8,759,1,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,1320,8,1321,4]
+12-24 15:55:01.905   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.905  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.905   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.905  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:01.906  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:01.911   522   567 I wm_activity_launch_time: [0,190411103,com.sumit.galla/.MainActivity,783]
+12-24 15:55:01.911   522   567 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity: +783ms
+12-24 15:55:01.915   522   522 I notification_enqueue: [10167,7725,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:55:01.965  7725  7725 I Galla   : voice ready com.google.android.tts
+12-24 15:55:02.103   522   522 I sysui_multi_action: [757,1501,758,1,793,201,794,0,795,201,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:55:02.103   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:55:02.104   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:55:02.108   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:55:02.108   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:55:02.181  7725  7865 I Galla   : update: Up to date
+12-24 15:55:02.196   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:55:02.196   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:55:07.926   522  1890 I ConditionProviders: Disallowing condition provider com.sumit.galla/com.sumit.galla.Listener
+12-24 15:55:07.926   522  1890 I NotificationListeners: Disallowing notification listener com.sumit.galla/com.sumit.galla.Listener
+12-24 15:55:07.926   522  1890 V NotificationListeners: disabling notification listener for user 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:08.944   522  1890 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: from pid 7906
+12-24 15:55:08.945   522  1890 I ActivityManager: Killing 7725:com.sumit.galla/u0a167 (adj 0): stop com.sumit.galla due to from pid 7906
+12-24 15:55:08.945   522  1890 I am_kill : [0,7725,com.sumit.galla,0,stop com.sumit.galla due to from pid 7906]
+12-24 15:55:08.945   522  1890 I am_kill : [0,7816,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-24 15:55:08.946   522  1890 W ActivityTaskManager: Force removing ActivityRecord{b59715f u0 com.sumit.galla/.MainActivity t12 f}}: app died, no saved state
+12-24 15:55:08.946   522  1890 I wm_finish_activity: [0,190411103,12,com.sumit.galla/.MainActivity,proc died without state saved]
+12-24 15:55:08.946   522   522 I sysui_multi_action: [757,128,758,5,759,8,793,7032,794,0,795,7032,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,7032,1688,1]
+12-24 15:55:08.946   522   522 I notification_canceled: [0|com.sumit.galla|1|null|10167,8,7032,7032,0,-1,-1,NULL]
+12-24 15:55:08.949   522  1890 I wm_task_removed: [12,removeChild: last r=ActivityRecord{b59715f u0 com.sumit.galla/.MainActivity t-1 f}} in t=Task{c523fc3 #12 visible=false type=standard mode=fullscreen translucent=true A=10167:com.sumit.galla U=0 StackId=12 sz=0}]
+12-24 15:55:08.952   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:55:08.970   522   846 I am_proc_died: [0,7816,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-24 15:55:09.000   522  2893 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@2e727ae)
+12-24 15:55:09.000   522  2893 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=53, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@917194f)
+12-24 15:55:09.000   522   718 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@aa608dc)
+12-24 15:55:09.001   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:55:09.001   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:55:09.010  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:09.024  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=54, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:10.500   522   522 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:55:10.507   522   569 I am_proc_start: [0,7910,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:55:10.507   522   569 I ActivityManager: Start proc 7910:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:10.512   522  2896 I am_proc_bound: [0,7910,com.sumit.galla]
+12-24 15:55:10.521   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:10.556   522  2896 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.sumit.galla/.Keep
+12-24 15:55:10.557   522   522 I notification_enqueue: [10167,7910,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:55:10.557  7910  7910 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:55:10.558   522  2896 D ConnectivityService: requestNetwork for uid/pid:10167/7910 NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:10.559  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:10.559   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:10.559   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:10.560  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:10.561  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:10.565  7910  7910 I Galla   : voice ready com.google.android.tts
+12-24 15:55:10.707   522   522 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:55:10.757   522   522 I sysui_multi_action: [757,1501,758,1,793,201,794,0,795,201,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:55:10.757   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:55:10.758   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:55:10.761   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:55:10.762   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:55:10.990   522  1846 I ConditionProviders:  Allowing condition provider com.sumit.galla/com.sumit.galla.Listener
+12-24 15:55:10.991   522  1846 I NotificationListeners:  Allowing notification listener com.sumit.galla/com.sumit.galla.Listener
+12-24 15:55:10.991   522  1846 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:55:10.991   522  1846 V NotificationListeners: Not registering ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} is already bound
+12-24 15:55:11.120   522  1846 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:55:11.122   522  1846 I wm_create_activity: [0,27842532,13,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:55:11.125   522  1890 I wm_restart_activity: [0,27842532,13,com.sumit.galla/.MainActivity]
+12-24 15:55:11.125   522  1890 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,minimalResumeActivityLocked]
+12-24 15:55:11.275   522   569 I am_proc_start: [0,7978,99004,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 15:55:11.275   522   569 I ActivityManager: Start proc 7978:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:55:11.328   522  2896 D ConnectivityService: requestNetwork for uid/pid:10167/7910 NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:11.330  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:11.330   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:11.330   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:11.338  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:55:11.338  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:55:11.378  7910  7910 I wm_on_create_called: [27842532,com.sumit.galla.MainActivity,performCreate]
+12-24 15:55:11.379  7910  7910 I wm_on_start_called: [27842532,com.sumit.galla.MainActivity,handleStartActivity]
+12-24 15:55:11.380  7910  7910 I wm_on_resume_called: [27842532,com.sumit.galla.MainActivity,RESUME_ACTIVITY]
+12-24 15:55:11.386  7910  7910 I wm_on_top_resumed_gained_called: [27842532,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:55:11.632   522   567 D ArtManagerInternalImpl: /data/misc/iorapd/com.sumit.galla/6/com.sumit.galla.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 15:55:11.632   522   567 I sysui_multi_action: [319,115,321,114,322,510,325,321,757,761,758,8,759,1,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,1320,8,1321,4]
+12-24 15:55:11.634   522   567 I wm_activity_launch_time: [0,27842532,com.sumit.galla/.MainActivity,510]
+12-24 15:55:11.634   522   567 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity: +510ms
+12-24 15:55:12.686  7910  7936 I Galla   : update: Up to date
+12-24 15:55:25.867   522   567 I am_pss  : [7910,10167,com.sumit.galla,83294208,76537856,0,212844544,0,2,3]
+12-24 15:55:35.874   522   567 I am_pss  : [7910,10167,com.sumit.galla,84389888,77639680,0,214474752,0,2,5]
+12-24 15:55:42.923   522  2896 I am_kill : [0,5787,com.google.android.apps.photos,975,empty #17]
+12-24 15:55:42.933   522  1935 I am_proc_died: [0,5787,com.google.android.apps.photos,975,19]
+12-24 15:55:49.622   522  2896 I am_kill : [0,6429,com.google.android.setupwizard,985,empty #17]
+12-24 15:55:49.625   522  2899 I am_proc_died: [0,6429,com.google.android.setupwizard,985,19]
+12-24 15:55:52.924   522  1846 I am_kill : [0,6477,com.google.android.apps.youtube.music,975,empty #17]
+12-24 15:55:52.933   522  1846 I am_proc_died: [0,6477,com.google.android.apps.youtube.music,975,19]
+12-24 15:56:30.968   522   845 I am_kill : [0,6710,com.google.android.syncadapters.contacts,985,empty #17]
+12-24 15:56:30.968   522   845 I am_kill : [0,6616,com.google.android.apps.wallpaper,985,empty #18]
+12-24 15:56:30.972   522   845 I am_proc_died: [0,6616,com.google.android.apps.wallpaper,985,19]
+12-24 15:56:30.974   522  1839 I am_proc_died: [0,6710,com.google.android.syncadapters.contacts,985,19]
+12-24 15:56:49.811   522   567 I am_pss  : [7910,10167,com.sumit.galla,87956480,80621568,0,217870336,0,2,3]
+12-24 15:56:57.562   522   845 I am_kill : [0,4411,com.google.android.gm,985,empty #17]
+12-24 15:56:57.567   522   556 I am_proc_died: [0,4411,com.google.android.gm,985,19]
+12-24 15:58:49.634   522   567 I am_pss  : [7910,10167,com.sumit.galla,87953408,80629760,0,217870336,0,2,2]
+12-24 15:58:51.886   522  1937 I ActivityManager: Force stopping com.sumit.galla appid=10167 user=0: from pid 9024
+12-24 15:58:51.886   522  1937 I ActivityManager: Killing 7910:com.sumit.galla/u0a167 (adj 0): stop com.sumit.galla due to from pid 9024
+12-24 15:58:51.886   522  1937 I am_kill : [0,7910,com.sumit.galla,0,stop com.sumit.galla due to from pid 9024]
+12-24 15:58:51.888   522  1937 W ActivityTaskManager: Force removing ActivityRecord{1a8d7e4 u0 com.sumit.galla/.MainActivity t13 f}}: app died, no saved state
+12-24 15:58:51.888   522  1937 I wm_finish_activity: [0,27842532,13,com.sumit.galla/.MainActivity,proc died without state saved]
+12-24 15:58:51.888   522   522 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:58:51.888   522   522 W NotificationListeners: 0 notification listener binding died: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:58:51.893   522  1937 I wm_task_removed: [13,removeChild: last r=ActivityRecord{1a8d7e4 u0 com.sumit.galla/.MainActivity t-1 f}} in t=Task{503944d #13 visible=false type=standard mode=fullscreen translucent=true A=10167:com.sumit.galla U=0 StackId=13 sz=0}]
+12-24 15:58:51.896   522  1937 I am_kill : [0,7978,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-24 15:58:51.897   522  1941 I am_kill : [0,6752,com.android.providers.calendar,975,empty #17]
+12-24 15:58:51.898   522   522 V NotificationListeners: onNullBinding() called with: name = [ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:58:51.898   522   522 I sysui_multi_action: [757,128,758,5,759,8,793,221342,794,0,795,221342,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,221141,1688,1]
+12-24 15:58:51.898   522   522 I notification_canceled: [0|com.sumit.galla|1|null|10167,8,221342,221342,0,-1,-1,NULL]
+12-24 15:58:51.899   522   522 I notification_cancel_all: [1000,522,com.sumit.galla,0,0,0,5,NULL]
+12-24 15:58:51.899   522   522 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:58:51.899   522   522 E NotificationListeners: notification listener ComponentInfo{com.sumit.galla/com.sumit.galla.Listener} could not be unbound
+12-24 15:58:51.899   522   522 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:58:51.913   522   842 I am_proc_died: [0,6752,com.android.providers.calendar,975,19]
+12-24 15:58:51.921   522   569 I am_proc_start: [0,9028,10167,com.sumit.galla,service,{com.sumit.galla/com.sumit.galla.Listener}]
+12-24 15:58:51.921   522   569 I ActivityManager: Start proc 9028:com.sumit.galla/u0a167 for service {com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:58:51.930   522  1937 I am_proc_died: [0,7978,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-24 15:58:51.940   522   842 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@71032ba)
+12-24 15:58:51.941   522   842 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@736756b)
+12-24 15:58:51.941   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:58:51.941   522   687 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] (release request)
+12-24 15:58:51.942   522   842 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ], android.os.BinderProxy@5b8c8c8)
+12-24 15:58:51.952  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:58:51.957  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:58:51.973   522   674 I am_proc_bound: [0,9028,com.sumit.galla]
+12-24 15:58:52.028   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:58:52.034   522  1935 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:58:52.035   522  1935 I wm_create_activity: [0,151162579,14,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:58:52.043   522  1941 I wm_restart_activity: [0,151162579,14,com.sumit.galla/.MainActivity]
+12-24 15:58:52.043   522  1941 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,minimalResumeActivityLocked]
+12-24 15:58:52.233  9028  9028 I TetheringManager: registerTetheringEventCallback:com.sumit.galla
+12-24 15:58:52.264   522   569 I am_proc_start: [0,9090,99005,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 15:58:52.264   522   569 I ActivityManager: Start proc 9090:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:58:52.290   522  1823 D ConnectivityService: requestNetwork for uid/pid:10167/9028 NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:58:52.291   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.291   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.291  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.291  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.293  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:58:52.307  9028  9028 I wm_on_create_called: [151162579,com.sumit.galla.MainActivity,performCreate]
+12-24 15:58:52.344  9028  9028 I wm_on_start_called: [151162579,com.sumit.galla.MainActivity,handleStartActivity]
+12-24 15:58:52.351  9028  9028 I wm_on_resume_called: [151162579,com.sumit.galla.MainActivity,RESUME_ACTIVITY]
+12-24 15:58:52.356  9028  9028 I wm_on_top_resumed_gained_called: [151162579,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:58:52.373   522  1823 D ConnectivityService: requestNetwork for uid/pid:10167/9028 NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:58:52.374   522   522 I notification_enqueue: [10167,9028,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+12-24 15:58:52.374   522   681 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.374   522   681 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.374  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.376  1104  1104 D DcRequest: Cellular request confirmed: NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ]
+12-24 15:58:52.380  1104  1104 D TelephonyNetworkFactory[0]: got request NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.sumit.galla] ] with score 60 and providerId 3
+12-24 15:58:52.574   522   522 I sysui_multi_action: [757,1501,758,1,793,201,794,0,795,201,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 15:58:52.575   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:58:52.576   522   522 D NotificationService: 0|com.sumit.galla|1|null|10167: granting content://settings/system/notification_sound
+12-24 15:58:52.584   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:58:52.584   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:58:52.607   522   522 I notification_enqueue: [10167,9028,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),1]
+12-24 15:58:52.619   522   567 D ArtManagerInternalImpl: /data/misc/iorapd/com.sumit.galla/6/com.sumit.galla.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 15:58:52.619   522   567 I sysui_multi_action: [319,147,321,145,322,572,325,542,757,761,758,8,759,1,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,1320,8,1321,4]
+12-24 15:58:52.620   522   567 I wm_activity_launch_time: [0,151162579,com.sumit.galla/.MainActivity,572]
+12-24 15:58:52.620   522   567 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity: +572ms
+12-24 15:58:52.627  9028  9028 I Galla   : voice ready com.google.android.tts
+12-24 15:58:52.810   753   753 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.sumit.galla|1|null|10167
+12-24 15:58:52.810   753   753 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.sumit.galla|1|null|10167
+12-24 15:58:57.341  9028  9070 I Galla   : update: Up to date
+12-24 15:59:01.903   522   522 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.sumit.galla/.Listener (has extras) }
+12-24 15:59:01.904   522   522 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.sumit.galla/com.sumit.galla.Listener}
+12-24 15:59:03.052   522  2900 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.android.shell/.HeapDumpActivity} from uid 0
+12-24 15:59:03.055  9028  9028 I wm_on_top_resumed_lost_called: [151162579,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:59:03.055   522  2900 I wm_pause_activity: [0,151162579,com.sumit.galla/.MainActivity,userLeaving=true]
+12-24 15:59:03.058  9028  9028 I wm_on_paused_called: [151162579,com.sumit.galla.MainActivity,performPause]
+12-24 15:59:03.303   522  2900 I am_kill : [0,9184,com.android.shell,0,stop com.android.shell due to from pid 9152]
+12-24 15:59:03.307   522  2900 I wm_resume_activity: [0,151162579,14,com.sumit.galla/.MainActivity]
+12-24 15:59:03.310  9028  9028 I wm_on_resume_called: [151162579,com.sumit.galla.MainActivity,RESUME_ACTIVITY]
+12-24 15:59:03.388   522   567 I am_pss  : [9028,10167,com.sumit.galla,84175872,77082624,0,213753856,0,2,3]
+12-24 15:59:12.980   522  1823 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:59:12.981   522  1823 I wm_new_intent: [0,151162579,14,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:59:12.981  9028  9028 I wm_on_paused_called: [151162579,com.sumit.galla.MainActivity,performPause]
+12-24 15:59:12.982  9028  9028 I wm_on_resume_called: [151162579,com.sumit.galla.MainActivity,LIFECYCLER_RESUME_ACTIVITY]
+12-24 15:59:12.982  9028  9028 I wm_on_top_resumed_gained_called: [151162579,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 15:59:15.494   522   567 I am_pss  : [9028,10167,com.sumit.galla,84268032,77193216,0,213811200,0,2,2]
+12-24 15:59:58.004   522  2900 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} from uid 0
+12-24 15:59:58.004   522  2900 I wm_new_intent: [0,151162579,14,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 15:59:58.005  9028  9028 I wm_on_top_resumed_lost_called: [151162579,com.sumit.galla.MainActivity,pausing]
+12-24 15:59:58.005  9028  9028 I wm_on_paused_called: [151162579,com.sumit.galla.MainActivity,performPause]
+12-24 15:59:58.007  9028  9028 I wm_on_resume_called: [151162579,com.sumit.galla.MainActivity,LIFECYCLER_RESUME_ACTIVITY]
+12-24 15:59:58.007  9028  9028 I wm_on_top_resumed_gained_called: [151162579,com.sumit.galla.MainActivity,topWhenResuming]

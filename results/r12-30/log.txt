@@ -1,0 +1,99 @@
+image system-images;android-30;google_apis;x86_64
+BOOTED android 11
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== updates itself, nobody touching it
+Performing Streamed Install
+Success
+now 6
+FAIL  updated by itself: 6
+PASS  running again without being opened
+PASS  hears after updating (2s)
+PASS  speaks after updating (5s)
+== Update button
+Performing Streamed Install
+Success
+now 6
+no button: Update now
+FAIL  Update button: 6
+12-24 15:50:49.988  5173  5300 I Galla   : update: Up to date
+12-24 15:50:59.520  5999  6032 I Galla   : update: Up to date
+12-24 15:51:02.091  6133  6221 I Galla   : update: Up to date
+12-24 15:51:10.743  6302  6328 I Galla   : update: Up to date
+12-24 15:55:02.181  7725  7865 I Galla   : update: Up to date
+12-24 15:55:12.686  7910  7936 I Galla   : update: Up to date
+
+######## AS THE SHOP PHONE
+== link through the screens [4s]
+PASS  test reaches the other phone (1s)
+== UPI app alert, screen off [105s]
+PASS  app alert 520: heard (2s)
+PASS  app alert 520: spoken (5s)
+PASS  app alert 520: passed on (1s)
+== bank SMS of 1 rupee, screen off [111s]
+OK
+SMS road: pdu
+PASS  bank SMS heard
+PASS  bank SMS passed on (1s)
+Row: 0 address=AXMAHABKS, body=Your A/c No XX1234 has been credited by Rs. 1.00 on 24-DEC-2026 by UPI Ref No 635712345671. A/c Bal is Rs. 2,501.00 CR-Bank of Ma
+== money sent [125s]
+OK
+PASS  recognised as sent (1s)
+PASS  sent money not passed on
+== fake SMS from an ordinary number [134s]
+OK
+PASS  fake SMS refused (2s)
+== same payment from app and bank [135s]
+OK
+PASS  spoken once
+== app killed, then SMS [163s]
+OK
+PASS  after kill 250: heard (1s)
+PASS  after kill 250: spoken (5s)
+PASS  after kill 250: passed on (1s)
+== no internet for a while [171s]
+PASS  spoken without internet (5s)
+PASS  passed on when internet returns (2s)
+== deep sleep for 3 minutes [192s]
+Now forced in to deep idle mode
+OK
+PASS  deep sleep 280: heard (1s)
+PASS  deep sleep 280: spoken (4s)
+PASS  deep sleep 280: passed on (1s)
+== phone restarted, Galla not opened [381s]
+OK
+PASS  after restart 290: heard (2s)
+PASS  after restart 290: spoken (5s)
+PASS  after restart 290: passed on (1s)
+== Check everything [475s]
+
+######## THE BANK'S OWN WORDING
+/tmp/tmp.JLbK5u5vdo/rules.txt: 1 file pushed, 0 skipped. 51.5 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file_contexts
+== Business Chat message [549s]
+FAIL  business chat 741: heard
+FAIL  business chat 741: spoken
+== same message as SMS and Business Chat [658s]
+OK
+PASS  spoken once
+== Android hides a Business Chat message [685s]
+FAIL  hidden noticed
+FAIL  warning set
+== bank SMS by its own wording [736s]
+OK
+PASS  sms 743: heard (2s)
+PASS  sms 743: spoken (5s)
+== SMS never announced to Galla, only in the list [742s]
+OK
+PASS  list only 744: heard (3s)
+PASS  list only 744: spoken (5s)
+== Galla fully stopped, SMS comes, then opened [753s]
+OK
+PASS  caught up 745: heard (1s)
+PASS  caught up 745: spoken (1s)
+PASS  nothing repeated after reopening
+/tmp/tmp.JLbK5u5vdo/rules.txt: 1 file pushed, 0 skipped. 21.6 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file_contexts
