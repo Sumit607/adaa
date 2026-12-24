@@ -1,4 +1,4 @@
-galla-rules 5
+galla-rules 6
 amt=(?:₹|(?<![a-z])rs\.?|(?<![a-z])inr|रुपये|रु\.?)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)|([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:/-|rupees|रुपये|रुपए|रु\.?)
 balance=(?:\bbal(?:ance)?\b|\bavl\b|\blimit\b|शेष|शिल्लक)[^₹0-9]{0,30}(?:₹|rs\.?|inr|रु\.?)?\s*[0-9][0-9,]*(?:\.[0-9]{1,2})?
 in=\bcredited\b|\breceived\b|\bdeposited\b|\bcash deposit\b|\bpaid you\b|\bsent you\b|\bcredit (?:of|for|with|by|rs|inr|₹)|\bcr\b(?=[.:]?\s*(?:by|with|for|of|to|rs|inr|₹|[0-9]))|\bmoney in\b|\bhas sent (?:₹|rs|inr)|\b(?:paid|sent|transferred)\b[^\n]{0,24}\bto you\b|\badded to your (?:bank|a/c|account)|जमा|प्राप्त|मिले|मिला|मिळाले|मिळाली|आपको भेजे|क्रेडिट

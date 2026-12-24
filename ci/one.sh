@@ -40,6 +40,20 @@ curl -sSfL https://github.com/Genymobile/scrcpy/releases/download/v3.3.1/scrcpy-
 rec(){ (cd "$W"/scrcpy-*; exec ./scrcpy --no-video --no-playback --no-window --no-control --audio-source=output --record="$R/sound-$1.opus" > "$R/rec-$1.log" 2>&1) & REC=$!; sleep 6; }
 K=0; keep(){ K=$((K+1)); $D logcat -d -b all | grep -E "Galla|sumit.galla|FATAL|ActivityTaskManager: START|am_crash|am_proc_died|am_kill|lowmemory|input_focus" | tail -4000 > "$R/full-$K.txt"; }
 stop_(){ pkill -INT -f 'scrcpy --no-video'; sleep 4; }
+ver(){ $D shell dumpsys package $P | grep -oE 'versionCode=[0-9]+' | head -1 | cut -d= -f2; }
+BASE="https://raw.githubusercontent.com/Sumit607/adaa/$GITHUB_SHA/ci/up/"
+old5(){ $D shell am force-stop $P; $D install -r -d -g ci/Galla5.apk; $D shell cmd notification allow_listener $P/$P.Listener; open_ 6; $D shell am force-stop $P; sleep 2
+  $D shell "sed -i 's#</map>#<string name=\"base\">$BASE</string><boolean name=\"selfup\" value=\"$1\" /></map>#' /data/data/$P/shared_prefs/galla.xml"; }
+yes_(){ for i in 1 2 3 4 5 6; do for b in Update UPDATE Install INSTALL; do xy=$(ui | python3 ci/find.py $b); [ -n "$xy" ] && { $D shell input tap $xy; return; }; done; sleep 2; done; }
+is6(){ for i in $(seq 1 ${1:-60}); do [ "$(ver)" = 6 ] && return 0; sleep 2; done; return 1; }
+echo "== updates itself, nobody touching it"; $D shell appops set $P REQUEST_INSTALL_PACKAGES allow; old5 true; echo "now $(ver)"; open_ 4; [ $API -ge 31 ] && dark
+[ $API -lt 31 ] && { sleep 35; shot u1-ask; yes_; }
+is6 && pass "updated by itself" || fail "updated by itself: $(ver)"; sleep 12
+[ -n "$($D shell pidof $P)" ] && pass "running again without being opened" || fail "running again without being opened"
+a=$(cnt 'paise=61000'); s=$(cnt "$SAY"); post 'Money received' z1 'You have received Rs 610 from Kavita'; want "hears after updating" 'paise=61000' $a 40; want "speaks after updating" "$SAY" $s 40
+echo "== Update button"; wake; old5 false; echo "now $(ver)"; open_ 15; shot u2-ready; tap "Update now"; [ $API -lt 31 ] && { sleep 10; yes_; }; is6 && pass "Update button works" || fail "Update button: $(ver)"
+$D logcat -d -s Galla:V | grep update: | tail -12
+$D shell am force-stop $P; $D shell "sed -i '/name=\"base\"/d' /data/data/$P/shared_prefs/galla.xml"; open_ 10; shot u3-after
 rec 1
 T0=$(date +%s); mark(){ echo "== $* [$(( $(date +%s) - T0 ))s]"; }
 

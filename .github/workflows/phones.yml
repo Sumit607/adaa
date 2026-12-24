@@ -14,14 +14,14 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q cryptography
-      - run: bash ci/one.sh ${{ matrix.api }} results/r7-${{ matrix.api }}
+      - run: bash ci/one.sh ${{ matrix.api }} results/r8-${{ matrix.api }}
         timeout-minutes: 60
         continue-on-error: true
       - if: always()
         run: |
-          (pip install -q faster-whisper 'av<15' && python3 ci/hear.py results/r7-${{ matrix.api }}) 2>&1 | tail -20 > results/r7-${{ matrix.api }}/hear-log.txt || true
+          (pip install -q faster-whisper 'av<15' && python3 ci/hear.py results/r8-${{ matrix.api }}) 2>&1 | tail -20 > results/r8-${{ matrix.api }}/hear-log.txt || true
           git config user.name galla-ci; git config user.email ci@example.com
-          mkdir -p /tmp/r && cp -r results/r7-${{ matrix.api }} /tmp/r/
+          mkdir -p /tmp/r && cp -r results/r8-${{ matrix.api }} /tmp/r/
           for i in 1 2 3 4 5 6; do
             git fetch -q origin galla-test && git reset -q --hard origin/galla-test && mkdir -p results && cp -r /tmp/r/. results/ && git add -f results && git commit -qm "results api ${{ matrix.api }} [skip ci]" && git push -q origin HEAD:galla-test && break
             sleep $((RANDOM % 12 + 3))
