@@ -1,0 +1,80 @@
+#!/bin/bash
+# One Android phone at full speed. First it is the shop phone, then it is the vivo. ci/peer.py is the other phone.
+API=$1; P=com.sumit.galla; R=$2; W=$(mktemp -d); mkdir -p "$R"
+source ci/pdu.sh
+export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
+export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
+exec > "$R/log.txt" 2>&1
+IMG=$(sdkmanager --list 2>/dev/null | grep -oE "system-images;android-$API[^ ;]*;google_apis(_ps16k)?;x86_64" | sort -u | head -1); echo "image $IMG"
+yes 2>/dev/null | sdkmanager "$IMG" emulator platform-tools >/dev/null 2>&1
+pulseaudio --start --exit-idle-time=-1 --load="module-native-protocol-unix socket=/tmp/pulse.sock auth-anonymous=1"; sleep 2; export PULSE_SERVER=unix:/tmp/pulse.sock
+pactl load-module module-null-sink sink_name=spk >/dev/null; pactl set-default-sink spk
+echo no | avdmanager create avd -f -n p -k "$IMG" -d pixel_4 >/dev/null 2>&1
+emulator -avd p -port 5554 -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > "$R/emu.log" 2>&1 &
+D="adb -s emulator-5554"
+up(){ timeout 420 bash -c "until [ \"\$($D shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')\" = 1 ]; do sleep 3; done"; sleep 20; $D shell input keyevent 82; $D shell wm dismiss-keyguard; }
+up; [ "$($D shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { echo "PHONE DID NOT START"; exit 1; }
+$D root; sleep 5; $D wait-for-device; echo "BOOTED android $($D shell getprop ro.build.version.release)"
+for s in window_animation_scale transition_animation_scale animator_duration_scale; do $D shell settings put global $s 0; done
+ok=0; bad=0; pass(){ ok=$((ok+1)); echo "PASS  $*"; }; fail(){ bad=$((bad+1)); echo "FAIL  $*"; }
+cnt(){ $D logcat -d -s Galla:V 2>/dev/null | grep -cE "$1"; }
+want(){ for i in $(seq 1 $4); do [ "$(cnt "$2")" -gt "$3" ] && { pass "$1 (${i}s)"; return 0; }; sleep 1; done; fail "$1"; return 1; }
+got(){ for i in $(seq 1 $4); do n=$(grep -cE "$2" "$W/got" 2>/dev/null); [ "${n:-0}" -gt "$3" ] && { pass "$1 (${i}s)"; return 0; }; sleep 1; done; fail "$1"; return 1; }
+shot(){ $D exec-out screencap -p > "$R/$1.png"; }
+ui(){ $D shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; $D exec-out cat /sdcard/u.xml; }
+tap(){ for i in 1 2 3 4 5 6; do xy=$(ui | python3 ci/find.py "$1"); [ -n "$xy" ] && { $D shell input tap $xy; sleep 2; return 0; }; [ $i -gt 2 ] && $D shell input swipe 540 1500 540 900 300; sleep 2; done; echo "no button: $1"; shot "missing-$(echo "$1" | tr -cd A-Za-z)"; return 1; }
+open_(){ $D shell am start -W -n $P/.MainActivity >/dev/null; sleep ${1:-6}; }
+dark(){ $D shell input keyevent HOME; sleep 1; $D shell input keyevent 223; sleep 2; }
+wake(){ $D shell input keyevent 224; $D shell wm dismiss-keyguard; sleep 1; }
+post(){ $D shell "su 2000 cmd notification post -S bigtext -t '$1' $2 '$3'" >/dev/null; }
+die(){ for i in $($D shell pidof $P); do $D shell kill -9 $i; done; sleep 2; }
+SAY='say: Spoken aloud'
+
+echo "== install over the version that is live now"
+curl -sSfo "$W/old.apk" https://galla-sumit.vercel.app/galla.apk && $D install -r -g "$W/old.apk" && open_ 8
+$D logcat -G 16M; $D install -r -g ci/Galla.apk; $D shell dumpsys deviceidle whitelist +$P >/dev/null
+$D shell cmd notification allow_listener $P/$P.Listener
+parec -d spk.monitor --file-format=wav "$W/sound.wav" & REC=$!
+T0=$(date +%s); mark(){ echo "== $* [$(( $(date +%s) - T0 ))s]"; }
+
+echo; echo "######## AS THE SHOP PHONE"
+CODE=$(python3 ci/peer.py code); python3 ci/peer.py listen $CODE "$W/got" 2> "$R/peer.txt" & PEER=$!; sleep 4
+mark "link through the screens"; open_ 10; shot s1-home; tap "This phone"; tap "Enter the code"; sleep 1
+xy=$(ui | python3 ci/edit.py); $D shell input tap $xy; sleep 1; $D shell input text "$CODE"; sleep 1; $D shell input keyevent 111; sleep 1; shot s2-code; tap "Link"; sleep 2; shot s3-linked
+got "test reaches the other phone" 'paise=10100 kind=1' 0 40
+dark
+shop(){ a=$(cnt "new=true $2 "); s=$(cnt "$SAY"); g=$(grep -c "$2 " "$W/got"); eval "$3"; want "$1: heard" "new=true $2 " $a 40; want "$1: spoken" "$SAY" $s 40; got "$1: passed on" "$2 " ${g:-0} 40; }
+mark "UPI app alert, screen off"; shop "app alert 520" paise=52000 "post 'Payment received' p1 'You have received Rs 520 from Ramesh Patil'"
+mark "bank SMS of 1 rupee, screen off"; shop "bank SMS 1" paise=100 "$D emu sms pdu $SMS1"
+$D shell content query --uri content://sms/inbox --projection address:body | cut -c1-160 | tail -3
+mark "money sent"; s=$(cnt 'sent new=true paise=300'); $D emu sms pdu $DR; want "recognised as sent" 'sent new=true paise=300' $s 30; sleep 8; grep -q 'paise=300 ' "$W/got" && fail "sent money was passed on" || pass "sent money not passed on"
+mark "fake SMS from an ordinary number"; s=$(cnt 'skipped from sms: SMS is not from a bank'); $D emu sms send 9876543210 "Rs 5000 credited to your account by UPI"; want "fake SMS refused" 'skipped from sms: SMS is not from a bank' $s 30
+mark "same payment from app and bank"; s=$(cnt "$SAY"); post 'SUNITA DEVI paid you ₹75.00' p5 'Tap to view'; sleep 3; $D emu sms pdu $DUP; sleep 25; n=$(( $(cnt "$SAY") - s )); [ $n = 1 ] && pass "spoken once" || fail "spoken $n times"
+mark "app killed, then SMS"; die; shop "after kill 250" paise=25000 "$D emu sms pdu $KILLS"
+mark "no internet for a while"; $D shell svc wifi disable; $D shell svc data disable; sleep 5; g=$(grep -c 'paise=27000 ' "$W/got"); s=$(cnt "$SAY"); post 'Money received' p9 'You have received Rs 270 from Kavita'; want "spoken without internet" "$SAY" $s 40; sleep 10; $D shell svc wifi enable; $D shell svc data enable; got "passed on when internet returns" 'paise=27000 ' ${g:-0} 120
+mark "deep sleep for 3 minutes"; dark; $D shell dumpsys battery unplug; $D shell dumpsys deviceidle force-idle; sleep 180; shop "deep sleep 280" paise=28000 "$D emu sms pdu $DOZE"; $D shell dumpsys deviceidle unforce >/dev/null; $D shell dumpsys battery reset
+mark "phone restarted, Galla not opened"; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; shop "after restart 290" paise=29000 "$D emu sms pdu $BOOT"
+mark "Check everything"; wake; open_ 10; shot s4-home; tap "Didn’t hear a payment?"; tap "Check everything"; sleep 25; shot s5-check
+
+echo; echo "######## AS THE VIVO (no alerts of its own)"
+kill $PEER; $D shell am force-stop $P; $D shell pm clear $P; $D shell cmd notification disallow_listener $P/$P.Listener
+for x in POST_NOTIFICATIONS RECEIVE_SMS; do $D shell pm grant $P android.permission.$x 2>/dev/null; done; $D shell dumpsys deviceidle whitelist +$P >/dev/null
+mark "link the other way"; open_ 10; shot v1-home; tap "Another phone"; sleep 5; shot v2-code
+CODE=$(ui | grep -oE '([A-Z2-7]{4} ){6}[A-Z2-7]{2}' | head -1 | tr -d ' '); [ ${#CODE} = 26 ] && pass "code shown" || fail "code shown: '$CODE'"
+s=$(cnt "$SAY"); python3 ci/peer.py send $CODE 101 'Galla Test' 1; want "test arrives" 'new=true paise=10100 from link' 0 40; want "test spoken" "$SAY" $s 40; sleep 2; shot v3-linked
+$D shell input keyevent 4; dark
+vivo(){ a=$(cnt "new=true $2 from link"); s=$(cnt "$SAY"); eval "$3"; want "$1: arrives" "new=true $2 from link" $a ${4:-40}; want "$1: spoken" "$SAY" $s 40; }
+mark "payment, screen off"; vivo "linked 1" paise=100 "python3 ci/peer.py send $CODE 1 'RAMESH PATIL'"
+mark "two equal payments"; s=$(cnt "$SAY"); python3 ci/peer.py send $CODE 40 'Asha'; sleep 1; python3 ci/peer.py send $CODE 40 'Mohan'; sleep 30; n=$(( $(cnt "$SAY") - s )); [ $n = 2 ] && pass "both spoken" || fail "spoken $n times"
+mark "app killed, then payment"; die; vivo "vivo killed 260" paise=26000 "python3 ci/peer.py send $CODE 260 Anil"
+mark "no internet for a while"; $D shell svc wifi disable; $D shell svc data disable; sleep 5; vivo "back online 270" paise=27000 "python3 ci/peer.py send $CODE 270 Kavita; sleep 20; $D shell svc wifi enable; $D shell svc data enable" 120
+mark "deep sleep for 5 minutes"; dark; $D shell dumpsys battery unplug; $D shell dumpsys deviceidle force-idle; sleep 300; vivo "deep sleep 280" paise=28000 "python3 ci/peer.py send $CODE 280 Suresh"; $D shell dumpsys deviceidle unforce >/dev/null; $D shell dumpsys battery reset
+mark "phone restarted, Galla not opened"; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; vivo "after restart 290" paise=29000 "python3 ci/peer.py send $CODE 290 Vijay"
+mark "strict background sound rules"; $D shell cmd audio set-enable-hardening enable; vivo "strict sound 300" paise=30000 "python3 ci/peer.py send $CODE 300 Priya"
+mark "Marathi"; $D shell am force-stop $P; $D shell "sed -i 's#</map>#<string name=\"lang\">mr</string></map>#' /data/data/$P/shared_prefs/galla.xml"; wake; open_ 8; vivo "Marathi 500" paise=50000 "python3 ci/peer.py send $CODE 500 'Ganesh Kale'"; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -E 'lang|voiceMissing'
+mark "Check everything"; tap "Didn’t hear a payment?"; tap "Check everything"; sleep 25; shot v4-check; $D shell input keyevent 4; sleep 1; shot v5-home
+mark "crashes"; $D logcat -d | grep -A9 'FATAL EXCEPTION' | grep -B1 -A8 "$P" | head -30; $D logcat -d | grep "ANR in $P" | head -3
+echo "RESULT $ok passed, $bad failed"
+kill $REC; sleep 2; $D logcat -d -s Galla:V > "$R/galla.txt"
+ffmpeg -loglevel error -y -i "$W/sound.wav" -b:a 48k "$R/sound.mp3"; ffmpeg -i "$W/sound.wav" -af volumedetect -f null - 2>&1 | grep -E 'Duration|mean_volume|max_volume'
+$D emu kill; sleep 3
