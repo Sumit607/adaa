@@ -1,0 +1,165 @@
+12-24 10:41:52.051   163   163 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-24 10:41:52.052   163   163 I lowmemorykiller: Process polling is supported
+12-24 10:41:52.052   163   163 I lowmemorykiller: Process reaper initialized with 2 threads in the pool
+12-24 10:41:59.305   163   163 I lowmemorykiller: lmkd data connection established
+12-24 10:42:01.288   579   683 I am_proc_died: [0,870,WebViewLoader-x86_64,-700,0]
+12-24 10:42:01.320   579   579 V StorageManagerService: Package com.sumit.galla does not have legacy storage
+12-24 10:42:01.613   579   579 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-24 10:42:01.914   579   636 I input_focus: [Focus request ada68a com.android.settings/com.android.settings.FallbackHome,reason=UpdateInputWindows]
+12-24 10:42:11.004   579   719 I input_focus: [Focus entering ada68a com.android.settings/com.android.settings.FallbackHome (server),reason=setFocusedWindow]
+12-24 10:42:11.390   163   163 I lowmemorykiller: lmkd data connection established
+12-24 10:42:11.449   163   163 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection
+12-24 10:42:11.449   163   163 I lowmemorykiller: lmkd data connection dropped
+12-24 10:42:11.449   163   163 I lowmemorykiller: closing lmkd data connection
+12-24 10:42:11.829   163   163 I lowmemorykiller: lmkd data connection established
+12-24 10:42:11.860   163   163 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-24 10:42:11.860   163   163 I lowmemorykiller: Properties reinitilized
+12-24 10:42:11.864  1446  1446 I lowmemorykiller: lmkd updated properties successfully
+12-24 10:42:11.864   163   163 I lowmemorykiller: lmkd data connection dropped
+12-24 10:42:11.864   163   163 I lowmemorykiller: closing lmkd data connection
+12-24 10:42:12.073   579   851 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-24 10:42:12.118   579   719 I input_focus: [Focus leaving ada68a com.android.settings/com.android.settings.FallbackHome (server),reason=NO_WINDOW]
+12-24 10:42:15.456   579   636 I input_focus: [Focus request cfd2e3b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-24 10:42:18.012   579   636 I input_focus: [Requesting to set focus to null window,reason=UpdateInputWindows]
+12-24 10:42:18.364   579   636 I input_focus: [Focus request b072b3b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-24 10:42:20.645   579   719 I input_focus: [Focus entering b072b3b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-24 10:42:25.463   579   645 I am_proc_start: [0,2740,10210,com.sumit.galla,broadcast,{com.sumit.galla/com.sumit.galla.Keep$Boot}]
+12-24 10:42:25.464   579   645 I ActivityManager: Start proc 2740:com.sumit.galla/u0a210 for broadcast {com.sumit.galla/com.sumit.galla.Keep$Boot}
+12-24 10:42:25.497  2740  2740 I com.sumit.galla: Using CollectorTypeCMC GC.
+12-24 10:42:25.498  2740  2740 W com.sumit.galla: Unexpected CPU variant for x86: x86_64.
+12-24 10:42:25.498  2740  2740 W com.sumit.galla: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-24 10:42:25.499  2740  2740 E com.sumit.galla: Not starting debugger since process cannot load the jdwp agent.
+12-24 10:42:25.507   579   683 I am_proc_bound: [0,2740,com.sumit.galla]
+12-24 10:42:25.534  2740  2740 D nativeloader: Configuring clns-7 for other apk /data/app/~~a9hzUH8G_pD1T_BxQsDIeg==/com.sumit.galla-JSlHRAJMTCPfhE1zcapuhA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~a9hzUH8G_pD1T_BxQsDIeg==/com.sumit.galla-JSlHRAJMTCPfhE1zcapuhA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.sumit.galla
+12-24 10:42:25.568   579   898 I ActivityManager: Background started FGS: Allowed [callingPackage: com.sumit.galla; callingUid: 10210; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=com.sumit.galla/.Keep }; code:SYSTEM_ALLOW_LISTED; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-24 10:42:25.570  2740  2740 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.sumit.galla
+12-24 10:42:25.577   579  2143 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.sumit.galla/.Keep
+12-24 10:42:25.577   579  2143 I am_foreground_service_start: [0,com.sumit.galla/.Keep,0,SYSTEM_ALLOW_LISTED,34,34,0,0,0,1,UNKNOWN,1073741824]
+12-24 10:42:25.670   579  2142 D ConnectivityService: requestNetwork for uid/pid:10210/2740 activeRequest: null callbackRequest: 108 [NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: ALL
+12-24 10:42:25.722   579   760 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:42:25.722   579   760 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:42:25.722   579   760 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:42:25.722   579   760 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:42:26.279  2740  2792 I Galla   : link open
+12-24 10:42:26.839  2740  2740 I Galla   : voice ready com.google.android.tts
+12-24 10:42:35.584   579   579 I notification_enqueue: [10210,2740,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE),0]
+12-24 10:42:35.786   579   579 I sysui_multi_action: [757,1501,758,1,793,202,794,0,795,202,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 10:42:55.096   579   633 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-24 10:42:56.549   579   636 I input_focus: [Requesting to set focus to null window,reason=UpdateInputWindows]
+12-24 10:42:56.584   579   719 I input_focus: [Focus leaving b072b3b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (server),reason=NO_WINDOW]
+12-24 10:42:58.321  2740  2792 I Galla   : payment new=true paise=29000 from link
+12-24 10:42:58.324   579  2143 I MediaFocusControl: requestAudioFocus() from uid/pid 10210/2740 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@4be600e callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 10:42:58.332   579   976 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 10:42:58.686  2740  3189 W Galla   : update
+12-24 10:42:58.686  2740  3189 W Galla   : java.io.IOException: site said 404
+12-24 10:42:58.686  2740  3189 W Galla   : 	at com.sumit.galla.Update.get(Update.java:60)
+12-24 10:42:58.686  2740  3189 W Galla   : 	at com.sumit.galla.Update.run(Update.java:26)
+12-24 10:42:58.686  2740  3189 W Galla   : 	at com.sumit.galla.Web$1.run(Web.java:30)
+12-24 10:42:58.686  2740  3189 W Galla   : 	at java.lang.Thread.run(Thread.java:1012)
+12-24 10:42:58.686  2740  3189 I Galla   : update: Update did not finish: site said 404
+12-24 10:42:59.182  2740  2750 W com.sumit.galla: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-24 10:43:03.001  2740  2740 I Galla   : say: Spoken aloud
+12-24 10:43:03.003   579  2143 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 10:43:10.023  2740  2792 I Galla   : payment new=true paise=30000 from link
+12-24 10:43:10.025   579  1886 I MediaFocusControl: requestAudioFocus() from uid/pid 10210/2740 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@4be600e callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 10:43:10.030   579  1918 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 10:43:13.554  2740  2740 I Galla   : say: Spoken aloud
+12-24 10:43:13.555   579  1918 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 10:43:14.457   579  2141 I ActivityManager: Force stopping com.sumit.galla appid=10210 user=0: from pid 3333
+12-24 10:43:14.458   579  2141 I ActivityManager: Killing 2740:com.sumit.galla/u0a210 (adj 200): stop com.sumit.galla due to from pid 3333
+12-24 10:43:14.458   579  2141 I am_kill : [0,2740,com.sumit.galla,200,stop com.sumit.galla due to from pid 3333,125800]
+12-24 10:43:14.458   579  2141 E AppOps  : Operation not started: uid=10210 pkg=com.sumit.galla(null) op=START_FOREGROUND
+12-24 10:43:14.459   579  2141 I am_foreground_service_stop: [0,com.sumit.galla/.Keep,0,SYSTEM_ALLOW_LISTED,34,34,1,1,48881,1,STOP_SERVICE,1073741824]
+12-24 10:43:14.460   579  2141 I AppsFilter: interaction: PackageSetting{28f5723 com.android.microdroid.empty_payload/10193} -> PackageSetting{ba6f420 com.sumit.galla/10210} BLOCKED
+12-24 10:43:14.461   993   993 D CarrierSvcBindHelper: onHandleForceStop: [com.sumit.galla]
+12-24 10:43:14.462   579   797 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10210 package com.sumit.galla isStopped true
+12-24 10:43:14.462   579   579 I sysui_multi_action: [757,128,758,5,759,8,793,38878,794,0,795,38878,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,38676,1688,1]
+12-24 10:43:14.462   579   579 I notification_canceled: [0|com.sumit.galla|1|null|10210,8,38878,38878,0,-1,-1,NULL]
+12-24 10:43:14.464   579   579 I notification_cancel_all: [1000,579,com.sumit.galla,0,0,0,5,NULL]
+12-24 10:43:14.472   579   767 D ConnectivityService: releasing NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ] (release request)
+12-24 10:43:14.473   579   978 E AppOps  : Operation not started: uid=10210 pkg=com.sumit.galla(null) op=WAKE_LOCK
+12-24 10:43:14.473   579  2141 V ActivityManager: Got obituary of 2740:com.sumit.galla
+12-24 10:43:14.531   579   636 I input_focus: [Focus request b072b3b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-24 10:43:14.599   579   719 I input_focus: [Focus entering b072b3b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-24 10:43:15.017   579   603 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~a9hzUH8G_pD1T_BxQsDIeg==/com.sumit.galla-JSlHRAJMTCPfhE1zcapuhA==/base.apk' with 1 weak references
+12-24 10:43:15.597   579  2147 I wm_create_activity: [0,3824528,21,com.sumit.galla/.MainActivity,NULL,NULL,NULL,268435456]
+12-24 10:43:15.597   579  2147 V SplashScreenExceptionList: SplashScreen checking exception for package com.sumit.galla (target sdk:34) -> false
+12-24 10:43:15.599   852   891 V WindowManagerShell: Transition requested (#11): android.os.BinderProxy@2b6e095 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=21 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sumit.galla/.MainActivity } baseActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} topActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} origActivity=null realActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} numActivities=1 lastActiveTime=89338 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c41d59b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7ff5d38 com.sumit.galla.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2280 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-24 10:43:15.599   579  2147 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sumit.galla/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-24 10:43:15.603   579   627 I AppsFilter: interaction: PackageSetting{28f5723 com.android.microdroid.empty_payload/10193} -> PackageSetting{fc01b9a com.sumit.galla/10210} BLOCKED
+12-24 10:43:15.605  1323  1323 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=21, baseIntent=Intent { flg=0x10000000 cmp=com.sumit.galla/.MainActivity }
+12-24 10:43:15.609   579   797 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10210 package com.sumit.galla isStopped false
+12-24 10:43:15.613   579   645 I am_proc_start: [0,3386,10210,com.sumit.galla,next-top-activity,{com.sumit.galla/com.sumit.galla.MainActivity}]
+12-24 10:43:15.614   579   645 I ActivityManager: Start proc 3386:com.sumit.galla/u0a210 for next-top-activity {com.sumit.galla/com.sumit.galla.MainActivity}
+12-24 10:43:15.614   579  2141 D CoreBackPreview: Window{1745766 u0 Splash Screen com.sumit.galla}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@95cb0ec, mPriority=0, mIsAnimationCallback=false}
+12-24 10:43:15.636  3386  3386 I com.sumit.galla: Using CollectorTypeCMC GC.
+12-24 10:43:15.637  3386  3386 W com.sumit.galla: Unexpected CPU variant for x86: x86_64.
+12-24 10:43:15.637  3386  3386 W com.sumit.galla: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-24 10:43:15.638   579   719 I input_focus: [Focus leaving b072b3b com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (server),reason=NO_WINDOW]
+12-24 10:43:15.647  3386  3386 E com.sumit.galla: Not starting debugger since process cannot load the jdwp agent.
+12-24 10:43:15.659   579  1886 I am_proc_bound: [0,3386,com.sumit.galla]
+12-24 10:43:15.685  3386  3386 D nativeloader: Configuring clns-7 for other apk /data/app/~~a9hzUH8G_pD1T_BxQsDIeg==/com.sumit.galla-JSlHRAJMTCPfhE1zcapuhA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~a9hzUH8G_pD1T_BxQsDIeg==/com.sumit.galla-JSlHRAJMTCPfhE1zcapuhA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.sumit.galla
+12-24 10:43:15.701   579  1886 I wm_restart_activity: [0,3824528,21,com.sumit.galla/.MainActivity]
+12-24 10:43:15.702   579  1886 I wm_set_resumed_activity: [0,com.sumit.galla/.MainActivity,realStartActivityLocked - onActivityStateChanged]
+12-24 10:43:15.704   579  1886 I ActivityManager: Background started FGS: Allowed [callingPackage: com.sumit.galla; callingUid: 10210; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.sumit.galla/.Keep }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-24 10:43:15.776  3386  3386 W com.sumit.galla: Entry not found
+12-24 10:43:15.927   579   645 I am_proc_start: [0,3410,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-24 10:43:15.927   579   645 I ActivityManager: Start proc 3410:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.sumit.galla/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 10:43:15.938   579   632 V WindowManager: Sent Transition (#11) createdAt=12-24 10:43:15.595 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=21 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.sumit.galla/.MainActivity } baseActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} topActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} origActivity=null realActivity=ComponentInfo{com.sumit.galla/com.sumit.galla.MainActivity} numActivities=1 lastActiveTime=89338 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{bea069b Task{21f0c89 #21 type=standard A=10210:com.sumit.galla}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{78a3a38 com.sumit.galla.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2280 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-24 10:43:15.938   579   632 V WindowManager:         {WCT{RemoteToken{bea069b Task{21f0c89 #21 type=standard A=10210:com.sumit.galla}}} m=OPEN f=NONE leash=Surface(name=Task=21)/@0x81b154c sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0 taskParent=-1},
+12-24 10:43:16.305   579  2141 D ConnectivityService: requestNetwork for uid/pid:10210/3386 activeRequest: null callbackRequest: 121 [NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: ALL
+12-24 10:43:16.306   579   760 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.306   579   760 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.307   579   760 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.307   579   760 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.369  3386  3386 I wm_on_create_called: [3824528,com.sumit.galla.MainActivity,performCreate,608]
+12-24 10:43:16.370  3386  3386 I wm_on_start_called: [3824528,com.sumit.galla.MainActivity,handleStartActivity,0]
+12-24 10:43:16.374  3386  3386 I wm_on_resume_called: [3824528,com.sumit.galla.MainActivity,RESUME_ACTIVITY,4]
+12-24 10:43:16.423  3386  3386 I wm_on_top_resumed_gained_called: [3824528,com.sumit.galla.MainActivity,topStateChangedWhenResumed]
+12-24 10:43:16.426   579   627 I am_foreground_service_start: [0,com.sumit.galla/.Keep,1,PROC_STATE_TOP,34,34,0,0,0,1,UNKNOWN,1073741824]
+12-24 10:43:16.428   579   579 I notification_enqueue: [10210,3386,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE),0]
+12-24 10:43:16.429   579   627 D ConnectivityService: requestNetwork for uid/pid:10210/3386 activeRequest: null callbackRequest: 124 [NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: ALL
+12-24 10:43:16.434   579   760 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.434   579   760 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.434   579   760 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.434   579   760 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=125, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10210 RequestorUid: 10210 RequestorPkg: com.sumit.galla UnderlyingNetworks: Null] ]
+12-24 10:43:16.447   579  1886 D CoreBackPreview: Window{fadf23c u0 com.sumit.galla/com.sumit.galla.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1245317, mPriority=0, mIsAnimationCallback=false}
+12-24 10:43:16.451   579   636 I input_focus: [Focus request fadf23c com.sumit.galla/com.sumit.galla.MainActivity,reason=UpdateInputWindows]
+12-24 10:43:16.582  3386  3478 I Galla   : link open
+12-24 10:43:16.584  3386  3466 W Galla   : update
+12-24 10:43:16.584  3386  3466 W Galla   : java.io.IOException: site said 404
+12-24 10:43:16.584  3386  3466 W Galla   : 	at com.sumit.galla.Update.get(Update.java:60)
+12-24 10:43:16.584  3386  3466 W Galla   : 	at com.sumit.galla.Update.run(Update.java:26)
+12-24 10:43:16.584  3386  3466 W Galla   : 	at com.sumit.galla.Web$1.run(Web.java:30)
+12-24 10:43:16.584  3386  3466 W Galla   : 	at java.lang.Thread.run(Thread.java:1012)
+12-24 10:43:16.585  3386  3466 I Galla   : update: Update did not finish: site said 404
+12-24 10:43:16.629   579   579 I sysui_multi_action: [757,1501,758,1,793,202,794,0,795,202,796,1,806,com.sumit.galla,857,keep,858,2,947,0,1500,0,1688,1]
+12-24 10:43:16.839   579   632 I sysui_multi_action: [319,321,321,285,322,1241,325,89,757,761,758,7,759,1,806,com.sumit.galla,871,com.sumit.galla.MainActivity,904,com.android.shell,905,0,945,68,1320,4,1321,4]
+12-24 10:43:16.841   579   632 I wm_activity_launch_time: [0,3824528,com.sumit.galla/.MainActivity,1241]
+12-24 10:43:16.841   579   632 I ActivityTaskManager: Displayed com.sumit.galla/.MainActivity for user 0: +1s241ms
+12-24 10:43:16.884   579   719 I input_focus: [Focus entering fadf23c com.sumit.galla/com.sumit.galla.MainActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-24 10:43:16.899   579   726 I ImeTracker: com.sumit.galla:e2106119: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-24 10:43:16.899   579   726 I ImeTracker: com.sumit.galla:e2106119: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 10:43:16.913   579   579 I notification_enqueue: [10210,3386,com.sumit.galla,1,NULL,0,Notification(channel=keep shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|FOREGROUND_SERVICE color=0x00000000 vis=PRIVATE),1]
+12-24 10:43:16.913   579  1826 D CoreBackPreview: Window{1745766 u0 Splash Screen com.sumit.galla EXITING}: Setting back callback null
+12-24 10:43:16.914   579  1826 W InputManager-JNI: Input channel object '1745766 Splash Screen com.sumit.galla (client)' was disposed without first being removed with the input manager!
+12-24 10:43:16.934  1342  1342 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.sumit.galla, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-24 10:43:16.934   579  1826 W PackageConfigPersister: App-specific configuration not found for packageName: com.sumit.galla and userId: 0
+12-24 10:43:18.416  3386  3386 I Galla   : voice ready com.google.android.tts
+12-24 10:43:25.057  3386  3478 I Galla   : payment new=true paise=50000 from link
+12-24 10:43:25.060   579  1886 I MediaFocusControl: requestAudioFocus() from uid/pid 10210/3386 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@429affa callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 10:43:25.068   579  1886 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 10:43:25.912  3386  3393 W com.sumit.galla: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~EkifFE_6DRIw4skN1Pi2_g==/com.google.android.webview-pTHpR9H1s_GUr5_qpdBLDA==/WebViewGoogle.apk' with 2 weak references
+12-24 10:43:25.913  3386  3393 W com.sumit.galla: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-24 10:43:29.429  3386  3386 I Galla   : say: Spoken aloud
+12-24 10:43:29.434   579  2147 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 10:43:40.051   579   719 I input_interaction: Interaction with: fadf23c com.sumit.galla/com.sumit.galla.MainActivity (server), [Gesture Monitor] swipe-up (server), [Gesture Monitor] edge-swipe (server), PointerEventDispatcher0 (server), 
+12-24 10:43:44.492  1342  1342 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.sumit.galla, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-24 10:43:44.493   579  1826 W PackageConfigPersister: App-specific configuration not found for packageName: com.sumit.galla and userId: 0
+12-24 10:43:49.061  3386  3735 I Galla   : link sent
+12-24 10:43:49.063  3386  3478 I Galla   : payment new=true paise=10100 from link
+12-24 10:43:49.065   579  1886 I MediaFocusControl: requestAudioFocus() from uid/pid 10210/3386 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@429affa callingPack=com.sumit.galla req=3 flags=0x0 sdk=34
+12-24 10:43:49.069   579  1886 I volume_changed: [3,5,15,15,com.sumit.galla]
+12-24 10:43:53.811  3386  3386 I Galla   : say: Spoken aloud
+12-24 10:43:53.813   579  1886 I volume_changed: [3,15,5,15,com.sumit.galla]
+12-24 10:44:15.817   579   719 I input_interaction: Interaction with: fadf23c com.sumit.galla/com.sumit.galla.MainActivity (server), PointerEventDispatcher0 (server), 
