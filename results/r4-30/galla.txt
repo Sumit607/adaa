@@ -1,0 +1,13 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-24 05:24:41.365  3998  3998 I Galla   : voice ready com.google.android.tts
+12-24 05:24:41.567  3998  4057 I Galla   : link open
+12-24 05:25:19.699  3998  4057 I Galla   : payment new=true paise=29000 from link
+12-24 05:25:24.026  3998  3998 I Galla   : say: Spoken aloud
+12-24 05:25:30.364  3998  4057 I Galla   : payment new=true paise=30000 from link
+12-24 05:25:33.788  3998  3998 I Galla   : say: Spoken aloud
+12-24 05:25:37.367  4844  4844 I Galla   : voice ready com.google.android.tts
+12-24 05:25:37.847  4844  4937 I Galla   : link open
+12-24 05:25:47.078  4844  4937 I Galla   : payment new=true paise=50000 from link
+12-24 05:25:51.411  4844  4844 I Galla   : say: Spoken aloud
