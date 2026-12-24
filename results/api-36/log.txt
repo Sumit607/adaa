@@ -1,11 +1,105 @@
 yes: standard output: Broken pipe
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5556' not found
-adb: device 'emulator-5556' not found
-adb: device 'emulator-5556' not found
-BOOTED android 
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+shop.avd
+shop.ini
+vivo.avd
+vivo.ini
+BOOTED android 16
 == install over the version that is live now
-adb: device 'emulator-5556' not found
-adb: device 'emulator-5556' not found
-- waiting for device -
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== link the two phones through the screens [0s]
+no button: Link phones
+no button: Speak payments from another phone
+cat: /data/data/com.sumit.galla/shared_prefs/galla.xml: No such file or directory
+FAIL  code made ''
+no button: Link phones
+no button: Pass on this phone’s payments
+no button: Or paste the code
+
+Exception occurred while executing 'text':
+java.lang.IllegalArgumentException: Argument expected after "text"
+	at com.android.modules.utils.BasicShellCommandHandler.getNextArgRequired(BasicShellCommandHandler.java:295)
+	at com.android.server.input.InputShellCommand.runText(InputShellCommand.java:365)
+	at com.android.server.input.InputShellCommand.onCommand(InputShellCommand.java:290)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.input.InputManagerService.onShellCommand(InputManagerService.java:3887)
+	at android.os.Binder.shellCommand(Binder.java:1151)
+	at android.os.Binder.onTransact(Binder.java:953)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:1576)
+	at android.os.Binder.execTransactInternal(Binder.java:1426)
+	at android.os.Binder.execTransact(Binder.java:1365)
+no button: Link
+FAIL  test travels shop to vivo
+FAIL  vivo speaks the test
+== UPI app alert, both screens off [399s]
+PASS  app alert 520: shop phone speaks (5s)
+FAIL  app alert 520: vivo gets it
+FAIL  app alert 520: vivo speaks
+== bank SMS of 1 rupee [503s]
+OK
+FAIL  bank SMS 1: shop phone speaks
+FAIL  bank SMS 1: vivo gets it
+FAIL  bank SMS 1: vivo speaks
+== money sent from the shop phone [652s]
+OK
+FAIL  sent money recognised
+PASS  sent money not passed on
+== fake SMS from an ordinary number [696s]
+OK
+PASS  fake SMS ignored
+== same payment from app and bank [711s]
+OK
+FAIL  spoken 0 times
+== shop app killed, then SMS [744s]
+OK
+FAIL  after kill 250: shop phone speaks
+FAIL  after kill 250: vivo gets it
+FAIL  after kill 250: vivo speaks
+== vivo app killed, then payment [895s]
+OK
+FAIL  vivo killed 260: shop phone speaks
+FAIL  vivo killed 260: vivo gets it
+FAIL  vivo killed 260: vivo speaks
+== shop phone offline for a while [1046s]
+OK
+waiting, as expected
+FAIL  arrives when internet returns
+FAIL  and is spoken
+== vivo in deep sleep for 3 minutes [1258s]
+Now forced in to deep idle mode
+OK
+FAIL  deep sleep 280: shop phone speaks
+FAIL  deep sleep 280: vivo gets it
+FAIL  deep sleep 280: vivo speaks
+== vivo restarted, Galla not opened [1587s]
+OK
+FAIL  after restart 290: shop phone speaks
+FAIL  after restart 290: vivo gets it
+FAIL  after restart 290: vivo speaks
+== strict background sound rules [1806s]
+OK
+FAIL  strict sound 300: shop phone speaks
+FAIL  strict sound 300: vivo gets it
+FAIL  strict sound 300: vivo speaks
+== volume goes back [1952s]
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+== Check everything on both [1952s]
+no button: Didn’t hear a payment?
+== crashes [2087s]
+RESULT 3 passed, 27 failed
+[Parsed_volumedetect_0 @ 0x7f508c002000] mean_volume: -91.0 dB
+[Parsed_volumedetect_0 @ 0x7f508c002000] max_volume: -91.0 dB
+[Parsed_volumedetect_0 @ 0x7fa418002000] mean_volume: -91.0 dB
+[Parsed_volumedetect_0 @ 0x7fa418002000] max_volume: -91.0 dB
+OK: killing emulator, bye bye
+OK
+OK: killing emulator, bye bye
+OK

@@ -1,0 +1,7 @@
+--------- beginning of main
+12-24 03:29:33.946  3530  3530 I Galla   : voice ready com.google.android.tts
+12-24 03:36:11.937  3530  3530 I Galla   : payment new=true paise=52000 from com.android.shell
+12-24 03:36:16.194  3530  3530 I Galla   : say: Spoken aloud
+12-24 03:41:23.497  3530  3530 I Galla   : payment new=true paise=7500 from com.android.shell
+12-24 03:41:28.895  3530  3530 I Galla   : say: Spoken aloud
+12-24 03:41:57.866  6650  6650 I Galla   : voice ready com.google.android.tts
