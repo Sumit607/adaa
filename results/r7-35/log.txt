@@ -1,0 +1,31 @@
+image system-images;android-35-ext15;google_apis;x86_64
+BOOTED android 15
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+######## AS THE SHOP PHONE
+== link through the screens [4s]
+PASS  test reaches the other phone (1s)
+== UPI app alert, screen off [105s]
+PASS  app alert 520: heard (2s)
+PASS  app alert 520: spoken (4s)
+PASS  app alert 520: passed on (1s)
+== bank SMS of 1 rupee, screen off [110s]
+OK
+OK
+SMS road: name
+PASS  bank SMS heard
+PASS  bank SMS passed on (1s)
+Row: 0 address=AX-MAHABK-S, body=Your A/c No XX1234 has been credited by Rs. 1.00 on 24-DEC-2026 by UPI Ref No 635712345671. A/c Bal is Rs. 2501.00 CR-Bank of M
+== money sent [141s]
+OK
+PASS  recognised as sent (2s)
+PASS  sent money not passed on
+== fake SMS from an ordinary number [151s]
+OK
+PASS  fake SMS refused (2s)
+== same payment from app and bank [152s]
+OK
