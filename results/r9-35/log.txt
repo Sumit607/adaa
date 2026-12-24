@@ -1,0 +1,201 @@
+image system-images;android-35-ext15;google_apis;x86_64
+BOOTED android 15
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== updates itself, nobody touching it
+Performing Streamed Install
+Success
+now 5
+PASS  updated by itself
+PASS  running again without being opened
+PASS  hears after updating (2s)
+PASS  speaks after updating (4s)
+== Update button
+Performing Streamed Install
+Success
+now 5
+no button: Update now
+FAIL  Update button: 5
+12-24 10:50:32.967  4279  4309 I Galla   : update: Update did not finish: site said 404
+12-24 10:50:34.887  4373  4453 I Galla   : update: Update did not finish: site said 404
+12-24 10:50:45.308  4545  4618 I Galla   : update: Downloading
+12-24 10:51:00.521  4545  4618 I Galla   : update: Installing
+12-24 10:51:00.771  4725  4725 I Galla   : update: Up to date
+12-24 10:51:01.873  4725  4748 I Galla   : update: Up to date
+12-24 10:51:19.668  5006  5037 I Galla   : update: Downloading
+12-24 10:51:30.061  5160  5231 I Galla   : update: New version ready
+
+######## AS THE SHOP PHONE
+== link through the screens [4s]
+
+Exception occurred while executing 'tap':
+java.lang.IllegalArgumentException: Argument expected after "tap"
+	at com.android.modules.utils.BasicShellCommandHandler.getNextArgRequired(BasicShellCommandHandler.java:295)
+	at com.android.server.input.InputShellCommand.runTap(InputShellCommand.java:480)
+	at com.android.server.input.InputShellCommand.onCommand(InputShellCommand.java:291)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.input.InputManagerService.onShellCommand(InputManagerService.java:3193)
+	at android.os.Binder.shellCommand(Binder.java:1230)
+	at android.os.Binder.onTransact(Binder.java:1043)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:1306)
+	at android.os.Binder.execTransactInternal(Binder.java:1505)
+	at android.os.Binder.execTransact(Binder.java:1444)
+no button: Link
+FAIL  test reaches the other phone
+== UPI app alert, screen off [161s]
+grep: /tmp/tmp.h5ON8LBobw/got: No such file or directory
+PASS  app alert 520: heard (2s)
+PASS  app alert 520: spoken (5s)
+FAIL  app alert 520: passed on
+== bank SMS of 1 rupee, screen off [207s]
+OK
+OK
+SMS road: name
+PASS  bank SMS heard
+FAIL  bank SMS passed on
+Row: 0 address=AX-MAHABK-S, body=Your A/c No XX1234 has been credited by Rs. 1.00 on 24-DEC-2026 by UPI Ref No 635712345671. A/c Bal is Rs. 2501.00 CR-Bank of M
+== money sent [257s]
+OK
+PASS  recognised as sent (2s)
+grep: /tmp/tmp.h5ON8LBobw/got: No such file or directory
+PASS  sent money not passed on
+== fake SMS from an ordinary number [267s]
+OK
+PASS  fake SMS refused (2s)
+== same payment from app and bank [268s]
+OK
+PASS  spoken once
+== app killed, then SMS [296s]
+grep: /tmp/tmp.h5ON8LBobw/got: No such file or directory
+OK
+PASS  after kill 250: heard (2s)
+PASS  after kill 250: spoken (4s)
+FAIL  after kill 250: passed on
+== no internet for a while [343s]
+grep: /tmp/tmp.h5ON8LBobw/got: No such file or directory
+PASS  spoken without internet (5s)
+FAIL  passed on when internet returns
+== deep sleep for 3 minutes [483s]
+Now forced in to deep idle mode
+grep: /tmp/tmp.h5ON8LBobw/got: No such file or directory
+OK
+PASS  deep sleep 280: heard (2s)
+PASS  deep sleep 280: spoken (4s)
+FAIL  deep sleep 280: passed on
+== phone restarted, Galla not opened [711s]
+grep: /tmp/tmp.h5ON8LBobw/got: No such file or directory
+OK
+PASS  after restart 290: heard (2s)
+PASS  after restart 290: spoken (4s)
+FAIL  after restart 290: passed on
+== Check everything [835s]
+
+######## THE BANK'S OWN WORDING
+/tmp/tmp.h5ON8LBobw/rules.txt: 1 file pushed, 0 skipped. 71.3 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+== does Android hide it, and does the setting cure it [911s]
+assistant null
+PASS  Android hides Business Chat (2s)
+    <long name="hidAt" value="1798110581024" />
+no button: Open the setting
+    topResumedActivity=ActivityRecord{ac0fbe u0 com.sumit.galla/.MainActivity t16}
+Invalid assistant - must be a ComponentName
+assistant now null
+== Business Chat message [972s]
+FAIL  business chat 741: heard
+FAIL  business chat 741: spoken
+== same message as SMS and Business Chat [1077s]
+OK
+PASS  spoken once
+== Android hides a Business Chat message [1104s]
+PASS  hidden noticed (1s)
+PASS  warning set
+== bank SMS by its own wording [1132s]
+OK
+PASS  sms 743: heard (2s)
+PASS  sms 743: spoken (5s)
+== SMS never announced to Galla, only in the list [1137s]
+OK
+PASS  list only 744: heard (10s)
+PASS  list only 744: spoken (6s)
+== Galla fully stopped, SMS comes, then opened [1155s]
+OK
+PASS  caught up 745: heard (1s)
+PASS  caught up 745: spoken (1s)
+PASS  nothing repeated after reopening
+/tmp/tmp.h5ON8LBobw/rules.txt: 1 file pushed, 0 skipped. 78.5 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+== bank email only [1218s]
+FAIL  email 746: heard
+FAIL  email 746: spoken
+== email after SMS [1345s]
+OK
+PASS  spoken once
+== email from someone else [1400s]
+PASS  ignored
+
+######## AS THE VIVO (no alerts of its own)
+Success
+== link the other way [1423s]
+PASS  code shown
+relay 200
+PASS  test arrives (1s)
+PASS  test spoken (6s)
+== payment, screen off [1460s]
+relay 200
+PASS  linked 1: arrives (1s)
+PASS  linked 1: spoken (5s)
+== two equal payments [1464s]
+relay 200
+relay 200
+PASS  both spoken
+== app killed, then payment [1495s]
+relay 200
+PASS  vivo killed 260: arrives (1s)
+PASS  vivo killed 260: spoken (5s)
+== no internet for a while [1502s]
+relay 200
+PASS  back online 270: arrives (2s)
+PASS  back online 270: spoken (4s)
+== deep sleep for 5 minutes [1532s]
+Now forced in to deep idle mode
+relay 200
+PASS  deep sleep 280: arrives (1s)
+PASS  deep sleep 280: spoken (5s)
+== phone restarted, Galla not opened [1839s]
+restarting adbd as root
+relay 200
+PASS  after restart 290: arrives (1s)
+PASS  after restart 290: spoken (6s)
+== strict background sound rules [1927s]
+relay 200
+PASS  strict sound 300: arrives (1s)
+PASS  strict sound 300: spoken (5s)
+== Marathi [1932s]
+relay 200
+PASS  Marathi 500: arrives (1s)
+PASS  Marathi 500: spoken (5s)
+    <boolean name="voiceMissing" value="false" />
+    <string name="lang">mr</string>
+== Check everything [1946s]
+== crashes [1992s]
+RESULT 49 passed, 12 failed
+/home/runner/work/adaa/adaa/results/r9-35/sound-1.opus
+  Duration: 00:12:01.10, start: -0.053750, bitrate: 6 kb/s
+[Parsed_volumedetect_0 @ 0x7f8944002000] max_volume: -1.5 dB
+/home/runner/work/adaa/adaa/results/r9-35/sound-2.opus
+  Duration: 00:16:53.75, start: -0.054271, bitrate: 8 kb/s
+[Parsed_volumedetect_0 @ 0x7f466c002000] max_volume: -1.4 dB
+/home/runner/work/adaa/adaa/results/r9-35/sound-3.opus
+OK: killing emulator, bye bye
+OK
