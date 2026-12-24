@@ -1,0 +1,8 @@
+/tmp/tmp.9umdsOhe3L/scrcpy-linux-x86_64-v3.3.1/scrcpy-server: 1 file pushed, 0 skipped. 185.7 MB/s (90788 bytes in 0.000s)
+[server] INFO: Device: [Google] google sdk_gphone64_x86_64 (Android 17)
+WARN: Device disconnected
+scrcpy 3.3.1 <https://github.com/Genymobile/scrcpy>
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone64_x86_64
+INFO: Recording started to opus file: /home/runner/work/adaa/adaa/results/r12-37/sound-3.opus
+INFO: Recording complete to opus file: /home/runner/work/adaa/adaa/results/r12-37/sound-3.opus
