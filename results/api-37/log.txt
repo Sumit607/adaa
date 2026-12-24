@@ -1,0 +1,9 @@
+yes: standard output: Broken pipe
+null
+null
+adb: device 'emulator-5554' not found
+adb: device 'emulator-5554' not found
+adb: device 'emulator-5556' not found
+adb: device 'emulator-5556' not found
+adb: device 'emulator-5556' not found
+PHONES DID NOT START
