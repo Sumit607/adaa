@@ -1,0 +1,171 @@
+image system-images;android-37.0;google_apis;x86_64
+adb: unable to connect for root: closed
+BOOTED android 17
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+######## AS THE SHOP PHONE
+== link through the screens [5s]
+no button: This phone
+no button: Enter the code
+
+Exception occurred while executing 'tap':
+java.lang.IllegalArgumentException: Argument expected after "tap"
+	at com.android.modules.utils.BasicShellCommandHandler.getNextArgRequired(BasicShellCommandHandler.java:295)
+	at com.android.server.input.InputShellCommand.runTap(InputShellCommand.java:484)
+	at com.android.server.input.InputShellCommand.onCommand(InputShellCommand.java:294)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.input.InputManagerService.onShellCommand(InputManagerService.java:4404)
+	at android.os.Binder.shellCommand(Binder.java:1088)
+	at android.os.Binder.onTransact(Binder.java:946)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:1906)
+	at android.os.Binder.execTransactInternal(Binder.java:1369)
+	at android.os.Binder.execTransact(Binder.java:1323)
+no button: Link
+FAIL  test reaches the other phone
+== UPI app alert, screen off [146s]
+grep: /tmp/tmp.KUruJyDOPO/got: No such file or directory
+PASS  app alert 520: heard (2s)
+PASS  app alert 520: spoken (4s)
+FAIL  app alert 520: passed on
+== bank SMS of 1 rupee, screen off [191s]
+grep: /tmp/tmp.KUruJyDOPO/got: No such file or directory
+OK
+FAIL  bank SMS 1: heard
+FAIL  bank SMS 1: spoken
+FAIL  bank SMS 1: passed on
+No result found.
+== money sent [323s]
+OK
+FAIL  recognised as sent
+grep: /tmp/tmp.KUruJyDOPO/got: No such file or directory
+PASS  sent money not passed on
+== fake SMS from an ordinary number [365s]
+OK
+PASS  fake SMS refused (2s)
+== same payment from app and bank [367s]
+OK
+PASS  spoken once
+== app killed, then SMS [395s]
+grep: /tmp/tmp.KUruJyDOPO/got: No such file or directory
+OK
+FAIL  after kill 250: heard
+FAIL  after kill 250: spoken
+FAIL  after kill 250: passed on
+== no internet for a while [529s]
+grep: /tmp/tmp.KUruJyDOPO/got: No such file or directory
+PASS  spoken without internet (7s)
+FAIL  passed on when internet returns
+== deep sleep for 3 minutes [672s]
+Now forced in to deep idle mode
+grep: /tmp/tmp.KUruJyDOPO/got: No such file or directory
+OK
+FAIL  deep sleep 280: heard
+FAIL  deep sleep 280: spoken
+FAIL  deep sleep 280: passed on
+== phone restarted, Galla not opened [987s]
+grep: /tmp/tmp.KUruJyDOPO/got: No such file or directory
+OK
+FAIL  after restart 290: heard
+FAIL  after restart 290: spoken
+FAIL  after restart 290: passed on
+== Check everything [1188s]
+no button: Check everything
+
+######## AS THE VIVO (no alerts of its own)
+Success
+== link the other way [1260s]
+no button: Another phone
+FAIL  code shown: ''
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Galla Test'
+FAIL  test arrives
+FAIL  test spoken
+== payment, screen off [1399s]
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'RAMESH PATIL'
+FAIL  linked 1: arrives
+FAIL  linked 1: spoken
+== two equal payments [1488s]
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Asha'
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Mohan'
+FAIL  spoken 0 times
+== app killed, then payment [1520s]
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Anil'
+FAIL  vivo killed 260: arrives
+FAIL  vivo killed 260: spoken
+== no internet for a while [1611s]
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Kavita'
+FAIL  back online 270: arrives
+FAIL  back online 270: spoken
+== deep sleep for 5 minutes [1816s]
+Now forced in to deep idle mode
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Suresh'
+FAIL  deep sleep 280: arrives
+FAIL  deep sleep 280: spoken
+== phone restarted, Galla not opened [2209s]
+restarting adbd as root
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Vijay'
+FAIL  after restart 290: arrives
+FAIL  after restart 290: spoken
+== strict background sound rules [2367s]
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Priya'
+FAIL  strict sound 300: arrives
+FAIL  strict sound 300: spoken
+== Marathi [2454s]
+sed: /data/data/com.sumit.galla/shared_prefs/galla.xml: No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/work/adaa/adaa/ci/peer.py", line 13, in <module>
+    m = dict(i=new(12), p=round(float(a[1]) * 100), w=a[2], r='', a='AX-MAHABK-S', t=int(time.time() * 1000), k=int(a[3]) if len(a) > 3 else 0)
+                                ~~~~~^^^^^^
+ValueError: could not convert string to float: 'Ganesh Kale'
+FAIL  Marathi 500: arrives
+FAIL  Marathi 500: spoken
+cat: /data/data/com.sumit.galla/shared_prefs/galla.xml: No such file or directory
+== Check everything [2551s]
+no button: Didn’t hear a payment?
+== crashes [2608s]
+RESULT 6 passed, 34 failed
+  Duration: 00:43:24.69, bitrate: 1411 kb/s
+[Parsed_volumedetect_0 @ 0x7f61b8002000] mean_volume: -91.0 dB
+[Parsed_volumedetect_0 @ 0x7f61b8002000] max_volume: -91.0 dB
+OK: killing emulator, bye bye
+OK
