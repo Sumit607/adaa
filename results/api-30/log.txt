@@ -51,58 +51,58 @@ Error: Argument expected after "text"
 no button: Link
 FAIL  test travels shop to vivo
 FAIL  vivo speaks the test
-== UPI app alert, both screens off [368s]
+== UPI app alert, both screens off [366s]
 PASS  app alert 520: shop phone speaks (6s)
 FAIL  app alert 520: vivo gets it
 FAIL  app alert 520: vivo speaks
-== bank SMS of 1 rupee [475s]
+== bank SMS of 1 rupee [468s]
 OK
 PASS  bank SMS 1: shop phone speaks (4s)
 FAIL  bank SMS 1: vivo gets it
 FAIL  bank SMS 1: vivo speaks
-== money sent from the shop phone [579s]
+== money sent from the shop phone [568s]
 OK
-PASS  sent money recognised (1s)
+PASS  sent money recognised (2s)
 PASS  sent money not passed on
-== fake SMS from an ordinary number [590s]
+== fake SMS from an ordinary number [580s]
 OK
 PASS  fake SMS ignored
-== same payment from app and bank [605s]
+== same payment from app and bank [595s]
 OK
 FAIL  spoken 0 times
-== shop app killed, then SMS [638s]
+== shop app killed, then SMS [628s]
 OK
 PASS  after kill 250: shop phone speaks (5s)
 FAIL  after kill 250: vivo gets it
 FAIL  after kill 250: vivo speaks
-== vivo app killed, then payment [746s]
+== vivo app killed, then payment [731s]
 OK
 PASS  vivo killed 260: shop phone speaks (5s)
 FAIL  vivo killed 260: vivo gets it
 FAIL  vivo killed 260: vivo speaks
-== shop phone offline for a while [854s]
+== shop phone offline for a while [835s]
 OK
 waiting, as expected
 FAIL  arrives when internet returns
 FAIL  and is spoken
-== vivo in deep sleep for 3 minutes [1069s]
+== vivo in deep sleep for 3 minutes [1042s]
 Now forced in to deep idle mode
 OK
-PASS  deep sleep 280: shop phone speaks (4s)
+PASS  deep sleep 280: shop phone speaks (5s)
 FAIL  deep sleep 280: vivo gets it
 FAIL  deep sleep 280: vivo speaks
-== vivo restarted, Galla not opened [1354s]
+== vivo restarted, Galla not opened [1323s]
 OK
-PASS  after restart 290: shop phone speaks (4s)
+PASS  after restart 290: shop phone speaks (5s)
 FAIL  after restart 290: vivo gets it
 FAIL  after restart 290: vivo speaks
-== strict background sound rules [1525s]
+== strict background sound rules [1493s]
 No shell command implementation.
 OK
 PASS  strict sound 300: shop phone speaks (4s)
 FAIL  strict sound 300: vivo gets it
 FAIL  strict sound 300: vivo speaks
-== volume goes back [1626s]
+== volume goes back [1591s]
    streamVolume:5
    Current: 40000000 (default): 5
-== Check everything on both [1626s]
+== Check everything on both [1591s]
