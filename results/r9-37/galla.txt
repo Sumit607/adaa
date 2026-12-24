@@ -1,0 +1,28 @@
+--------- beginning of main
+12-24 11:23:59.900  3034  3093 I Galla   : link open
+12-24 11:24:00.129  3034  3034 I Galla   : voice ready com.google.android.tts
+12-24 11:24:26.473  3034  3093 I Galla   : payment new=true paise=29000 from link
+12-24 11:24:27.040  3034  3393 W Galla   : update
+12-24 11:24:27.040  3034  3393 W Galla   : java.io.IOException: site said 404
+12-24 11:24:27.040  3034  3393 W Galla   : 	at com.sumit.galla.Update.get(Update.java:60)
+12-24 11:24:27.040  3034  3393 W Galla   : 	at com.sumit.galla.Update.run(Update.java:26)
+12-24 11:24:27.040  3034  3393 W Galla   : 	at com.sumit.galla.Web$1.run(Web.java:30)
+12-24 11:24:27.040  3034  3393 W Galla   : 	at java.lang.Thread.run(Thread.java:1572)
+12-24 11:24:27.040  3034  3393 I Galla   : update: Update did not finish: site said 404
+12-24 11:24:31.265  3034  3034 I Galla   : say: Spoken aloud
+12-24 11:24:38.292  3034  3093 I Galla   : payment new=true paise=30000 from link
+12-24 11:24:41.810  3034  3034 I Galla   : say: Spoken aloud
+12-24 11:24:44.627  3570  3649 I Galla   : link open
+12-24 11:24:44.638  3570  3629 W Galla   : update
+12-24 11:24:44.638  3570  3629 W Galla   : java.io.IOException: site said 404
+12-24 11:24:44.638  3570  3629 W Galla   : 	at com.sumit.galla.Update.get(Update.java:60)
+12-24 11:24:44.638  3570  3629 W Galla   : 	at com.sumit.galla.Update.run(Update.java:26)
+12-24 11:24:44.638  3570  3629 W Galla   : 	at com.sumit.galla.Web$1.run(Web.java:30)
+12-24 11:24:44.638  3570  3629 W Galla   : 	at java.lang.Thread.run(Thread.java:1572)
+12-24 11:24:44.639  3570  3629 I Galla   : update: Update did not finish: site said 404
+12-24 11:24:45.879  3570  3570 I Galla   : voice ready com.google.android.tts
+12-24 11:24:53.055  3570  3649 I Galla   : payment new=true paise=50000 from link
+12-24 11:24:57.543  3570  3570 I Galla   : say: Spoken aloud
+12-24 11:25:16.663  3570  3848 I Galla   : link sent
+12-24 11:25:16.665  3570  3649 I Galla   : payment new=true paise=10100 from link
+12-24 11:25:21.224  3570  3570 I Galla   : say: Spoken aloud
