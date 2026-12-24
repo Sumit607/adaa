@@ -45,7 +45,7 @@ T0=$(date +%s); mark(){ echo "== $* [$(( $(date +%s) - T0 ))s]"; }
 
 echo; echo "######## AS THE SHOP PHONE"
 CODE=$(python3 ci/peer.py code); python3 ci/peer.py listen $CODE "$W/got" 2> "$R/peer.txt" & PEER=$!; sleep 4
-mark "link through the screens"; open_ 10; shot s1-home; keep; tap "This phone" || keep; tap "Enter the code"; sleep 1
+mark "link through the screens"; open_ 45; open_ 10; shot s1-home; keep; tap "This phone" || keep; tap "Enter the code"; sleep 1
 xy=$(ui | python3 ci/edit.py); $D shell input tap $xy; sleep 1; $D shell input text "$CODE"; sleep 1; $D shell input keyevent 111; sleep 1; shot s2-code; tap "Link"; sleep 2; shot s3-linked
 got "test reaches the other phone" 'paise=10100 kind=1' 0 40
 dark
