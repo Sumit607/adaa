@@ -127,6 +127,7 @@ mark "phone restarted, Galla not opened"; stop_; keep; $D reboot; sleep 15; up; 
 rec 3; mark "strict background sound rules"; $D shell cmd audio set-enable-hardening enable; vivo "strict sound 300" paise=30000 "python3 ci/peer.py send $CODE 300 Priya"
 mark "Marathi"; $D shell am force-stop $P; $D shell "sed -i 's#</map>#<string name=\"lang\">mr</string></map>#' /data/data/$P/shared_prefs/galla.xml"; wake; open_ 8; vivo "Marathi 500" paise=50000 "python3 ci/peer.py send $CODE 500 'Ganesh Kale'"; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -E 'lang|voiceMissing'
 mark "Check everything"; tap "Didn’t hear a payment?"; tap "Check everything" last; sleep 25; shot v4-check; $D shell input keyevent 4; sleep 1; shot v5-home
+mark "voice engine stuck"; for i in $($D shell pidof com.google.android.tts); do $D shell kill -STOP $i; done; s=$(cnt "$SAY"); python3 ci/peer.py send $CODE 360 Priya; sleep 9; for i in $($D shell pidof com.google.android.tts); do $D shell kill -CONT $i; done; want "voice recovered" "$SAY" $s 40
 mark "crashes"; $D logcat -d | grep -A9 'FATAL EXCEPTION' | grep -B1 -A8 "$P" | head -30; $D logcat -d | grep "ANR in $P" | head -3
 echo "RESULT $ok passed, $bad failed"
 stop_; keep; $D logcat -d -s Galla:V > "$R/galla.txt"
