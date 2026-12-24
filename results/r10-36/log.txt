@@ -1,0 +1,192 @@
+image system-images;android-36-ext18;google_apis;x86_64
+restarting adbd as root
+BOOTED android 16
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== updates itself, nobody touching it
+Performing Streamed Install
+Success
+now 5
+PASS  updated by itself
+PASS  running again without being opened
+PASS  hears after updating (2s)
+PASS  speaks after updating (4s)
+== Update button
+Performing Streamed Install
+Success
+now 5
+PASS  Update button works
+12-24 11:36:12.992  4521  4542 I Galla   : update: Update did not finish: site said 404
+12-24 11:36:14.973  4570  4634 I Galla   : update: Update did not finish: site said 404
+12-24 11:36:25.286  4775  4798 I Galla   : update: Downloading
+12-24 11:36:40.502  4775  4798 I Galla   : update: Installing
+12-24 11:36:40.812  5057  5057 I Galla   : update: Up to date
+12-24 11:36:41.132  5057  5081 I Galla   : update: Up to date
+12-24 11:37:01.638  5306  5332 I Galla   : update: Downloading
+12-24 11:37:12.230  5782  5853 I Galla   : update: New version ready
+12-24 11:37:45.414  5782  6001 I Galla   : update: Downloading
+12-24 11:37:45.540  5782  6001 I Galla   : update: Installing
+12-24 11:37:46.112  6027  6027 I Galla   : update: Up to date
+12-24 11:37:46.774  6027  6054 I Galla   : update: Up to date
+
+######## AS THE SHOP PHONE
+== link through the screens [4s]
+PASS  test reaches the other phone (1s)
+== UPI app alert, screen off [102s]
+PASS  app alert 520: heard (2s)
+PASS  app alert 520: spoken (5s)
+PASS  app alert 520: passed on (1s)
+== bank SMS of 1 rupee, screen off [107s]
+OK
+OK
+SMS road: name
+PASS  bank SMS heard
+PASS  bank SMS passed on (1s)
+Row: 0 address=AX-MAHABK-S, body=Your A/c No XX1234 has been credited by Rs. 1.00 on 24-DEC-2026 by UPI Ref No 635712345671. A/c Bal is Rs. 2501.00 CR-Bank of M
+== money sent [138s]
+OK
+PASS  recognised as sent (2s)
+PASS  sent money not passed on
+== fake SMS from an ordinary number [148s]
+OK
+PASS  fake SMS refused (1s)
+== same payment from app and bank [148s]
+OK
+PASS  spoken once
+== app killed, then SMS [176s]
+OK
+PASS  after kill 250: heard (1s)
+PASS  after kill 250: spoken (5s)
+PASS  after kill 250: passed on (1s)
+== no internet for a while [183s]
+PASS  spoken without internet (5s)
+PASS  passed on when internet returns (2s)
+== deep sleep for 3 minutes [204s]
+Now forced in to deep idle mode
+OK
+PASS  deep sleep 280: heard (1s)
+PASS  deep sleep 280: spoken (5s)
+PASS  deep sleep 280: passed on (1s)
+== phone restarted, Galla not opened [392s]
+restarting adbd as root
+OK
+PASS  after restart 290: heard (1s)
+FAIL  after restart 290: spoken
+PASS  after restart 290: passed on (1s)
+== Check everything [514s]
+
+######## THE BANK'S OWN WORDING
+/tmp/tmp.eECSl1n1bO/rules.txt: 1 file pushed, 0 skipped. 76.8 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+== does Android hide it, and does the setting cure it [587s]
+      ComponentInfo{com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@e5f9caf GUEST
+  Notification assistant services:
+    Allowed notification assistants:
+      com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService (user: 0 isPrimary: true isUserChanged: false)
+    All notification assistants (1) enabled for current profiles:
+assistant com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService
+FAIL  Android hides Business Chat
+no button: Open the setting
+    topResumedActivity=ActivityRecord{192105561 u0 com.sumit.galla/.MainActivity t15}
+assistant now null
+== Business Chat message [662s]
+PASS  business chat 741: heard (1s)
+PASS  business chat 741: spoken (6s)
+== same message as SMS and Business Chat [668s]
+OK
+PASS  spoken once
+== Android hides a Business Chat message [695s]
+PASS  hidden noticed (1s)
+PASS  warning set
+== bank SMS by its own wording [723s]
+OK
+PASS  sms 743: heard (2s)
+PASS  sms 743: spoken (5s)
+== SMS never announced to Galla, only in the list [729s]
+OK
+PASS  list only 744: heard (10s)
+PASS  list only 744: spoken (6s)
+== Galla fully stopped, SMS comes, then opened [747s]
+OK
+PASS  caught up 745: heard (1s)
+PASS  caught up 745: spoken (1s)
+PASS  nothing repeated after reopening
+/tmp/tmp.eECSl1n1bO/rules.txt: 1 file pushed, 0 skipped. 11.3 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+== bank email only [810s]
+PASS  email 746: heard (29s)
+PASS  email 746: spoken (7s)
+== email after SMS [847s]
+OK
+PASS  spoken once
+== email from someone else [902s]
+PASS  ignored
+
+######## AS THE VIVO (no alerts of its own)
+Success
+== link the other way [926s]
+PASS  code shown
+relay 200
+PASS  test arrives (1s)
+PASS  test spoken (6s)
+== payment, screen off [963s]
+relay 200
+PASS  linked 1: arrives (1s)
+PASS  linked 1: spoken (5s)
+== two equal payments [968s]
+relay 200
+relay 200
+PASS  both spoken
+== app killed, then payment [999s]
+relay 200
+PASS  vivo killed 260: arrives (1s)
+PASS  vivo killed 260: spoken (5s)
+== no internet for a while [1006s]
+relay 200
+PASS  back online 270: arrives (2s)
+PASS  back online 270: spoken (4s)
+== deep sleep for 5 minutes [1036s]
+Now forced in to deep idle mode
+relay 200
+PASS  deep sleep 280: arrives (1s)
+PASS  deep sleep 280: spoken (5s)
+== phone restarted, Galla not opened [1344s]
+restarting adbd as root
+relay 200
+PASS  after restart 290: arrives (1s)
+PASS  after restart 290: spoken (6s)
+== strict background sound rules [1430s]
+relay 200
+PASS  strict sound 300: arrives (1s)
+PASS  strict sound 300: spoken (5s)
+== Marathi [1434s]
+relay 200
+PASS  Marathi 500: arrives (1s)
+PASS  Marathi 500: spoken (5s)
+    <boolean name="voiceMissing" value="false" />
+    <string name="lang">mr</string>
+== Check everything [1449s]
+== crashes [1487s]
+RESULT 59 passed, 2 failed
+/home/runner/work/adaa/adaa/results/r10-36/sound-1.opus
+  Duration: 00:06:42.33, start: -0.054229, bitrate: 9 kb/s
+[Parsed_volumedetect_0 @ 0x7fb204002000] max_volume: -1.3 dB
+/home/runner/work/adaa/adaa/results/r10-36/sound-2.opus
+  Duration: 00:13:59.61, start: -0.053979, bitrate: 12 kb/s
+[Parsed_volumedetect_0 @ 0x7f1810002000] max_volume: -1.4 dB
+/home/runner/work/adaa/adaa/results/r10-36/sound-3.opus
+OK: killing emulator, bye bye
+OK
