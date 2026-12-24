@@ -3,15 +3,16 @@
 API=$1; P=com.sumit.galla; R=$PWD/results/api-$API; W=$(mktemp -d); mkdir -p "$R"
 source ci/pdu.sh
 export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
-exec > >(tee "$R/log.txt") 2>&1
+export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
+exec > "$R/log.txt" 2>&1
 IMG="system-images;android-$API;google_apis;x86_64"; yes | sdkmanager "$IMG" emulator platform-tools >/dev/null 2>&1
 pulseaudio --start --exit-idle-time=-1; sleep 2
-for n in shop vivo; do pactl load-module module-null-sink sink_name=$n >/dev/null; echo no | avdmanager create avd -f -n $n -k "$IMG" -d pixel_4 >/dev/null; done
+for n in shop vivo; do pactl load-module module-null-sink sink_name=$n >/dev/null; echo no | avdmanager create avd -f -n $n -k "$IMG" -d pixel_4 2>&1 | tail -1; done; ls "$ANDROID_AVD_HOME"
 SH="adb -s emulator-5554"; VI="adb -s emulator-5556"
 PULSE_SINK=shop QEMU_AUDIO_DRV=pa emulator -avd shop -port 5554 -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 2 > "$R/emu-shop.log" 2>&1 &
 PULSE_SINK=vivo QEMU_AUDIO_DRV=pa emulator -avd vivo -port 5556 -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 2 > "$R/emu-vivo.log" 2>&1 &
-up(){ timeout 600 bash -c "until [ \"\$($1 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')\" = 1 ]; do sleep 3; done"; sleep 15; $1 shell input keyevent 82; $1 shell wm dismiss-keyguard; }
-up "$SH"; up "$VI"; echo "BOOTED android $($VI shell getprop ro.build.version.release)"
+up(){ timeout 420 bash -c "until [ \"\$($1 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')\" = 1 ]; do sleep 3; done"; sleep 15; $1 shell input keyevent 82; $1 shell wm dismiss-keyguard; }
+up "$SH"; up "$VI"; [ "$($VI shell getprop sys.boot_completed | tr -d "\r")" = 1 ] || { echo "PHONES DID NOT START"; exit 1; }; echo "BOOTED android $($VI shell getprop ro.build.version.release)"
 ok=0; bad=0; pass(){ ok=$((ok+1)); echo "PASS  $*"; }; fail(){ bad=$((bad+1)); echo "FAIL  $*"; }
 cnt(){ $1 logcat -d -s Galla:V 2>/dev/null | grep -cE "$2"; }
 want(){ for i in $(seq 1 $5); do [ "$(cnt "$1" "$3")" -gt "$4" ] && { pass "$2 (${i}s)"; return 0; }; sleep 1; done; fail "$2"; return 1; }
