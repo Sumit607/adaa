@@ -1,0 +1,192 @@
+image system-images;android-36-ext18;google_apis;x86_64
+BOOTED android 16
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== updates itself, nobody touching it
+Performing Streamed Install
+Success
+now 5
+FAIL  updated by itself: 5
+PASS  running again without being opened
+PASS  hears after updating (2s)
+PASS  speaks after updating (4s)
+== Update button
+Performing Streamed Install
+Success
+now 5
+no button: Update now
+FAIL  Update button: 5
+12-24 10:10:22.542  4287  4322 I Galla   : update: Update did not finish: site said 404
+12-24 10:10:30.928  4580  4602 I Galla   : update: Update did not finish: site said 404
+12-24 10:13:02.725  5857  5952 I Galla   : update: Update did not finish: site said 404
+12-24 10:13:09.418  6037  6055 I Galla   : update: Update did not finish: site said 404
+
+######## AS THE SHOP PHONE
+== link through the screens [4s]
+
+Exception occurred while executing 'tap':
+java.lang.IllegalArgumentException: Argument expected after "tap"
+	at com.android.modules.utils.BasicShellCommandHandler.getNextArgRequired(BasicShellCommandHandler.java:295)
+	at com.android.server.input.InputShellCommand.runTap(InputShellCommand.java:484)
+	at com.android.server.input.InputShellCommand.onCommand(InputShellCommand.java:294)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.input.InputManagerService.onShellCommand(InputManagerService.java:3887)
+	at android.os.Binder.shellCommand(Binder.java:1151)
+	at android.os.Binder.onTransact(Binder.java:953)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:1576)
+	at android.os.Binder.execTransactInternal(Binder.java:1426)
+	at android.os.Binder.execTransact(Binder.java:1365)
+no button: Link
+FAIL  test reaches the other phone
+== UPI app alert, screen off [162s]
+grep: /tmp/tmp.UEX4eDlGtG/got: No such file or directory
+PASS  app alert 520: heard (2s)
+PASS  app alert 520: spoken (5s)
+FAIL  app alert 520: passed on
+== bank SMS of 1 rupee, screen off [209s]
+OK
+OK
+SMS road: name
+PASS  bank SMS heard
+FAIL  bank SMS passed on
+Row: 0 address=AX-MAHABK-S, body=Your A/c No XX1234 has been credited by Rs. 1.00 on 24-DEC-2026 by UPI Ref No 635712345671. A/c Bal is Rs. 2501.00 CR-Bank of M
+== money sent [261s]
+OK
+PASS  recognised as sent (1s)
+grep: /tmp/tmp.UEX4eDlGtG/got: No such file or directory
+PASS  sent money not passed on
+== fake SMS from an ordinary number [270s]
+OK
+PASS  fake SMS refused (1s)
+== same payment from app and bank [270s]
+OK
+PASS  spoken once
+== app killed, then SMS [299s]
+grep: /tmp/tmp.UEX4eDlGtG/got: No such file or directory
+OK
+PASS  after kill 250: heard (1s)
+PASS  after kill 250: spoken (5s)
+FAIL  after kill 250: passed on
+== no internet for a while [346s]
+grep: /tmp/tmp.UEX4eDlGtG/got: No such file or directory
+PASS  spoken without internet (5s)
+FAIL  passed on when internet returns
+== deep sleep for 3 minutes [487s]
+Now forced in to deep idle mode
+grep: /tmp/tmp.UEX4eDlGtG/got: No such file or directory
+OK
+PASS  deep sleep 280: heard (1s)
+PASS  deep sleep 280: spoken (4s)
+FAIL  deep sleep 280: passed on
+== phone restarted, Galla not opened [715s]
+grep: /tmp/tmp.UEX4eDlGtG/got: No such file or directory
+OK
+PASS  after restart 290: heard (1s)
+PASS  after restart 290: spoken (7s)
+FAIL  after restart 290: passed on
+== Check everything [852s]
+
+######## THE BANK'S OWN WORDING
+/tmp/tmp.UEX4eDlGtG/rules.txt: 1 file pushed, 0 skipped. 32.7 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+== Business Chat message [930s]
+PASS  business chat 741: heard (2s)
+PASS  business chat 741: spoken (6s)
+== same message as SMS and Business Chat [937s]
+OK
+PASS  spoken once
+== Android hides a Business Chat message [964s]
+PASS  hidden noticed (2s)
+FAIL  warning set
+== bank SMS by its own wording [977s]
+OK
+PASS  sms 743: heard (1s)
+PASS  sms 743: spoken (6s)
+== SMS never announced to Galla, only in the list [983s]
+OK
+PASS  list only 744: heard (3s)
+PASS  list only 744: spoken (5s)
+== Galla fully stopped, SMS comes, then opened [994s]
+OK
+FAIL  caught up 745: heard
+FAIL  caught up 745: spoken
+PASS  nothing repeated after reopening
+/tmp/tmp.UEX4eDlGtG/rules.txt: 1 file pushed, 0 skipped. 52.5 MB/s (3977 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+== bank email only [1168s]
+PASS  email 746: heard (29s)
+PASS  email 746: spoken (6s)
+== email after SMS [1205s]
+OK
+PASS  spoken once
+== email from someone else [1261s]
+PASS  ignored
+
+######## AS THE VIVO (no alerts of its own)
+Success
+== link the other way [1284s]
+PASS  code shown
+relay 200
+PASS  test arrives (1s)
+PASS  test spoken (5s)
+== payment, screen off [1322s]
+relay 200
+PASS  linked 1: arrives (1s)
+PASS  linked 1: spoken (4s)
+== two equal payments [1326s]
+relay 200
+relay 200
+PASS  both spoken
+== app killed, then payment [1357s]
+relay 200
+PASS  vivo killed 260: arrives (1s)
+PASS  vivo killed 260: spoken (5s)
+== no internet for a while [1364s]
+relay 200
+PASS  back online 270: arrives (1s)
+PASS  back online 270: spoken (5s)
+== deep sleep for 5 minutes [1395s]
+Now forced in to deep idle mode
+relay 200
+PASS  deep sleep 280: arrives (1s)
+PASS  deep sleep 280: spoken (5s)
+== phone restarted, Galla not opened [1703s]
+relay 200
+PASS  after restart 290: arrives (1s)
+PASS  after restart 290: spoken (6s)
+== strict background sound rules [1796s]
+relay 200
+PASS  strict sound 300: arrives (1s)
+PASS  strict sound 300: spoken (5s)
+== Marathi [1800s]
+relay 200
+PASS  Marathi 500: arrives (1s)
+PASS  Marathi 500: spoken (5s)
+    <boolean name="voiceMissing" value="false" />
+    <string name="lang">mr</string>
+== Check everything [1816s]
+== crashes [1863s]
+RESULT 48 passed, 12 failed
+/home/runner/work/adaa/adaa/results/r8-36/sound-1.opus
+  Duration: 00:12:05.16, start: -0.053854, bitrate: 6 kb/s
+[Parsed_volumedetect_0 @ 0x7ff3f4002000] max_volume: -1.5 dB
+/home/runner/work/adaa/adaa/results/r8-36/sound-2.opus
+  Duration: 00:14:20.53, start: -0.054000, bitrate: 15 kb/s
+[Parsed_volumedetect_0 @ 0x7fab88002000] max_volume: -1.4 dB
+/home/runner/work/adaa/adaa/results/r8-36/sound-3.opus
+OK: killing emulator, bye bye
+OK
