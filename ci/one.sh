@@ -90,7 +90,7 @@ line(){ echo "A/c X1234 credited with Rs. $1.00 on 24-Dec-26 from $2 RRN: $3 -Ba
 chat(){ $D shell "su 2000 cmd notification post -S messaging --conversation 'Bank of Maharashtra' --message 'Bank of Maharashtra:$1' $2 'x'" >/dev/null; }
 mail_(){ $D shell "su 2000 cmd notification post -S bigtext -t '$1' $2 '$3'" >/dev/null; }
 rules sms
-if [ $API -ge 35 ]; then mark "does Android hide it, and does the setting cure it"; NAS=$($D shell settings get secure enabled_notification_assistant | tr -d '\r'); echo "assistant $NAS"
+if [ $API -ge 35 ]; then mark "does Android hide it, and does the setting cure it"; NAS=$($D shell cmd notification get_approved_assistant | tr -d '\r' | grep / | sed -E 's/.*\{([^}]*)\}.*/\1/'); $D shell dumpsys notification | grep -i -m5 assistant; echo "assistant $NAS"
 a=$(cnt 'Android hid a message'); chat "$(line 740 'RAJ DEVIDAS S' 276300000001)" c0; want "Android hides Business Chat" 'Android hid a message' $a 15; sleep 12
 wake; open_ 6; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -E 'hidAt'; shot n1-card; tap "Open the setting"; sleep 3; shot n2-setting; $D shell dumpsys activity activities | grep -m1 topResumed
 $D shell cmd notification disallow_assistant $NAS; sleep 3; echo "assistant now $($D shell settings get secure enabled_notification_assistant)"; open_ 5; shot n3-after; dark; fi

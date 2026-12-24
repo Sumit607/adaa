@@ -7,7 +7,7 @@ for m in re.finditer(r'<node [^>]*>', sys.stdin.read()):
     b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
     if b and t in (get('text'), get('content-desc'), get('hint')):
         x = list(map(int, b.groups()))
-        if x[2] > x[0] and x[3] > x[1]:
+        if x[2] > x[0] and x[3] - x[1] > 25 and ((x[1] + x[3]) // 2 < 1990 or t in ('Settings', 'Payments', 'My QRs')):
             hit = ((x[0] + x[2]) // 2, (x[1] + x[3]) // 2)
             if len(sys.argv) < 3: break
 if hit: print(*hit)
