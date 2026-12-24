@@ -1,0 +1,14 @@
+--------- beginning of main
+12-24 06:23:09.813  3494  3494 I Galla   : voice ready com.google.android.tts
+12-24 06:23:10.041  3494  3584 I Galla   : link open
+12-24 06:23:42.823  3494  3584 I Galla   : payment new=true paise=29000 from link
+12-24 06:23:47.387  3494  3494 I Galla   : say: Spoken aloud
+12-24 06:23:54.454  3494  3584 I Galla   : payment new=true paise=30000 from link
+12-24 06:23:58.067  3494  3494 I Galla   : say: Spoken aloud
+12-24 06:24:00.956  4377  4377 I Galla   : voice ready com.google.android.tts
+12-24 06:24:01.591  4377  4493 I Galla   : link open
+12-24 06:24:09.114  4377  4493 I Galla   : payment new=true paise=50000 from link
+12-24 06:24:13.687  4377  4377 I Galla   : say: Spoken aloud
+12-24 06:24:25.236  4377  4493 I Galla   : payment new=true paise=10100 from link
+12-24 06:24:25.238  4377  4693 I Galla   : link sent
+12-24 06:24:29.891  4377  4377 I Galla   : say: Spoken aloud
