@@ -20,7 +20,7 @@ want(){ for i in $(seq 1 $4); do [ "$(cnt "$2")" -gt "$3" ] && { pass "$1 (${i}s
 got(){ for i in $(seq 1 $4); do n=$(grep -cE "$2" "$W/got" 2>/dev/null); [ "${n:-0}" -gt "$3" ] && { pass "$1 (${i}s)"; return 0; }; sleep 1; done; fail "$1"; return 1; }
 shot(){ $D exec-out screencap -p > "$R/$1.png"; }
 ui(){ $D shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; $D exec-out cat /sdcard/u.xml; }
-tap(){ for i in 1 2 3 4 5 6; do xy=$(ui | python3 ci/find.py "$1"); [ -n "$xy" ] && { $D shell input tap $xy; sleep 2; return 0; }; [ $i -gt 2 ] && $D shell input swipe 540 1500 540 900 300; sleep 2; done; echo "no button: $1"; shot "missing-$(echo "$1" | tr -cd A-Za-z)"; return 1; }
+tap(){ for i in 1 2 3 4 5 6; do xy=$(ui | python3 ci/find.py "$1" $2); [ -n "$xy" ] && { $D shell input tap $xy; sleep 2; return 0; }; [ $i -gt 2 ] && $D shell input swipe 540 1500 540 900 300; sleep 2; done; echo "no button: $1"; shot "missing-$(echo "$1" | tr -cd A-Za-z)"; return 1; }
 open_(){ $D shell am start -W -n $P/.MainActivity >/dev/null; sleep ${1:-6}; }
 dark(){ $D shell input keyevent HOME; sleep 1; $D shell input keyevent 223; sleep 2; }
 wake(){ $D shell input keyevent 224; $D shell wm dismiss-keyguard; sleep 1; }
@@ -38,13 +38,14 @@ $D logcat -G 16M; $D install -r -g ci/Galla.apk; $D shell dumpsys deviceidle whi
 $D shell cmd notification allow_listener $P/$P.Listener
 curl -sSfL https://github.com/Genymobile/scrcpy/releases/download/v3.3.1/scrcpy-linux-x86_64-v3.3.1.tar.gz | tar xz -C "$W"
 rec(){ (cd "$W"/scrcpy-*; exec ./scrcpy --no-video --no-playback --no-window --no-control --audio-source=output --record="$R/sound-$1.opus" > "$R/rec-$1.log" 2>&1) & REC=$!; sleep 6; }
+K=0; keep(){ K=$((K+1)); $D logcat -d -b all | grep -E "Galla|sumit.galla|FATAL|ActivityTaskManager: START|am_crash|am_proc_died|am_kill|lowmemory|input_focus" | tail -4000 > "$R/full-$K.txt"; }
 stop_(){ pkill -INT -f 'scrcpy --no-video'; sleep 4; }
 rec 1
 T0=$(date +%s); mark(){ echo "== $* [$(( $(date +%s) - T0 ))s]"; }
 
 echo; echo "######## AS THE SHOP PHONE"
 CODE=$(python3 ci/peer.py code); python3 ci/peer.py listen $CODE "$W/got" 2> "$R/peer.txt" & PEER=$!; sleep 4
-mark "link through the screens"; open_ 10; shot s1-home; tap "This phone"; tap "Enter the code"; sleep 1
+mark "link through the screens"; open_ 10; shot s1-home; keep; tap "This phone" || keep; tap "Enter the code"; sleep 1
 xy=$(ui | python3 ci/edit.py); $D shell input tap $xy; sleep 1; $D shell input text "$CODE"; sleep 1; $D shell input keyevent 111; sleep 1; shot s2-code; tap "Link"; sleep 2; shot s3-linked
 got "test reaches the other phone" 'paise=10100 kind=1' 0 40
 dark
@@ -58,8 +59,8 @@ mark "same payment from app and bank"; s=$(cnt "$SAY"); post 'SUNITA DEVI paid y
 mark "app killed, then SMS"; die; shop "after kill 250" paise=25000 "bank 250 74 $KILLS"
 mark "no internet for a while"; $D shell svc wifi disable; $D shell svc data disable; sleep 5; g=$(grep -c 'paise=27000 ' "$W/got"); s=$(cnt "$SAY"); post 'Money received' p9 'You have received Rs 270 from Kavita'; want "spoken without internet" "$SAY" $s 40; sleep 10; $D shell svc wifi enable; $D shell svc data enable; got "passed on when internet returns" 'paise=27000 ' ${g:-0} 120
 mark "deep sleep for 3 minutes"; dark; $D shell dumpsys battery unplug; $D shell dumpsys deviceidle force-idle; sleep 180; shop "deep sleep 280" paise=28000 "bank 280 77 $DOZE"; $D shell dumpsys deviceidle unforce >/dev/null; $D shell dumpsys battery reset
-mark "phone restarted, Galla not opened"; stop_; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; shop "after restart 290" paise=29000 "bank 290 78 $BOOT"
-rec 2; mark "Check everything"; wake; open_ 10; shot s4-home; tap "Didn’t hear a payment?"; tap "Check everything"; sleep 25; shot s5-check
+mark "phone restarted, Galla not opened"; stop_; keep; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; shop "after restart 290" paise=29000 "bank 290 78 $BOOT"
+rec 2; mark "Check everything"; wake; open_ 10; shot s4-home; tap "Didn’t hear a payment?"; tap "Check everything" last; sleep 25; shot s5-check
 
 echo; echo "######## AS THE VIVO (no alerts of its own)"
 kill $PEER; $D shell am force-stop $P; $D shell pm clear $P; $D shell cmd notification disallow_listener $P/$P.Listener
@@ -74,12 +75,12 @@ mark "two equal payments"; s=$(cnt "$SAY"); python3 ci/peer.py send $CODE 40 'As
 mark "app killed, then payment"; die; vivo "vivo killed 260" paise=26000 "python3 ci/peer.py send $CODE 260 Anil"
 mark "no internet for a while"; $D shell svc wifi disable; $D shell svc data disable; sleep 5; vivo "back online 270" paise=27000 "python3 ci/peer.py send $CODE 270 Kavita; sleep 20; $D shell svc wifi enable; $D shell svc data enable" 120
 mark "deep sleep for 5 minutes"; dark; $D shell dumpsys battery unplug; $D shell dumpsys deviceidle force-idle; sleep 300; vivo "deep sleep 280" paise=28000 "python3 ci/peer.py send $CODE 280 Suresh"; $D shell dumpsys deviceidle unforce >/dev/null; $D shell dumpsys battery reset
-mark "phone restarted, Galla not opened"; stop_; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; vivo "after restart 290" paise=29000 "python3 ci/peer.py send $CODE 290 Vijay"
+mark "phone restarted, Galla not opened"; stop_; keep; $D reboot; sleep 15; up; $D root; sleep 5; $D wait-for-device; sleep 15; dark; vivo "after restart 290" paise=29000 "python3 ci/peer.py send $CODE 290 Vijay"
 rec 3; mark "strict background sound rules"; $D shell cmd audio set-enable-hardening enable; vivo "strict sound 300" paise=30000 "python3 ci/peer.py send $CODE 300 Priya"
 mark "Marathi"; $D shell am force-stop $P; $D shell "sed -i 's#</map>#<string name=\"lang\">mr</string></map>#' /data/data/$P/shared_prefs/galla.xml"; wake; open_ 8; vivo "Marathi 500" paise=50000 "python3 ci/peer.py send $CODE 500 'Ganesh Kale'"; $D shell cat /data/data/$P/shared_prefs/galla.xml | grep -E 'lang|voiceMissing'
-mark "Check everything"; tap "Didn’t hear a payment?"; tap "Check everything"; sleep 25; shot v4-check; $D shell input keyevent 4; sleep 1; shot v5-home
+mark "Check everything"; tap "Didn’t hear a payment?"; tap "Check everything" last; sleep 25; shot v4-check; $D shell input keyevent 4; sleep 1; shot v5-home
 mark "crashes"; $D logcat -d | grep -A9 'FATAL EXCEPTION' | grep -B1 -A8 "$P" | head -30; $D logcat -d | grep "ANR in $P" | head -3
 echo "RESULT $ok passed, $bad failed"
-stop_; $D logcat -d -s Galla:V > "$R/galla.txt"
+stop_; keep; $D logcat -d -s Galla:V > "$R/galla.txt"
 for f in "$R"/sound-*.opus; do echo "$f"; ffmpeg -i "$f" -af volumedetect -f null - 2>&1 | grep -E "Duration|max_volume"; done
 $D emu kill; sleep 3
