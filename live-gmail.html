@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Galla: connect the shop’s Gmail</title>
+<style>body{margin:0;font:500 18px/1.5 system-ui,sans-serif;color:#2A1418;background:#F5ECEE}header{background:#8E1B2B;color:#fff;padding:44px 22px 36px;border-bottom:4px dashed #FFC93C}h1{font-size:44px;line-height:1;margin:0 0 12px;color:#FFC93C}main{padding:24px 22px 48px}header>*,main>*{max-width:560px;margin-left:auto;margin-right:auto}p{margin-top:0}a.b{display:block;background:#8E1B2B;color:#fff;text-align:center;font-weight:800;font-size:20px;padding:16px;border-radius:14px;text-decoration:none}ol{background:#fff;border-radius:16px;padding:20px 20px 20px 44px;margin-top:22px}li{margin-bottom:12px}small{color:#775D62;font-size:15px}h2{font-size:22px;margin:28px auto 8px}pre{background:#fff;border-radius:12px;padding:14px;font:13px/1.45 ui-monospace,monospace;max-height:220px;overflow:auto;margin:10px 0}button{background:#8E1B2B;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:700 17px system-ui;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}a{color:#8E1B2B}.w{background:#fff;border:3px solid #FFC93C;border-radius:16px;padding:16px 20px}ul{padding-left:22px}main li{overflow-wrap:anywhere}</style></head><body>
+<header><h1>Shop Gmail</h1><p>Do this once, on a laptop signed in to the shop’s Gmail. It takes about 10 minutes.</p></header>
+<main>
+<ol>
+<li>Turn on <a href="https://myaccount.google.com/signinoptions/two-step-verification" rel="noopener">2-Step Verification</a> for the shop’s Google account, if it is off.</li>
+<li>Open <a href="https://script.google.com/create" rel="noopener">script.google.com/create</a>. Check that the picture at the top right is the shop’s account. Name the project <b>Galla mail check</b>.</li>
+<li>Delete everything in <b>Code.gs</b> and paste this:<br><button data-c="code">Copy the script</button><pre id="code" tabindex="0">/**
+ * Galla mail check, version 1.
+ * Runs inside the shop&#x27;s own Google account. Every minute in shop hours it asks Gmail for new
+ * &quot;Transaction with Bank of Maharashtra&quot; emails and passes each credit, locked, to Galla.
+ *
+ * It can only READ mail. It cannot send, delete or change anything.
+ * It never asks Gmail for any other email. It passes on one sentence, and refuses it if it holds an OTP or password.
+ * It passes on an email only when Google itself has verified that the bank sent it.
+ *
+ * Run  start  once.   test = check that it works.   stop = switch it off and forget the code.
+ */
+function start() {
+  var p = PropertiesService.getScriptProperties(), code = p.getProperty(&#x27;code&#x27;);
+  if (!code) {
+    code = newCode_();
+    p.setProperties({ code: code, since: String(Date.now()), done: &#x27;{}&#x27; });
+  }
+  dropTriggers_();
+  ScriptApp.newTrigger(&#x27;check&#x27;).timeBased().everyMinutes(1).create();
+  hello_(code);
+  console.log(&#x27;Working. Type this code in Galla &gt; Settings &gt; Shop Gmail:\n\n&#x27; + code.replace(/(.{4})(?=.)/g, &#x27;$1 &#x27;) + &#x27;\n\nKeep it private. Anyone with it could send fake payments to Galla.&#x27;);
+  test();
+}
+
+function stop() {
+  dropTriggers_();
+  PropertiesService.getScriptProperties().deleteAllProperties();
+  console.log(&#x27;Switched off. In Galla, tap Disconnect too.&#x27;);
+}
+
+/** Shows whether the bank&#x27;s emails are found and verified. Shows no email text. */
+function test() {
+  var ids = find_(Date.now() - 7 * 864e5), good = 0, bad = {};
+  ids.slice(0, 20).forEach(function (id) {
+    var m = open_(id);
+    if (genuine_(m.headers)) good++; else bad[domain_(m.headers) || &#x27;unknown sender&#x27;] = 1;
+  });
+  console.log(ids.length ? &#x27;Bank emails checked: &#x27; + Math.min(ids.length, 20) + &#x27;. Verified as really from the bank: &#x27; + good + &#x27;.&#x27; : &#x27;No bank transaction emails in the last 7 days.&#x27;);
+  if (Object.keys(bad).length) console.log(&#x27;NOT verified, so ignored. Sender: &#x27; + Object.keys(bad).join(&#x27;, &#x27;) + &#x27;. If this is the bank, send this line to Claude.&#x27;);
+}
+
+/** Google runs this every minute. */
+function check() {
+  var now = Date.now(), hour = Number(Utilities.formatDate(new Date(now), &#x27;Asia/Kolkata&#x27;, &#x27;H&#x27;));
+  if (hour &lt; OPEN || hour &gt;= CLOSE) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(0)) return;
+  try {
+    var p = PropertiesService.getScriptProperties(), code = p.getProperty(&#x27;code&#x27;);
+    if (!code) return dropTriggers_();
+    var done = JSON.parse(p.getProperty(&#x27;done&#x27;) || &#x27;{}&#x27;);
+    var from = Math.max(Number(p.getProperty(&#x27;since&#x27;)), now - 10 * 36e5);
+    find_(from).reverse().forEach(function (id) {          // oldest first
+      if (done[id]) return;
+      var m = open_(id), text = credit_(m);
+      if (text &amp;&amp; m.time &gt;= from &amp;&amp; genuine_(m.headers) &amp;&amp; !send_(code, { i: id, t: m.time, s: text })) return;   // no luck: try again next minute
+      done[id] = Math.round(now / 1000);
+      p.setProperty(&#x27;done&#x27;, JSON.stringify(trim_(done)));
+    });
+    if (now - Number(p.getProperty(&#x27;hello&#x27;) || 0) &gt; 30 * 6e4) hello_(code);
+  } finally { lock.releaseLock(); }
+}
+
+// ---------------------------------------------------------------- settings
+var OPEN = 6, CLOSE = 23;                                   // hours, India time
+var SUBJECT = &#x27;Transaction with Bank of Maharashtra&#x27;;
+var BANK = [&#x27;mahabank.co.in&#x27;, &#x27;mahabank.bank.in&#x27;, &#x27;bankofmaharashtra.bank.in&#x27;, &#x27;mahaconnect.bank.in&#x27;, &#x27;bankofmaharashtra.in&#x27;];
+
+// ---------------------------------------------------------------- reading
+function find_(from) {
+  var r = Gmail.Users.Messages.list(&#x27;me&#x27;, { q: &#x27;subject:&quot;&#x27; + SUBJECT + &#x27;&quot; after:&#x27; + Math.floor(from / 1000), maxResults: 50 });
+  return (r.messages || []).map(function (m) { return m.id; });
+}
+/** Asks only for the sender, subject, Google&#x27;s verdict and the first line. Never the whole email or its files. */
+function open_(id) {
+  var m = Gmail.Users.Messages.get(&#x27;me&#x27;, id, { format: &#x27;metadata&#x27;, metadataHeaders: [&#x27;From&#x27;, &#x27;Subject&#x27;, &#x27;Authentication-Results&#x27;] });
+  return { time: Number(m.internalDate), headers: (m.payload &amp;&amp; m.payload.headers) || [], text: plain_(m.snippet || &#x27;&#x27;) };
+}
+function plain_(s) {
+  return s.replace(/&amp;#(\d+);/g, function (_, n) { return String.fromCharCode(n); }).replace(/&amp;nbsp;/g, &#x27; &#x27;).replace(/&amp;lt;/g, &#x27;&lt;&#x27;).replace(/&amp;gt;/g, &#x27;&gt;&#x27;).replace(/&amp;quot;/g, &#x27;&quot;&#x27;).replace(/&amp;amp;/g, &#x27;&amp;&#x27;).replace(/\s+/g, &#x27; &#x27;).trim();
+}
+function all_(headers, name) { return headers.filter(function (h) { return h.name.toLowerCase() === name; }).map(function (h) { return h.value; }); }
+
+/** The line to pass on, or &#x27;&#x27; when this is not a plain &quot;money came in&quot; email. */
+function credit_(m) {
+  var subject = all_(m.headers, &#x27;subject&#x27;)[0] || &#x27;&#x27;, s = m.text;
+  if (subject.trim() !== SUBJECT) return &#x27;&#x27;;
+  var a = /\bcredited\b.{0,40}?(?:\binr|\brs\.?|₹)\s*[\d,]+(?:\.\d{1,2})?/i.exec(s);
+  if (!a) return &#x27;&#x27;;
+  var end = a.index + a[0].length, stop = s.slice(end).search(/[.!](?:\s|$)/);        // only this sentence, not the footer
+  s = s.slice(0, stop &lt; 0 ? end + 100 : end + Math.min(stop, 100));
+  if (/\bdebited\b|\botp\b|one.?time|pass.?(word|code)|verification|\bpin\b|\bcvv\b/i.test(s)) return &#x27;&#x27;;
+  return s.replace(/\b[x*]+\s*\d{2,6}\b/gi, &#x27;xx&#x27;).slice(0, 200);          // the account digits stay here
+}
+
+// ---------------------------------------------------------------- is it really the bank?
+function ours_(d) { d = (d || &#x27;&#x27;).toLowerCase(); return BANK.some(function (b) { return d === b || d.slice(-b.length - 1) === &#x27;.&#x27; + b; }); }
+function domain_(headers) {
+  var f = all_(headers, &#x27;from&#x27;);
+  if (f.length !== 1) return &#x27;&#x27;;                              // two senders on one email is a trick
+  var m = /(?:^|&lt;)[^&lt;&gt;@\s&quot;]+@([a-z0-9.-]+)&gt;?\s*$/i.exec(f[0]);
+  return m ? m[1].toLowerCase() : &#x27;&#x27;;
+}
+/** Anyone can write a bank&#x27;s name on an email. Only the bank can pass Google&#x27;s signature check. */
+function genuine_(headers) {
+  var d = domain_(headers);
+  if (!ours_(d)) return false;
+  var a = all_(headers, &#x27;authentication-results&#x27;)[0] || &#x27;&#x27;;     // Gmail puts its own verdict on top
+  if (!/^\s*mx\.google\.com\s*;/i.test(a)) return false;
+  if (/[&quot;\\]/.test(a)) return false;                             // a cheat can hide a false verdict inside quotes
+  for (var b = &#x27;&#x27;; b !== a;) { b = a; a = a.replace(/\([^()]*\)/g, &#x27;&#x27;); }     // drop remarks
+  if (/[()]/.test(a) || (a.match(/\bdmarc=/gi) || []).length &gt; 1) return false;
+  return a.split(&#x27;;&#x27;).some(function (part) {
+    part = part.trim();
+    var m = /^dmarc=pass\b.*\bheader\.from=([a-z0-9.-]+)\s*$/i.exec(part);
+    if (m) return ours_(m[1]) &amp;&amp; same_(m[1], d);
+    m = /^dkim=pass\b.*?\bheader\.[id]=@?([a-z0-9.-]+)(?:\s|$)/i.exec(part);
+    return !!m &amp;&amp; ours_(m[1]) &amp;&amp; same_(m[1], d);
+  });
+}
+function same_(a, b) { a = a.toLowerCase(); return a === b || a.slice(-b.length - 1) === &#x27;.&#x27; + b || b.slice(-a.length - 1) === &#x27;.&#x27; + a; }
+
+// ---------------------------------------------------------------- locking and sending
+function hash_(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8); }
+function newCode_() {
+  var abc = &#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZ234567&#x27;, u = &#x27;&#x27;;
+  for (var i = 0; i &lt; 8; i++) u += Utilities.getUuid();
+  return hash_(u).slice(0, 26).map(function (b) { return abc.charAt(b &amp; 31); }).join(&#x27;&#x27;);
+}
+function lock_(code, text) {
+  var enc = hash_(&#x27;mail-enc:&#x27; + code), mac = hash_(&#x27;mail-mac:&#x27; + code), iv = hash_(Utilities.getUuid() + Utilities.getUuid()).slice(0, 16);
+  var plain = Utilities.newBlob(text).getBytes(), out = iv.slice();
+  for (var n = 0; n * 32 &lt; plain.length; n++) {
+    var pad = Utilities.computeHmacSha256Signature(iv.concat([0, 0, 0, n]), enc);
+    for (var i = 0; i &lt; 32 &amp;&amp; n * 32 + i &lt; plain.length; i++) { var x = (plain[n * 32 + i] ^ pad[i]) &amp; 255; out.push(x &gt; 127 ? x - 256 : x); }
+  }
+  return Utilities.base64Encode(out.concat(Utilities.computeHmacSha256Signature(out, mac)));
+}
+function send_(code, o) {
+  var topic = &#x27;gallamail&#x27; + hash_(&#x27;mail-topic:&#x27; + code).slice(0, 16).map(function (b) { return (&#x27;0&#x27; + (b &amp; 255).toString(16)).slice(-2); }).join(&#x27;&#x27;);
+  try {
+    var r = UrlFetchApp.fetch(&#x27;https://ntfy.sh/&#x27; + topic, { method: &#x27;post&#x27;, contentType: &#x27;text/plain&#x27;, payload: lock_(code, JSON.stringify(o)), headers: { &#x27;X-Firebase&#x27;: &#x27;no&#x27; }, muteHttpExceptions: true, followRedirects: false });
+    if (r.getResponseCode() === 200) return true;
+    console.log(&#x27;Relay busy (&#x27; + r.getResponseCode() + &#x27;). Trying again in a minute.&#x27;);
+  } catch (e) { console.log(&#x27;Relay not reached. Trying again in a minute.&#x27;); }
+  return false;
+}
+function hello_(code) { if (send_(code, { h: 1, t: Date.now() })) PropertiesService.getScriptProperties().setProperty(&#x27;hello&#x27;, String(Date.now())); }
+function trim_(done) {
+  var k = Object.keys(done).sort(function (a, b) { return done[a] - done[b]; });
+  while (k.length &gt; 250) delete done[k.shift()];
+  return done;
+}
+function dropTriggers_() { ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); }); }
+</pre></li>
+<li>Click the gear (<b>Project Settings</b>) and tick <b>Show “appsscript.json” manifest file in editor</b>.</li>
+<li>Go back to the editor (<b>&lt; &gt;</b>), open <b>appsscript.json</b>, delete everything in it and paste this:<br><button data-c="man">Copy the settings</button><pre id="man" tabindex="0">{
+  &quot;timeZone&quot;: &quot;Asia/Kolkata&quot;,
+  &quot;runtimeVersion&quot;: &quot;V8&quot;,
+  &quot;exceptionLogging&quot;: &quot;NONE&quot;,
+  &quot;dependencies&quot;: {
+    &quot;enabledAdvancedServices&quot;: [{ &quot;userSymbol&quot;: &quot;Gmail&quot;, &quot;serviceId&quot;: &quot;gmail&quot;, &quot;version&quot;: &quot;v1&quot; }]
+  },
+  &quot;oauthScopes&quot;: [
+    &quot;https://www.googleapis.com/auth/gmail.readonly&quot;,
+    &quot;https://www.googleapis.com/auth/script.external_request&quot;,
+    &quot;https://www.googleapis.com/auth/script.scriptapp&quot;
+  ],
+  &quot;urlFetchWhitelist&quot;: [&quot;https://ntfy.sh/gallamail&quot;]
+}
+</pre></li>
+<li>Press <b>Ctrl + S</b>. Open <b>Code.gs</b> again, choose <b>start</b> in the list next to Debug, and click <b>Run</b>.</li>
+<li>Google asks for permission. Choose the shop’s account. Google warns that it has not verified this app, because it is your own private script. Click <b>Advanced</b>, then <b>Go to Galla mail check</b>.</li>
+<li>It should ask for only three things: <b>view</b> your email, connect to an external service, and run when you are not present. If it asks to send, delete or manage email, stop and do not allow it.</li>
+<li>The log at the bottom shows a 26-letter code. In Galla on the shop phone, open <b>Settings</b>, tap <b>Connect shop Gmail</b> and type it.</li>
+<li>Check that the log also says the bank’s emails are <b>verified</b>. If it says NOT verified, send that line to Claude.</li>
+</ol>
+<h2>Keep it safe</h2>
+<div class="w"><ul><li>Never share the code or a photo of it.</li><li>Do not click Share or Deploy on the project.</li><li>Do not paste any other code into it, whoever asks.</li></ul></div>
+<h2>Switch it off</h2>
+<p>Choose <b>stop</b> in the same list and click Run. Then remove <b>Galla mail check</b> from <a href="https://myaccount.google.com/connections" rel="noopener">your Google account’s connections</a>, and tap Disconnect in Galla.</p>
+</main><script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const e=document.getElementById(b.dataset.c),t=b.textContent;try{await navigator.clipboard.writeText(e.textContent);b.textContent='Copied'}catch(x){const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl + C'}setTimeout(()=>b.textContent=t,2500)})</script></body></html>

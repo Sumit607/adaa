@@ -1,0 +1,20 @@
+galla-rules 7
+amt=(?:₹|(?<![a-z])rs\.?|(?<![a-z])inr|रुपये|रु\.?)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)|([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:/-|rupees|रुपये|रुपए|रु\.?)
+balance=(?:\bbal(?:ance)?\b|\bavl\b|\blimit\b|शेष|शिल्लक)[^₹0-9]{0,30}(?:₹|rs\.?|inr|रु\.?)?\s*[0-9][0-9,]*(?:\.[0-9]{1,2})?
+in=\bcredited\b|\breceived\b|\bdeposited\b|\bcash deposit\b|\bpaid you\b|\bsent you\b|\bcredit (?:of|for|with|by|rs|inr|₹)|\bcr\b(?=[.:]?\s*(?:by|with|for|of|to|rs|inr|₹|[0-9]))|\bmoney in\b|\bhas sent (?:₹|rs|inr)|\b(?:paid|sent|transferred)\b[^\n]{0,24}\bto you\b|\badded to your (?:bank|a/c|account)|जमा|प्राप्त|मिले|मिला|मिळाले|मिळाली|आपको भेजे|क्रेडिट
+out=(?<!and )\bdebited\b|(?<!and )\bdebit(?:ed)? (?:of|by|for|rs|inr|₹)|\bdr\b(?=[.:]?\s*(?:by|with|for|of|rs|inr|₹))|\bcredited to (?:the |beneficiary)[^\n]{0,60}(?:\bof\b|\bbeneficiary\b)|\bbeneficiary\b|\breceived (?:for|towards|on|against)[^\n]{0,45}\bcredit ?card\b|\bcredit ?card\b[^\n]{0,30}\breceived\b|\bwithdrawn\b|\bspent\b|\byou paid\b|\byou sent\b|\bpaid to (?!you\b)|\bsent to (?!you\b)|\bpayment to\b|\bsent\s+(?:₹|rs|inr)[^\n]{0,80}\bfrom\b|\btransferred to (?!you\b)|\bpurchase\b|डेबिट|नामे|काटे|कापले|निकाले
+notyet=\brequest(?:ed|s|ing)?\b|\bcollect\b|\bwill be\b|\bto be credited\b|\bfailed\b|\bdeclined\b|\bpending\b|\bnot (?:been )?(?:credited|received)\b|\boverdue\b|\b(?:today|yesterday|this week) in \d+ payments?\b|\bsettle(?:d|ment)\b|\bis due\b|\bone.time password\b|\botp (?:is|for)\b|\bis (?:your|the) otp\b
+promo=\bcashback\b|\brewards?\b|\bpre-?approved\b|\bloan\b|\bvouchers?\b|\bcoupons?\b|\boffer\b|\bcredit card\b|\btowards your\b|\bpremium\b|\blottery\b|\bwinner\b|\bclick\b|\bup to\b|\bupto\b
+ref=(?<![0-9])([0-9]{12})(?![0-9])
+who1=^(.{2,50}?) (?:has )?(?:paid|sent) (?:you\b|(?:₹|rs|inr))
+who2=\b(?:received|credited|deposited|cr)\b[^\n]{0,90}?\b(?:from|by) (?:vpa )?(?!a/c|ac\b|acct|account|rs|inr|₹|upi|imps|neft|your)([^\n]{2,60}?)(?=\s+(?:on|via|to|in|using|through|thru|at|for|upi|ref|refno|rrn|utr|has|a/c|is)\b|/upi|\s*[.;,(\-–|]\s|\s*[.(]|\s*$)
+who3=^\s*(?:payment |(?:₹|rs\.?|inr)\s*[0-9,.]+ )?from:? ([^\n₹]{2,50}?)\s*(?:$|\son\b|\svia\b)
+header=^(?:[A-Z]{2}-)?(?=[A-Z0-9]*[A-Z])[A-Z0-9]{3,9}(?:-([A-Z]))?$
+brand=\bbank\b|\bpaytm\b|\bphonepe\b|\bgoogle pay\b|\bbharatpe\b|\bbhim\b|\brazorpay\b|\bpine labs\b|^(?:sbi|hdfc|icici|axis|kotak|idfc|pnb|bob|boi|mahabank)\b
+generic=^(?:messages?|messaging|sms|(?:\d+ )?(?:new|unread) messages?)$
+sms=com.google.android.apps.messaging,com.android.mms,com.samsung.android.messaging,com.truecaller,com.vivo.mms,com.android.messaging,com.microsoft.android.smsorganizer
+chat=com.whatsapp,org.telegram,org.thunderdog,com.facebook,com.instagram,com.snapchat,com.twitter,com.linkedin,org.thoughtcrime,com.google.android.gm,com.microsoft.office,com.microsoft.teams,com.yahoo,com.Slack,com.discord,com.google.android.youtube,com.android.chrome,org.mozilla,com.vivo.browser,com.opera,com.brave,com.sec.android.app.sbrowser,com.microsoft.emmx,com.google.android.apps.dynamite,com.google.android.calendar,com.android.systemui,com.anthropic,android
+names=com.google.android.apps.nbu.paisa.user:Google Pay,com.google.android.apps.nbu.paisa.merchant:Google Pay Business,com.phonepe.app:PhonePe,com.phonepe.app.business:PhonePe Business,net.one97.paytm:Paytm,com.paytm.business:Paytm Business,in.org.npci.upiapp:BHIM,com.bharatpe.app:BharatPe,com.dreamplug.androidapp:CRED
+mail=com.google.android.gm
+mailfrom=^(?:bank of (?:maharashtra|baroda|india)|mahabank|state bank of india|sbi|hdfc bank|icici bank|axis bank|kotak(?: mahindra)? bank|union bank of india|canara bank|punjab national bank|pnb|central bank of india|idbi bank|idfc first bank|indian bank|yes bank)\b
+hidden=sensitive notification content hidden
