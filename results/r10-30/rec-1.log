@@ -1,0 +1,11 @@
+/tmp/tmp.5ddx1DpW6w/scrcpy-linux-x86_64-v3.3.1/scrcpy-server: 1 file pushed, 0 skipped. 167.3 MB/s (90788 bytes in 0.001s)
+[server] INFO: Device: [Google] google sdk_gphone_x86_64 (Android 11)
+[server] ERROR: MediaCodec error
+android.media.MediaCodec$CodecException: Error 0xffffffe0
+WARN: Device disconnected
+Segmentation fault 
+scrcpy 3.3.1 <https://github.com/Genymobile/scrcpy>
+INFO: ADB device found:
+INFO:     --> (tcpip)  emulator-5554                   device  sdk_gphone_x86_64
+INFO: Recording started to opus file: /home/runner/work/adaa/adaa/results/r10-30/sound-1.opus
+INFO: Recording complete to opus file: /home/runner/work/adaa/adaa/results/r10-30/sound-1.opus
