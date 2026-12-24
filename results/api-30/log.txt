@@ -1,0 +1,108 @@
+yes: standard output: Broken pipe
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+shop.avd
+shop.ini
+vivo.avd
+vivo.ini
+BOOTED android 11
+== install over the version that is live now
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== link the two phones through the screens [0s]
+no button: Link phones
+no button: Speak payments from another phone
+cat: /data/data/com.sumit.galla/shared_prefs/galla.xml: No such file or directory
+FAIL  code made ''
+no button: Link phones
+no button: Pass on this phone’s payments
+no button: Or paste the code
+Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
+
+The sources are: 
+      dpad
+      keyboard
+      mouse
+      touchpad
+      gamepad
+      touchnavigation
+      joystick
+      touchscreen
+      stylus
+      trackball
+
+-d: specify the display ID.
+      (Default: -1 for key event, 0 for motion event if not specified.)
+The commands and default sources are:
+      text <string> (Default: touchscreen)
+      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
+      tap <x> <y> (Default: touchscreen)
+      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
+      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
+      press (Default: trackball)
+      roll <dx> <dy> (Default: trackball)
+      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
+
+Error: Argument expected after "text"
+no button: Link
+FAIL  test travels shop to vivo
+FAIL  vivo speaks the test
+== UPI app alert, both screens off [368s]
+PASS  app alert 520: shop phone speaks (6s)
+FAIL  app alert 520: vivo gets it
+FAIL  app alert 520: vivo speaks
+== bank SMS of 1 rupee [475s]
+OK
+PASS  bank SMS 1: shop phone speaks (4s)
+FAIL  bank SMS 1: vivo gets it
+FAIL  bank SMS 1: vivo speaks
+== money sent from the shop phone [579s]
+OK
+PASS  sent money recognised (1s)
+PASS  sent money not passed on
+== fake SMS from an ordinary number [590s]
+OK
+PASS  fake SMS ignored
+== same payment from app and bank [605s]
+OK
+FAIL  spoken 0 times
+== shop app killed, then SMS [638s]
+OK
+PASS  after kill 250: shop phone speaks (5s)
+FAIL  after kill 250: vivo gets it
+FAIL  after kill 250: vivo speaks
+== vivo app killed, then payment [746s]
+OK
+PASS  vivo killed 260: shop phone speaks (5s)
+FAIL  vivo killed 260: vivo gets it
+FAIL  vivo killed 260: vivo speaks
+== shop phone offline for a while [854s]
+OK
+waiting, as expected
+FAIL  arrives when internet returns
+FAIL  and is spoken
+== vivo in deep sleep for 3 minutes [1069s]
+Now forced in to deep idle mode
+OK
+PASS  deep sleep 280: shop phone speaks (4s)
+FAIL  deep sleep 280: vivo gets it
+FAIL  deep sleep 280: vivo speaks
+== vivo restarted, Galla not opened [1354s]
+OK
+PASS  after restart 290: shop phone speaks (4s)
+FAIL  after restart 290: vivo gets it
+FAIL  after restart 290: vivo speaks
+== strict background sound rules [1525s]
+No shell command implementation.
+OK
+PASS  strict sound 300: shop phone speaks (4s)
+FAIL  strict sound 300: vivo gets it
+FAIL  strict sound 300: vivo speaks
+== volume goes back [1626s]
+   streamVolume:5
+   Current: 40000000 (default): 5
+== Check everything on both [1626s]
