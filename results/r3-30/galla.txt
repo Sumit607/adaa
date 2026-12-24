@@ -1,0 +1,5 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-24 04:52:08.625  4021  4021 I Galla   : voice ready com.google.android.tts
+12-24 04:55:37.313  5217  5217 I Galla   : voice ready com.google.android.tts
